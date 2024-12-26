@@ -1,19 +1,19 @@
-## ########################################################################## ##
-##                                                                            ##
-##                                                        :::      ::::::::   ##
-##   Makefile                                           :+:      :+:    :+:   ##
-##                                                    +:+ +:+         +:+     ##
-##   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        ##
-##                                                +#+#+#+#+#+   +#+           ##
-##   Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#             ##
-##   Updated: 2024/12/26 21:34:28 by hel-asli         ###   ########.fr       ##
-##                                                                            ##
-## ########################################################################## ##
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: shisui <shisui@student.42.fr>              +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
+#    Updated: 2024/12/26 22:37:05 by shisui           ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
 
 NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -Ofast
-SRCS = cub3D.c
+SRCS = cub3D.c get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = cub3D.h
@@ -27,8 +27,7 @@ ifeq ($(OS), Linux)
 	endif
 	ifeq ($(USER), mkimdil)
 		LINK = -lglfw -ldl -pthread -lm -L/goinfre/$(USER)/lib
-	endif
-	ifeq ($(USER), hamza)
+	else
 		LINK = -IMLX42/include -ldl -lglfw -pthread -lm
 	endif
 else
