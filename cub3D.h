@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3D.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
+/*   Updated: 2024/12/26 23:16:59 by hel-asli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_H
 # define CUB3D_H
 
@@ -5,9 +17,10 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <math.h>
-# include "get_next_line/get_next_line.h"
 # include "MLX42/include/MLX42/MLX42.h"
 
+
+# define MSG_ERR "expected : ./cub3D <map.cub>\n"
 
 # define WIDTH 1000
 # define HEIGHT 1000
@@ -54,6 +67,8 @@ typedef struct s_cub
 //utils
 void    ft_putstr_fd(const char *str, int fd);
 size_t  ft_strlen(const char *str);
+void    ft_exit(const char *msg);
+void    ft_error(void);
 
 #endif
 
