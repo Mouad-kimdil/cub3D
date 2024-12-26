@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:16:59 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/26 23:43:35 by shisui           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,9 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <fcntl.h>
 # include <math.h>
+# include "get_next_line/get_next_line.h"
 # include "MLX42/include/MLX42/MLX42.h"
 
 
@@ -52,6 +54,15 @@ typedef struct s_cub
    int          floor_color;
 } t_cub;
 
+typedef	struct s_cube
+{
+	mlx_t		*mlx;
+	mlx_image_t	*img;
+	char	**mapp;
+	int		fd;
+}	t_cube;
+
+
 /*
  *
    typedef struct s_mlx
@@ -66,7 +77,7 @@ typedef struct s_cub
 
 //utils
 void    ft_putstr_fd(const char *str, int fd);
-size_t  ft_strlen(const char *str);
+size_t	ft_strlen(char *str);
 void    ft_exit(const char *msg);
 void    ft_error(void);
 

@@ -1,33 +1,37 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3D.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:23:11 by hel-asli         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3D.h"
 
-int check_extension(char *file)
+
+char	**read_map(char **av, t_cube *cub)
 {
-        int i = ft_strlen(file);
-        printf("[%c]\n", file[i]);
-        return (0);
+	char	*buffer;
+	int		line;
+
+	cub->fd = open(av[1], O_RDONLY, 0644);
+	if (!cub->fd)
+		return (ft_putstr_fd("failed to open file\n", 2), NULL);
+	line = 1;
+	while (line)
+	{
+		line = read(cub->fd, buffer, BUFFER_SIZE);
+		if (line == -1)
+			return (ft_putstr_fd("failed to read from fd\n", 2), NULL);
+	}
+	printf("%s\n", buffer);
+	return NULL;
 }
+
 int main(int ac, char **av)
 {
-        (void)av;
-        t_cub cub;
-        if (ac != 2)
-                ft_exit(MSG_ERR);
-        check_extension(av[1]); 
-        cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-        if (!cub.mlx)
-                ft_error();
-        mlx_loop(cub.mlx);
-        return (0);
+	t_cube	cub;
+
+	if (ac != 2)
+		return (ft_putstr_fd("Usage: ./cub3D file.cub\n", 2), 1);
+	cub.mapp = read_map(av, &cub);
+	cub.mlx = mlx_init(800, 800, "cub3D", true);
+	if (!cub.mlx)
+		return (ft_putstr_fd("failed to intialize mlx pointer\n", 2), 1);
+	cub.img = mlx_new_image(cub.mlx, 800, 800);
+	if (!cub.img)
+		return (ft_putstr_fd("failed to intialize img pointer\n", 2), 1);
+	return (0);
 }

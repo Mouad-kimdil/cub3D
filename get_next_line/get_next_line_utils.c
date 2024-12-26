@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/21 22:40:17 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/01/24 03:43:59 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/26 23:42:04 by shisui           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@ size_t	ft_strlen(char *str)
 	size_t	size;
 
 	size = 0;
-	// if (!str)
-	// 	return (0);
 	while (str[size])
 		size++;
 	return (size);
