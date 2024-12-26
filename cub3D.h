@@ -6,7 +6,7 @@
 /*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:43:35 by shisui           ###   ########.fr       */
+/*   Updated: 2024/12/26 23:58:19 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,10 @@
 
 
 # define MSG_ERR "expected : ./cub3D <map.cub>\n"
+# define EXT_ERR "map format must be <*.cup>"
 
-# define WIDTH 1000
-# define HEIGHT 1000
+# define WIDTH 800
+# define HEIGHT 800
 
 typedef struct s_color
 {
@@ -56,9 +57,9 @@ typedef struct s_cub
 
 typedef	struct s_cube
 {
-	mlx_t		*mlx;
-	mlx_image_t	*img;
-	char	**mapp;
+	mlx_t           *mlx;
+	mlx_image_t     *img;
+	char            **mapp;
 	int		fd;
 }	t_cube;
 
@@ -80,6 +81,7 @@ void    ft_putstr_fd(const char *str, int fd);
 size_t	ft_strlen(char *str);
 void    ft_exit(const char *msg);
 void    ft_error(void);
+int     ft_strcmp(const char *s1, const char *s2);
 
 #endif
 
