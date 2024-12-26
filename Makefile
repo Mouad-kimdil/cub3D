@@ -6,14 +6,15 @@
 #    By: shisui <shisui@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2024/12/26 23:29:15 by shisui           ###   ########.fr        #
+#    Updated: 2024/12/26 23:46:30 by shisui           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -Ofast
-SRCS = cub3D.c utils/err_utils.c utils/str_utils.c
+SRCS = cub3D.c utils/err_utils.c utils/str_utils.c get_next_line/get_next_line.c \
+		get_next_line/get_next_line_utils.c
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = cub3D.h
@@ -27,8 +28,7 @@ ifeq ($(OS), Linux)
 	endif
 	ifeq ($(USER), mkimdil)
 		LINK = -lglfw -ldl -pthread -lm -L/goinfre/$(USER)/lib
-	endif
-	ifeq ($(USER), hamza)
+	else
 		LINK = -IMLX42/include -ldl -lglfw -pthread -lm
 	endif
 else
