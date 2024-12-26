@@ -1,19 +1,35 @@
+## ########################################################################## ##
+##                                                                            ##
+##                                                        :::      ::::::::   ##
+##   Makefile                                           :+:      :+:    :+:   ##
+##                                                    +:+ +:+         +:+     ##
+##   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        ##
+##                                                +#+#+#+#+#+   +#+           ##
+##   Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#             ##
+##   Updated: 2024/12/26 21:34:28 by hel-asli         ###   ########.fr       ##
+##                                                                            ##
+## ########################################################################## ##
+
 NAME = cub3D
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
-SRCS = cub3D.c libc.c
+CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -Ofast
+SRCS = cub3D.c
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = cub3D.h
 MLX_LIB = MLX42/build/libmlx42.a
 OS = $(shell uname -s)
 
+
 ifeq ($(OS), Linux)
 	ifeq ($(USER), hel-asli)
-		LINK = -lglfw -ldl -L/goinfre/hel-asli/glfw/lib
+		LINK = -lglfw -ldl -pthread -lm -L/goinfre/hel-asli/glfw/lib
 	endif
 	ifeq ($(USER), mkimdil)
-		LINK = -lglfw -ldl -L/goinfre/$(USER)/lib
+		LINK = -lglfw -ldl -pthread -lm -L/goinfre/$(USER)/lib
+	endif
+	ifeq ($(USER), hamza)
+		LINK = -IMLX42/include -ldl -lglfw -pthread -lm
 	endif
 else
 	LINK = -lglfw -ldl -L/Users/$(USER)/.brew/opt/glfw/lib
@@ -42,3 +58,4 @@ fclean: clean
 	$(RM) $(MLX_LIB) MLX42/build
 
 re: fclean all
+
