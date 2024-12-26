@@ -4,6 +4,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <fcntl.h>
 # include <math.h>
 # include "get_next_line/get_next_line.h"
 # include "MLX42/include/MLX42/MLX42.h"
@@ -38,6 +39,15 @@ typedef struct s_cub
    int          ceil_color;
    int          floor_color;
 } t_cub;
+
+typedef	struct s_cub
+{
+	void	*mlx;
+	void	*img;
+	char	**mapp;
+	int		fd;
+}	t_cub;
+
 
 /*
  *
