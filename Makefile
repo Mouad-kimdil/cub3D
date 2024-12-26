@@ -13,7 +13,7 @@
 NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -Ofast
-SRCS = cub3D.c
+SRCS = cub3D.c get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = cub3D.h
@@ -27,8 +27,7 @@ ifeq ($(OS), Linux)
 	endif
 	ifeq ($(USER), mkimdil)
 		LINK = -lglfw -ldl -pthread -lm -L/goinfre/$(USER)/lib
-	endif
-	ifeq ($(USER), hamza)
+	else
 		LINK = -IMLX42/include -ldl -lglfw -pthread -lm
 	endif
 else
