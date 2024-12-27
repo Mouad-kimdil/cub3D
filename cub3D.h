@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 03:23:54 by mkimdil          ###   ########.fr       */
+/*   Updated: 2024/12/27 03:57:05 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 # include <math.h>
 # include "get_next_line/get_next_line.h"
 # include "MLX42/include/MLX42/MLX42.h"
-
 
 # define MSG_ERR "expected : ./cub3D <map.cub>\n"
 # define EXT_ERR "map format must be <*.cup>"
@@ -62,6 +61,8 @@ typedef	struct s_cube
 	mlx_image_t	*img;
 	int			x;
 	int			y;
+	int			offset_x;
+	int			offset_y;
 	int			pixel_x;
 	int			pixel_y;
 	float		player_x;
