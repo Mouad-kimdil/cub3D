@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 00:45:52 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/27 03:23:54 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ typedef struct s_color
    int g;
    int b;
    int a;
-} t_color;
+}	t_color;
 
 typedef struct s_map
 {
@@ -58,10 +58,18 @@ typedef struct s_cub
 
 typedef	struct s_cube
 {
-	mlx_t           *mlx;
-	mlx_image_t     *img;
-	char            **mapp;
-	int            fd;
+	mlx_t		*mlx;
+	mlx_image_t	*img;
+	int			x;
+	int			y;
+	int			pixel_x;
+	int			pixel_y;
+	float		player_x;
+	float		player_y;
+	float		move_speed;
+	int			tile_size;
+	char		**mapp;
+	int			fd;
 }	t_cube;
 
 

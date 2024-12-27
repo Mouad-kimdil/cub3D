@@ -1,153 +1,182 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3D.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 01:02:47 by hel-asli         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "cub3D.h"
 
-int check_extension(char *file)
+int		map_len(t_cube *cub)
 {
-        int cmp = ft_strlen(file) - 4;
-        int i = 0;
-        if (file[i] == '.')
-                return (1);
-        while (i < cmp && file[i])
-        {
-                i++;
-        }
-        if (ft_strcmp(&file[i], ".cub"))
-                return (1);
-        return (0);
+	int		count;
+	char	*line;
+
+	count = 0;
+	while ((line = get_next_line(cub->fd)))
+	{
+		free(line);
+		count++;
+	}
+	return (count);
 }
 
-void basic_parse(int ac, char **av)
+char	**read_map(char **av, t_cube *cub)
 {
-        if (ac != 2)
-                ft_exit(MSG_ERR);
-        if (check_extension(av[1]))
-                ft_exit(EXT_ERR);
+	int		len;
+	char	**map;
+	int		i;
+
+	cub->fd = open(av[1], O_RDONLY, 0644);
+	if (!cub->fd)
+		return (ft_exit("failed to open file\n"), NULL);
+	len = map_len(cub);
+	close(cub->fd);
+	cub->fd = open(av[1], O_RDONLY, 0644);
+	if (!cub->fd)
+		return (ft_exit("failed to open file\n"), NULL);
+	map = malloc(sizeof(char *) * (len + 1));
+	if (!map)
+		return (ft_exit("failed to allocate region\n"), NULL);
+	i = 0;
+	while ((map[i] = get_next_line(cub->fd)))
+		i++;
+	map[i] = NULL;
+	return (map);
 }
 
-char *rm_new_line(char *str)
+void	cal_len(int *map_height, int *map_width, t_cube *cub)
 {
-        char    *new;
-        int     i;
-        int     j;
+	int	row_len;
 
-        i = 0;
-        j = 0;
-        new = malloc(sizeof(char) * ft_strlen(str) + 1);
-        if (!new)
-                return (NULL);
-        while (str[i])
-        {
-                if (str[i] != ' ' && str[i] != '\n')
-                        new[j++] = str[i];
-                i++;
-        }
-        new[j] = '\0';
-        return (new);
+	while (cub->mapp[*map_height])
+	{
+		row_len = 0;
+		while (cub->mapp[*map_height][row_len])
+			row_len++;
+		if (row_len > *map_width)
+			*map_width = row_len;
+		(*map_height)++;
+	}
 }
 
-int empty_line(char *line)
+void draw_map(t_cube *cub)
 {
-        int i = 0;
-        while (line[i])
+    int map_height;
+    int map_width;
+    int x;
+    int y;
+
+    cub->tile_size = 28;
+    map_height = 0;
+    map_width = 0;
+    cal_len(&map_height, &map_width, cub);
+    int offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
+    int offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2; 
+    y = 0;
+    while (cub->mapp[y])
+    {
+        x = 0;
+        while (cub->mapp[y][x])
         {
-                if (line[i] != ' ' || line[i] != '\t' || line[i] == '\n')
-                        return (0);
-                i++;
+            cub->pixel_x = offset_x + (x * cub->tile_size);
+            cub->pixel_y = offset_y + (y * cub->tile_size);
+            for (int i = 0; i < cub->tile_size; i++)
+            {
+                for (int j = 0; j < cub->tile_size; j++)
+                {
+                    if (cub->pixel_x + i < WIDTH && cub->pixel_y + j < HEIGHT)
+                    {
+                        if (y == (int)cub->player_y && x == (int)cub->player_x)
+                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF0000);
+                        else if (cub->mapp[y][x] == '1')
+                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF00FF);
+                        else if (cub->mapp[y][x] == '0' || cub->mapp[y][x] == 'N')
+                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFFFFFF);
+                    }
+                }
+            }
+            x++;
         }
-        return (1);
+        y++;
+    }
 }
 
-int only_digit(char *str)
+void	find_player(t_cube	*cub)
 {
-        int  i = 0;
-        while (str[i])
-        {
-                if (!(str[i] >= '0' && str[i] <= '9'))
-                        return (0);
-                i++;
-        }
-        return (1);
+	int	y;
+	int	x;
+
+	y = 0;
+	while (cub->mapp[y])
+	{
+		x = 0;
+		while (cub->mapp[y][x])
+		{
+			if (cub->mapp[y][x] == 'N')
+			{
+				cub->player_y = y;
+				cub->player_x = x;
+				return ;
+			}
+			x++;
+		}
+		y++;
+	}
 }
 
-int floor_set(t_color *color, char *line)
+void	hooks(void *param)
 {
-        char *clean_line;
-        char **sp;
+	t_cube	*cub;
 
-        clean_line = rm_new_line(line + 2);
-        if (!clean_line)
-                return (1); // return and free .
-         
-        sp = ft_split(clean_line, ',');
-        if (!sp)
-                return (1);
-        int i = 0;
-        int rgb[4];
-        while (sp[i])
-        {
-                if (!only_digit(sp[i]))
-                        return (2); // free && print_err && exit
-                rgb[i] = atoi(sp[i]);
-                i++;
-        }
-        color->r = rgb[0];
-        color->g = rgb[1];
-        color->b = rgb[2];
-        color->a = 1;
-        return (0);
+	cub = (t_cube *)param;
+	float	new_x = cub->player_x;
+	float	new_y = cub->player_y;
+
+	cub = (t_cube *)param;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
+	    new_y -= cub->move_speed;
+    if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
+        new_y += cub->move_speed;
+    if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
+        new_x -= cub->move_speed;
+    if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
+        new_x += cub->move_speed;
+    if (cub->mapp[(int)new_y][(int)new_x] != '1')
+    {
+        cub->player_x = new_x;
+        cub->player_y = new_y;
+    }
+    mlx_delete_image(cub->mlx, cub->img);
+    cub->img = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
+    draw_map(cub);
+    mlx_image_to_window(cub->mlx, cub->img, 0, 0);
 }
 
-void read_map(char *file, t_cub *cub)
+void	exit_fun(void *param)
 {
-        cub->map.fd = open(file, O_RDONLY);
-        if (cub->map.fd < 0)
-                ft_exit("File Not Found\n");
-        char *line;
+	t_cube	*cub;
 
-        line = NULL;
-        while (true)
-        {
-                line = get_next_line(cub->map.fd);
-                if (!line)
-                        break ;
-                if (empty_line(line))
-                        continue ;
-                if (starts_with(line, "NO "))
-                        cub->map.north_texture = rm_new_line(line + 3); // check for NULL
-                else if (starts_with(line, "SO "))
-                        cub->map.south_texture = rm_new_line(line + 3);
-                else if (starts_with(line, "WE "))
-                        cub->map.west_texture = rm_new_line(line + 3);
-                else if (starts_with(line, "EA "))
-                        cub->map.east_texture = rm_new_line(line + 3);
-                else if (starts_with(line, "F "))
-                        floor_set(&cub->map.floor, line);
-                else if (starts_with(line, "C "))
-                        floor_set(&cub->map.ceil, line);
-                free(line);
-        }
+	cub = (t_cube *) param;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
+	{
+		mlx_close_window(cub->mlx);
+		exit(EXIT_SUCCESS);
+	}
 }
 
 int main(int ac, char **av)
 {
         t_cub cub;
 
-        basic_parse(ac, av);
-        read_map(av[1], &cub);
-        cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-        if (!cub.mlx)
-                ft_error();
-        mlx_loop(cub.mlx);
-        return (0);
+	if (ac != 2)
+		return (ft_putstr_fd("Usage: ./cub3D file.cub\n", 2), 1);
+	cub.mapp = read_map(av, &cub);
+	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true);
+	if (!cub.mlx)
+		return (ft_putstr_fd("failed to intialize mlx pointer\n", 2), 1);
+	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
+	if (!cub.img)
+		return (ft_putstr_fd("failed to intialize img pointer\n", 2), 1);
+	cub.move_speed = 0.17;
+	find_player(&cub);
+	draw_map(&cub);
+	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
+	mlx_loop_hook(cub.mlx, hooks, &cub);
+	mlx_loop_hook(cub.mlx, exit_fun, &cub);
+	mlx_loop(cub.mlx);
+	return (0);
 }
