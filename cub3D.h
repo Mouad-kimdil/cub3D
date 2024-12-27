@@ -6,7 +6,7 @@
 /*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:58:19 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/27 00:45:52 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ typedef struct s_color
 
 typedef struct s_map
 {
+   int          fd;
    char         **map;
    char         *north_texture;
    char         *south_texture;
@@ -60,7 +61,7 @@ typedef	struct s_cube
 	mlx_t           *mlx;
 	mlx_image_t     *img;
 	char            **mapp;
-	int		fd;
+	int            fd;
 }	t_cube;
 
 
@@ -82,6 +83,8 @@ size_t	ft_strlen(char *str);
 void    ft_exit(const char *msg);
 void    ft_error(void);
 int     ft_strcmp(const char *s1, const char *s2);
+int     starts_with(char *line, char *str);
+char	**ft_split(char const *s, char c);
 
 #endif
 
