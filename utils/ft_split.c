@@ -6,13 +6,13 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/11 16:55:39 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 00:59:50 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/27 20:35:25 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3D.h"
 
-int	count_words(char const *s, char c)
+int	count_words(char const *s)
 {
 	int		count;
 
@@ -21,10 +21,10 @@ int	count_words(char const *s, char c)
 	count = 0;
 	while (*s)
 	{
-		if (*s != c)
+		if (!ft_is_space(*s))
 		{
 			count++;
-			while (*s != c && *s)
+			while (!ft_is_space(*s) && *s)
 				s++;
 		}
 		else
@@ -47,7 +47,7 @@ char	**ft_free(char **split)
 	return (NULL);
 }
 
-char	*split_word(char *str, char c)
+char	*split_word(char *str)
 {
 	int		i;
 	int		j;
@@ -55,7 +55,7 @@ char	*split_word(char *str, char c)
 
 	i = 0;
 	j = 0;
-	while (str[i] && str[i] != c)
+	while (str[i] && !ft_is_space(str[i]))
 		i++;
 	word = (char *)malloc(sizeof(char) * (i + 1));
 	if (!word)
@@ -69,28 +69,28 @@ char	*split_word(char *str, char c)
 	return (word);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s)
 {
 	int		i;
 	char	**split;
 
 	i = 0;
-	split = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
+	split = (char **)malloc(sizeof(char *) * (count_words(s) + 1));
 	if (!split || !s)
 		return (NULL);
 	while (*s)
 	{
-		while (*s && *s == c)
+		while (*s && ft_is_space(*s))
 			s++;
 		if (*s)
 		{
-			split[i] = split_word((char *)s, c);
+			split[i] = split_word((char *)s);
 			if (!split[i])
 				return (ft_free(split));
 			i++;
 			s++;
 		}
-		while (*s && *s != c)
+		while (*s && !ft_is_space(*s))
 			s++;
 	}
 	split[i] = NULL;

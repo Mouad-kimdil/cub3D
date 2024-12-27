@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 22:56:08 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 00:34:13 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/27 20:32:43 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ void ft_putstr_fd(const char *str, int fd)
         i = 0;
         while (str[i])
         {
-                write(fd, &str[i], 1);
+                if (write(fd, &str[i], 1) < 0)
+                        return ;
                 i++;
         }
 }
@@ -33,7 +34,7 @@ int     starts_with(char *line, char *str)
         {
                 i++;
         }
-        if (i == ft_strlen(str))
+        if (i == ft_strlen(str) && (line[i] == 32 || line[i] == '\t'))
                 return (1);
         return (0);
 }
@@ -43,6 +44,23 @@ int     ft_strcmp(const char *s1, const char *s2)
         int i;
         i = 0;
         while (s1[i] && s2[i] && s1[i] == s2[i])
+        {
+                i++;
+        }
+        return (s1[i] - s2[i]);
+}
+
+int     ft_is_space(char c)
+{
+        return (c == 32 || c == '\t');
+}
+
+int     ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+        size_t i;
+
+        i = 0;
+        while (s1[i] && s2[i] && s1[i] == s2[i] && i < n)
         {
                 i++;
         }

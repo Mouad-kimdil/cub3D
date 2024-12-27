@@ -1,200 +1,337 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3D.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
+/*   Updated: 2024/12/27 22:17:36 by hel-asli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
-int		map_len(t_cube *cub)
+int check_extension(char *file)
 {
-	int		count;
-	char	*line;
-
-	count = 0;
-	while ((line = get_next_line(cub->fd)))
-	{
-		free(line);
-		count++;
-	}
-	return (count);
-}
-
-char	**read_map(char **av, t_cube *cub)
-{
-	int		len;
-	char	**map;
-	int		i;
-
-	cub->fd = open(av[1], O_RDONLY, 0644);
-	if (!cub->fd)
-		return (ft_exit("failed to open file\n"), NULL);
-	len = map_len(cub);
-	close(cub->fd);
-	cub->fd = open(av[1], O_RDONLY, 0644);
-	if (!cub->fd)
-		return (ft_exit("failed to open file\n"), NULL);
-	map = malloc(sizeof(char *) * (len + 1));
-	if (!map)
-		return (ft_exit("failed to allocate region\n"), NULL);
-	i = 0;
-	while ((map[i] = get_next_line(cub->fd)))
-		i++;
-	map[i] = NULL;
-	return (map);
-}
-
-void	cal_len(int *map_height, int *map_width, t_cube *cub)
-{
-	int	row_len;
-
-	while (cub->mapp[*map_height])
-	{
-		row_len = 0;
-		while (cub->mapp[*map_height][row_len])
-			row_len++;
-		if (row_len > *map_width)
-			*map_width = row_len;
-		(*map_height)++;
-	}
-}
-
-int	tile_size(int map_height, int map_width)
-{
-	int	tile_size_w;
-	int	tile_size_h;
-	int	tile_size;
-
-	tile_size_w = (WIDTH * 0.8) / map_width;
-	tile_size_h = (HEIGHT * 0.8) / map_height;
-	tile_size = tile_size_h;
-	if (tile_size_w < tile_size_h)
-		tile_size = tile_size_w;
-	if (tile_size < 10)
-		tile_size = 10;
-	if (tile_size > 30)
-		tile_size = 30;
-	return tile_size;
-}
-
-void draw_map(t_cube *cub)
-{
-    int map_height;
-    int map_width;
-    int x;
-    int y;
-
-    map_height = 0;
-    map_width = 0;
-    cal_len(&map_height, &map_width, cub);
-    cub->tile_size = tile_size(map_height, map_width);
-    cub->offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
-    cub->offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2;
-    y = 0;
-    while (cub->mapp[y])
-    {
-        x = 0;
-        while (cub->mapp[y][x])
+        int cmp = ft_strlen(file) - 4;
+        int i = 0; // split with '/'
+        if (!ft_strcmp(file, ".cub"))
+                return (1);
+        while (i < cmp && file[i])
         {
-            cub->pixel_x = cub->offset_x + (x * cub->tile_size);
-            cub->pixel_y = cub->offset_y + (y * cub->tile_size);
-            for (int i = 0; i < cub->tile_size; i++)
-            {
-                for (int j = 0; j < cub->tile_size; j++)
-                {
-                    if (cub->pixel_x + i < WIDTH && cub->pixel_y + j < HEIGHT)
-                    {
-                        if (y == (int)cub->player_y && x == (int)cub->player_x)
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF0000);
-                        else if (cub->mapp[y][x] == '1')
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF00FF);
-                        else if (cub->mapp[y][x] == '0' || cub->mapp[y][x] == 'N')
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFFFFFF);
-                    }
-                }
-            }
-            x++;
+                i++;
         }
-        y++;
-    }
+        if (ft_strcmp(&file[i], ".cub"))
+                return (1);
+        return (0);
 }
 
-void	find_player(t_cube	*cub)
+void basic_parse(int ac, char **av)
 {
-	int	y;
-	int	x;
-
-	y = 0;
-	while (cub->mapp[y])
-	{
-		x = 0;
-		while (cub->mapp[y][x])
-		{
-			if (cub->mapp[y][x] == 'N')
-			{
-				cub->player_y = y;
-				cub->player_x = x;
-				return ;
-			}
-			x++;
-		}
-		y++;
-	}
+        if (ac != 2)
+                ft_exit(MSG_ERR);
+        if (check_extension(av[1]))
+                ft_exit(EXT_ERR);
 }
 
-void	hooks(void *param)
+void arr_free(char **str)
 {
-	t_cube	*cub;
-
-	cub = (t_cube *)param;
-	float	new_x = cub->player_x;
-	float	new_y = cub->player_y;
-
-	cub = (t_cube *)param;
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-	    new_y -= cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-        new_y += cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-        new_x -= cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-        new_x += cub->move_speed;
-    if (cub->mapp[(int)new_y][(int)new_x] != '1')
-    {
-        cub->player_x = new_x;
-        cub->player_y = new_y;
-    }
-    mlx_delete_image(cub->mlx, cub->img);
-    cub->img = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
-    draw_map(cub);
-    mlx_image_to_window(cub->mlx, cub->img, 0, 0);
+        int i = 0;
+        if (str)
+        {
+                while (str[i])
+                {
+                        free(str[i]);
+                        i++;
+                }
+                free(str);
+        }
 }
 
-void	exit_fun(void *param)
+char *rm_new_line(char *str)
 {
-	t_cube	*cub;
+        char    **sp;
+        char    *ptr;
 
-	cub = (t_cube *) param;
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
-	{
-		mlx_close_window(cub->mlx);
-		exit(EXIT_SUCCESS);
-	}
+        sp = ft_split(str);
+        if (!sp)
+                return (NULL);
+        if (arr_len(sp) == 3 && sp[2][0] == '\n')
+                sp[2] = NULL;
+        if (arr_len(sp) != 2)
+                ft_exit("Map Not Valid");
+        ptr = strdup(sp[1]);
+        if (ptr && ptr[ft_strlen(ptr) - 1] == '\n')
+                ptr[ft_strlen(ptr) - 1] = '\0';
+        arr_free(sp);
+        return (ptr);
+}
+
+int empty_line(char *line)
+{
+        size_t i = 0;
+        while (line[i])
+        {
+                if (line[i] != 32 && line[i] != '\t' && line[i] != '\n')
+                        return (0);
+                i++;
+        }
+        return (1);
+}
+
+int only_digit(char *str)
+{
+        int  i = 0;
+        while (str[i])
+        {
+                if (!(str[i] >= '0' && str[i] <= '9'))
+                        return (0);
+                i++;
+        }
+        return (1);
+}
+
+int color_set(t_color *color, char *line)
+{
+        char *clean_line;
+        char **sp;
+
+        clean_line = rm_new_line(line);
+        if (!clean_line)
+                return (1); // return and free .
+         
+        sp = ft_splitv2(clean_line, ',');
+        if (!sp)
+                return (1);
+        int i = 0;
+        int rgb[4];
+        while (sp[i])
+        {
+                if (!only_digit(sp[i]))
+                {
+                        return (2); // free && print_err && exit
+                }
+                rgb[i] = atoi(sp[i]);
+                i++;
+        }
+        color->r = rgb[0];
+        color->g = rgb[1];
+        color->b = rgb[2];
+        color->a = 1;
+        return (0);
+}
+
+size_t arr_len(char **arr)
+{
+        size_t i;
+
+        i = 0;
+        if (!arr)
+                return (0);
+        while (arr[i])
+                i++;
+        return (i);
+}
+
+char **add_arr(char **arr, char *str)
+{
+        char    **new_arr;
+        size_t  len;
+        int     i;
+
+        len = arr_len(arr);
+        i = 0;
+        new_arr = malloc(sizeof(char *) * (len + 2));
+        if (!new_arr)
+                return (NULL);
+        while (arr && arr[i])
+        {
+                new_arr[i] = arr[i];
+                i++;
+        }
+        if (str)
+                new_arr[i++] = strdup(str);
+        new_arr[i] = NULL; 
+        return (new_arr);
+}
+
+int only_one(char *str)
+{
+        size_t i;
+
+        i = 0;
+        if (!str)
+                return (0);
+        if (!str[0])
+                return (0);
+        while (str[i] && (str[i] == '1' || str[i] == 32 || str[i] == '\t' || str[i] == '\n'))
+        {
+                i++;
+        }
+        if (i == ft_strlen(str))
+                return (1);
+
+        return (0);
+}
+
+int set_grid(t_cub *cub, char *line, int *i)
+{
+        cub->map.map = add_arr(cub->map.map, line);
+        free(line);
+        while (true)
+        {
+                line = get_next_line(cub->map.fd);
+                if (!line)
+                        break;
+                else if (empty_line(line))
+                {
+                        free(line);
+                        ft_exit("Map Not Valid\n");
+                }
+                else if (only_one(line))
+                {
+                        *i += 1;
+                        cub->map.map = add_arr(cub->map.map, line);
+                        free(line);
+                        break ;
+                }
+                else
+                        cub->map.map = add_arr(cub->map.map, line);
+                free(line);
+        }
+        return (0);
+}
+
+void init_info(char *info[7])
+{
+        info[0] = "NO";
+        info[1] = "SO";
+        info[2] = "WE";
+        info[3] = "EA";
+        info[4] = "F";
+        info[5] = "C";
+        info[6] = NULL;
+}
+
+void set_info(char *line, t_cub *cub, char *key)
+{
+        if (!ft_strncmp(key, "NO", 2))
+                cub->map.north_texture = rm_new_line(line); // check for NULL
+        else if (!ft_strncmp(key, "SO", 2))
+                cub->map.south_texture = rm_new_line(line);
+        else if (!ft_strncmp(key, "WE", 2))
+                cub->map.west_texture = rm_new_line(line);
+        else if (!ft_strncmp(key, "EA", 2))
+                cub->map.east_texture = rm_new_line(line);
+        else if (!ft_strncmp(key, "F", 2))
+        {
+                if (color_set(&cub->map.floor, line) == 2)
+                        ft_exit("Map Not Valid");
+        }
+        else if (!ft_strncmp(key, "C", 2))
+        {
+                if (color_set(&cub->map.ceil, line) == 2)
+                        ft_exit("Map Not Valid");
+        }
+}
+
+int     check_line(char *info[7], char *line, t_cub *cub)
+{
+        int i = 0;
+        while (info[i])
+        {
+                if (starts_with(line, info[i]))
+                {
+                        set_info(line, cub, info[i]);
+                        return (0);
+                }
+                i++;
+        }
+        return (1);
+}
+
+void read_map(char *file, t_cub *cub)
+{
+        char *line;
+        cub->map.fd = open(file, O_RDONLY);
+        char *info[7];
+
+        init_info(info);
+        if (cub->map.fd < 0)
+                ft_exit("File Not Found\n");
+
+
+        int i = 0;
+        line = ft_strdup("");
+        while (true)
+        {
+                //free(line);
+                line = get_next_line(cub->map.fd);
+                if (!line)
+                        ft_exit("Map Not Valid");
+                else if (empty_line(line))
+                {
+                        free(line);
+                        continue ;
+                }
+                else if (only_one(line))
+                {
+                        free(line);
+                        break ;
+                }
+                if (check_line(info, line, cub))
+                {
+                        free(line);
+                        ft_exit("Map Not Valid");
+                }
+                i++;
+        }
+        if (i != 6)
+                ft_exit("Map Not Valid");
+        while (true)
+        {
+                line = get_next_line(cub->map.fd);
+                if (!line)
+                        ft_exit("Map Not Valid");
+                else if (empty_line(line))
+                {
+                        free(line);
+                        continue ;
+                }
+                else
+                        break;
+        }
+        set_grid(cub, line, &i);
+        if (i != 7)
+                ft_exit("Map Not Valid");
+}
+
+void print_cub(t_cub *cub)
+{
+        printf("--------------------------------------------\n");
+        printf("color ceil : %d-%d-%d-%d\n", cub->map.ceil.a, cub->map.ceil.b, cub->map.ceil.g, cub->map.ceil.r);
+        printf("color floor : %d-%d-%d-%d\n", cub->map.floor.a, cub->map.floor.b, cub->map.floor.g, cub->map.floor.r);
+        printf("no : [%s]\n", cub->map.north_texture);
+        printf("so : [%s]\n", cub->map.south_texture);
+        printf("ea : [%s]\n", cub->map.east_texture);
+        printf("we : [%s]\n", cub->map.west_texture);
+        for (int i = 0; cub->map.map[i];i++)
+                printf("%s", cub->map.map[i]);
+        printf("--------------------------------------------\n");
 }
 
 int main(int ac, char **av)
 {
         t_cub cub;
 
-	if (ac != 2)
-		return (ft_putstr_fd("Usage: ./cub3D file.cub\n", 2), 1);
-	cub.mapp = read_map(av, &cub);
-	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", true);
-	if (!cub.mlx)
-		return (ft_putstr_fd("failed to intialize mlx pointer\n", 2), 1);
-	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
-	if (!cub.img)
-		return (ft_putstr_fd("failed to intialize img pointer\n", 2), 1);
-	cub.move_speed = 0.17;
-	find_player(&cub);
-	draw_map(&cub);
-	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
-	mlx_loop_hook(cub.mlx, hooks, &cub);
-	mlx_loop_hook(cub.mlx, exit_fun, &cub);
-	mlx_loop(cub.mlx);
-	return (0);
+        cub.map.map  = NULL;
+        basic_parse(ac, av);
+        read_map(av[1], &cub);
+        print_cub(&cub);
+        cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
+        if (!cub.mlx)
+                ft_error();
+        mlx_loop(cub.mlx);
+        return (0);
 }
