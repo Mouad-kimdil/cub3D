@@ -71,46 +71,50 @@ int	tile_size(int map_height, int map_width)
 	return tile_size;
 }
 
-void draw_map(t_cube *cub)
+void	draw_map(t_cube *cub)
 {
-    int map_height;
-    int map_width;
-    int x;
-    int y;
+	int map_height;
+	int map_width;
+	int	i;
+	int	j;
 
-    map_height = 0;
-    map_width = 0;
-    cal_len(&map_height, &map_width, cub);
-    cub->tile_size = tile_size(map_height, map_width);
-    cub->offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
-    cub->offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2;
-    y = 0;
-    while (cub->mapp[y])
-    {
-        x = 0;
-        while (cub->mapp[y][x])
-        {
-            cub->pixel_x = cub->offset_x + (x * cub->tile_size);
-            cub->pixel_y = cub->offset_y + (y * cub->tile_size);
-            for (int i = 0; i < cub->tile_size; i++)
-            {
-                for (int j = 0; j < cub->tile_size; j++)
-                {
-                    if (cub->pixel_x + i < WIDTH && cub->pixel_y + j < HEIGHT)
-                    {
-                        if (y == (int)cub->player_y && x == (int)cub->player_x)
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF0000);
-                        else if (cub->mapp[y][x] == '1')
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF00FF);
-                        else if (cub->mapp[y][x] == '0' || cub->mapp[y][x] == 'N')
-                            mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFFFFFF);
-                    }
-                }
-            }
-            x++;
-        }
-        y++;
-    }
+	map_height = 0;
+	map_width = 0;
+	cal_len(&map_height, &map_width, cub);
+	cub->tile_size = tile_size(map_height, map_width);
+	cub->offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
+	cub->offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2;
+	cub->y = 0;
+	while (cub->mapp[cub->y])
+	{
+		cub->x = 0;
+		while (cub->mapp[cub->y][cub->x])
+		{
+			cub->pixel_x = cub->offset_x + (cub->x * cub->tile_size);
+			cub->pixel_y = cub->offset_y + (cub->y * cub->tile_size);
+			i = 0;
+			while (i < cub->tile_size)
+			{
+				j = 0;
+				while (j < cub->tile_size)
+				{
+					if (cub->pixel_x + i < WIDTH && cub->pixel_y + j < HEIGHT)
+					{
+						if (cub->y == (int)cub->player_y && cub->x == (int)cub->player_x)
+							mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF0000);
+						else if (cub->mapp[cub->y][cub->x] == '1')
+							mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFF00FF);
+						else if (cub->mapp[cub->y][cub->x] == '0' || cub->mapp[cub->y][cub->x] == 'N')
+							mlx_put_pixel(cub->img, cub->pixel_x + i, cub->pixel_y + j, 0xFFFFFF);
+					}
+					j++;
+				}
+				i++;
+			}
+			cub->x++;
+		}
+		cub->y++;
+	}
 }
 
 void	find_player(t_cube	*cub)
@@ -119,6 +123,8 @@ void	find_player(t_cube	*cub)
 	int	x;
 
 	y = 0;
+	cub->player_x = 0;
+	cub->player_y = 0;
 	while (cub->mapp[y])
 	{
 		x = 0;
@@ -146,22 +152,22 @@ void	hooks(void *param)
 
 	cub = (t_cube *)param;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-	    new_y -= cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-        new_y += cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-        new_x -= cub->move_speed;
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-        new_x += cub->move_speed;
-    if (cub->mapp[(int)new_y][(int)new_x] != '1')
-    {
-        cub->player_x = new_x;
-        cub->player_y = new_y;
-    }
-    mlx_delete_image(cub->mlx, cub->img);
-    cub->img = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
-    draw_map(cub);
-    mlx_image_to_window(cub->mlx, cub->img, 0, 0);
+		new_y -= cub->move_speed;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
+		new_y += cub->move_speed;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
+		new_x -= cub->move_speed;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
+		new_x += cub->move_speed;
+	if (cub->mapp && cub->mapp[(int)new_y][(int)new_x] != '1')
+	{
+		cub->player_x = new_x;
+		cub->player_y = new_y;
+		mlx_delete_image(cub->mlx, cub->img);
+		cub->img = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
+		draw_map(cub);
+		mlx_image_to_window(cub->mlx, cub->img, 0, 0);
+	}
 }
 
 void	exit_fun(void *param)
