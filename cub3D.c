@@ -53,6 +53,24 @@ void	cal_len(int *map_height, int *map_width, t_cube *cub)
 	}
 }
 
+int	tile_size(int map_height, int map_width)
+{
+	int	tile_size_w;
+	int	tile_size_h;
+	int	tile_size;
+
+	tile_size_w = (WIDTH * 0.8) / map_width;
+	tile_size_h = (HEIGHT * 0.8) / map_height;
+	tile_size = tile_size_h;
+	if (tile_size_w < tile_size_h)
+		tile_size = tile_size_w;
+	if (tile_size < 10)
+		tile_size = 10;
+	if (tile_size > 30)
+		tile_size = 30;
+	return tile_size;
+}
+
 void draw_map(t_cube *cub)
 {
     int map_height;
@@ -60,20 +78,20 @@ void draw_map(t_cube *cub)
     int x;
     int y;
 
-    cub->tile_size = 28;
     map_height = 0;
     map_width = 0;
     cal_len(&map_height, &map_width, cub);
-    int offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
-    int offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2; 
+    cub->tile_size = tile_size(map_height, map_width);
+    cub->offset_x = (WIDTH - (map_width * cub->tile_size)) / 2;
+    cub->offset_y = (HEIGHT - (map_height * cub->tile_size)) / 2;
     y = 0;
     while (cub->mapp[y])
     {
         x = 0;
         while (cub->mapp[y][x])
         {
-            cub->pixel_x = offset_x + (x * cub->tile_size);
-            cub->pixel_y = offset_y + (y * cub->tile_size);
+            cub->pixel_x = cub->offset_x + (x * cub->tile_size);
+            cub->pixel_y = cub->offset_y + (y * cub->tile_size);
             for (int i = 0; i < cub->tile_size; i++)
             {
                 for (int j = 0; j < cub->tile_size; j++)
