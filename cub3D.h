@@ -6,7 +6,7 @@
 /*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:02:14 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:43:35 by shisui           ###   ########.fr       */
+/*   Updated: 2024/12/27 00:38:33 by shisui           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ typedef	struct s_cube
 {
 	mlx_t		*mlx;
 	mlx_image_t	*img;
-	char	**mapp;
+	char		**mapp;
 	int		fd;
 }	t_cube;
 
