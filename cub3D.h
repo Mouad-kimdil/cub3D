@@ -90,6 +90,7 @@ int     ft_strncmp(const char *s1, const char *s2, size_t n);
 int     ft_is_space(char c);
 size_t  arr_len(char **arr);
 char	**ft_splitv2(char const *s, char c);
+char	*ft_strrchr(char *s, int c);
 
 #endif
 

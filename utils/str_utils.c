@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 22:56:08 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 20:32:43 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/27 22:47:36 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,21 @@ int     ft_strncmp(const char *s1, const char *s2, size_t n)
                 i++;
         }
         return (s1[i] - s2[i]);
+}
+
+char	*ft_strrchr(char *s, int c)
+{
+	unsigned char	a;
+	size_t			len;
+
+	if (!*s && c == 0)
+		return ((char *)s);
+	len = ft_strlen(s) + 1;
+	a = (unsigned char)c;
+	while (len--) 
+	{
+		if (*(s + len) == a)
+			return ((char *)s + len);
+	}
+	return (NULL);
 }
