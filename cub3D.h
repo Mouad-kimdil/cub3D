@@ -81,8 +81,8 @@ typedef	struct s_cube
 //utils
 void    ft_putstr_fd(const char *str, int fd);
 size_t	ft_strlen(char *str);
-void    ft_exit(const char *msg);
-void    ft_error(void);
+void    ft_exit(const char *msg, t_cub *cub, int flag);
+void    ft_error(t_cub *cub, int flag);
 int     ft_strcmp(const char *s1, const char *s2);
 int     starts_with(char *line, char *str);
 char	**ft_split(char const *s);
@@ -91,6 +91,23 @@ int     ft_is_space(char c);
 size_t  arr_len(char **arr);
 char	**ft_splitv2(char const *s, char c);
 char	*ft_strrchr(char *s, int c);
+void    clean_cub(t_cub *cub);
+size_t  arr_len(char **arr);
+char    **add_arr(char **arr, char *str);
+
+//parsing
+int     check_extension(char *file, char *end);
+void    basic_parse(t_cub *cub, int ac, char **av);
+void    arr_free(char **str);
+char    *rm_new_line(t_cub * cub, char *str);
+int     empty_line(char *line);
+int     only_one(char *str);
+int     only_digit(char *str);
+void    init_info(char *info[7]);
+int     check_line(char *info[7], char *line, t_cub *cub);
+int     set_info(char *key, char *line, t_cub * cub, int f);
+void    set_info_helper(char *value, t_cub *cub, char *key);
+int     color_set(t_cub *cub, t_color *color, char *clean_line);
 
 #endif
 
