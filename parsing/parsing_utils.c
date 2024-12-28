@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 00:43:16 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/28 00:47:24 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/28 08:06:58 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,10 @@ char *rm_new_line(t_cub * cub, char *str)
         if (!sp)
                 return (NULL);
         if (arr_len(sp) == 3 && sp[2][0] == '\n')
+        {
+                free(sp[2]);
                 sp[2] = NULL;
+        }
         if (arr_len(sp) != 2)
         {
                 arr_free(sp);

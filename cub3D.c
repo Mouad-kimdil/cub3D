@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/28 00:47:18 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/28 08:20:19 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,21 @@
 
 int color_set(t_cub *cub, t_color *color, char *clean_line)
 {
+        int     x = 0;
+        int     j = 0;
         char **sp;
-
+        
+        
+        while (clean_line[x])
+        {
+                if (clean_line[x] == ',')
+                        j++;
+                x++;
+        }
+        if (j != 2)
+                return (free(clean_line), 2);
         sp = ft_splitv2(clean_line, ',');
-        //free(clean_line);
+        free(clean_line);
         if (!sp)
                 return (1);
         if (arr_len(sp) != 3)
@@ -118,22 +129,11 @@ int set_info(char *key, char *line, t_cub * cub, int f)
         }
         else if (!f)
         {
-                while (text[i])
-                {
-                        if (text[i] == ',' && text[i + 1] == ',')
-                                return (free(text), 0);
-                        else
-                        {
-                                set_info_helper(text, cub, key);
-                                return (1);
-                        }
-                        i++;
-                }
+                set_info_helper(text, cub, key);
         }
 
         return (1);
 }
-
 
 void read_map(char *file, t_cub *cub)
 {
@@ -179,6 +179,7 @@ void read_map(char *file, t_cub *cub)
 
 void print_cub(t_cub *cub)
 {
+        printf("\e[0;31m");
         printf("--------------------------------------------\n");
         printf("color ceil : %d-%d-%d-%d\n", cub->map.ceil.a, cub->map.ceil.b, cub->map.ceil.g, cub->map.ceil.r);
         printf("color floor : %d-%d-%d-%d\n", cub->map.floor.a, cub->map.floor.b, cub->map.floor.g, cub->map.floor.r);
@@ -188,12 +189,13 @@ void print_cub(t_cub *cub)
         printf("we : [%s]\n", cub->map.west_texture);
         if (cub->map.map)
         {
-                for (int i = 0; cub->map.map[i];i++)
+                for (int i = 0; cub->map.map[i]; i++)
                         printf("%s", cub->map.map[i]);
         }
         else
                 printf("map : (null)\n");
         printf("--------------------------------------------\n");
+        printf("\e[0;37m");
 }
 
 int main(int ac, char **av)
@@ -203,6 +205,7 @@ int main(int ac, char **av)
         memset(&cub, 0, sizeof(t_cub));
         cub.map.fd = -1;
         print_cub(&cub);
+        puts("ook");
         basic_parse(&cub, ac, av);
         read_map(av[1], &cub);
         print_cub(&cub);

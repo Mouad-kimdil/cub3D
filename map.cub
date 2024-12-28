@@ -1,11 +1,10 @@
 NO             ./textures/wall_north.png
-WE ./textures/wall_west.png 
+WE ./textures/wall_west.png
 EA ./textures/wall_east.png   
 SO ./textures/wall_south.png    
 
 F 120,112,123
 C 135,206,235        
-
 
         1111111111111111111111111
         1000000000110000000000001
