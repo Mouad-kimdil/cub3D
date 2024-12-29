@@ -83,6 +83,29 @@ int count_char(char *str)
     return (j);
 }
 
+int  check_is_bounded(char **map, int i)
+{
+    size_t x = 0;
+    size_t l = ft_strlen(map[i - 1]);
+    size_t k = ft_strlen(map[i + 1]);
+    while (map[i][x])
+    {
+        if (map[i][x] == '0')
+        {
+            if (x >= l || x >= k)
+                return (1);
+            
+           if (map[i - 1][x] != '0' && map[i - 1][x] != '1')
+            return (1); 
+           if (map[i + 1][x] != '0' && map[i + 1][x] != '1')
+            return (1);
+
+        }
+        x++;
+    }
+    return (0);
+}
+
 int check_map(t_map *map)
 {
     int i = 0;
@@ -99,7 +122,7 @@ int check_map(t_map *map)
             if (!only_one(map->map[0]) || !only_one(map->map[l - 1]))
                 return (1);
         }
-        else if (check_boundries(map->map[i]))
+        else if (check_boundries(map->map[i]) || check_is_bounded(map->map, i))
             return (1);
         p += count_char(map->map[i]);
         if (p > 1)
@@ -296,6 +319,7 @@ int check_map_spaces(t_cub *cub)
 }
 
 
+
 void parse_map_content(t_cub *cub)
 {
     // if (check_texture(&cub->map))
@@ -303,7 +327,7 @@ void parse_map_content(t_cub *cub)
     if (!check_colors(&cub->map.ceil) || !check_colors(&cub->map.floor))
         ft_exit("Error Color", cub, 1);         
     if (check_map(&cub->map))
-        ft_exit("Error ----  Mapp", cub, 1);         
+        ft_exit("Error ----**  Mapp", cub, 1);         
     if (check_map_spaces(cub))
         ft_exit("Error  space map", cub, 1);         
     print_cub(cub);
