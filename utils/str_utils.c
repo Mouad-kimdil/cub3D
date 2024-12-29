@@ -83,3 +83,15 @@ char	*ft_strrchr(char *s, int c)
 	}
 	return (NULL);
 }
+
+int     str_include(char *str, char c)
+{
+        int i = 0;
+        while (str[i])
+        {
+                if (str[i] == c)
+                        return (1);
+                i++;
+        }
+        return (0);
+}

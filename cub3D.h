@@ -41,6 +41,7 @@ typedef struct s_map
 {
         int          fd;
         char         **map;
+        char         **dup_map;
         char         *north_texture;
         char         *south_texture;
         char         *west_texture;
@@ -94,6 +95,8 @@ char	*ft_strrchr(char *s, int c);
 void    clean_cub(t_cub *cub);
 size_t  arr_len(char **arr);
 char    **add_arr(char **arr, char *str);
+int     str_include(char *str, char c);
+void print_cub(t_cub *cub);
 
 //parsing
 int     check_extension(char *file, char *end);
@@ -108,6 +111,7 @@ int     check_line(char *info[7], char *line, t_cub *cub);
 int     set_info(char *key, char *line, t_cub * cub, int f);
 void    set_info_helper(char *value, t_cub *cub, char *key);
 int     color_set(t_cub *cub, t_color *color, char *clean_line);
+void    parse_map_content(t_cub *cub);
 
 #endif
 

@@ -49,7 +49,7 @@ char *rm_new_line(t_cub * cub, char *str)
         if (arr_len(sp) != 2)
         {
                 arr_free(sp);
-                ft_exit("Map Not Valid", cub, 1);
+                ft_exit("Map Not Vjjjalid", cub, 1);
         }
         ptr = strdup(sp[1]);
         if (ptr && ptr[ft_strlen(ptr) - 1] == '\n')

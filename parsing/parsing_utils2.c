@@ -7,7 +7,7 @@ int only_one(char *str)
         i = 0;
         if (!str)
                 return (0);
-        if (!str[0])
+        if (!str[0] || str[0] == '\n')
                 return (0);
         while (str[i] && (str[i] == '1' || str[i] == 32 || str[i] == '\t' || str[i] == '\n'))
         {

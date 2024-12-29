@@ -24,4 +24,5 @@ void clean_cub(t_cub *cub)
         free(cub->map.east_texture);
         free(cub->map.west_texture);
         arr_free(cub->map.map);
+        arr_free(cub->map.dup_map);
 }

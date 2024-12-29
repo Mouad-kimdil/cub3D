@@ -12,8 +12,6 @@
 
 #include "cub3D.h"
 
-
-
 int color_set(t_cub *cub, t_color *color, char *clean_line)
 {
         int     x = 0;
@@ -55,7 +53,18 @@ int color_set(t_cub *cub, t_color *color, char *clean_line)
         return (0);
 }
 
-int set_grid(t_cub *cub, char *line, int *i)
+int check_line_char(char *line)
+{
+        int i = 0;
+        while (line[i])
+        {
+                if (!str_include("NSWE01\n \t", line[i]))
+                        return (1);
+                i++;
+        }
+        return (0);
+}
+int set_grid(t_cub *cub, char *line)
 {
         cub->map.map = add_arr(cub->map.map, line);
         free(line);
@@ -64,20 +73,12 @@ int set_grid(t_cub *cub, char *line, int *i)
                 line = get_next_line(cub->map.fd);
                 if (!line)
                         break;
-                else if (empty_line(line))
+                cub->map.map = add_arr(cub->map.map, line);
+                if (only_one(line))
                 {
-                        free(line);
-                        ft_exit("Map Not Valid\n", cub, 1);
-                }
-                else if (only_one(line))
-                {
-                        *i += 1;
-                        cub->map.map = add_arr(cub->map.map, line);
                         free(line);
                         break ;
                 }
-                else
-                        cub->map.map = add_arr(cub->map.map, line);
                 free(line);
         }
         return (0);
@@ -135,6 +136,24 @@ int set_info(char *key, char *line, t_cub * cub, int f)
         return (1);
 }
 
+int check_rest(t_cub *cub)
+{
+        char *line = NULL;
+        while (true)
+        {
+                line =get_next_line(cub->map.fd);
+                if (!line)
+                        break;
+                if (!empty_line(line))
+                {
+                        printf("[[%s", line);
+                        return (1);
+                }
+                free(line);
+        }
+        return (0);
+}
+
 void read_map(char *file, t_cub *cub)
 {
         char *line;
@@ -150,7 +169,7 @@ void read_map(char *file, t_cub *cub)
         {
                 line = get_next_line(cub->map.fd);
                 if (!line)
-                        ft_exit("Map Not Valid\n", cub, 1);
+                        ft_exit("Map --- Not Valid\n", cub, 1);
                 else if (empty_line(line))
                 {
                         free(line);
@@ -161,7 +180,7 @@ void read_map(char *file, t_cub *cub)
                 if (check_line(info, line, cub))
                 {
                         free(line);
-                        ft_exit("Map Not Valid\n", cub, 1);
+                        ft_exit("Map -- Not Valid\n", cub, 1);
                 }
                 free(line);
                 i++;
@@ -170,11 +189,12 @@ void read_map(char *file, t_cub *cub)
         if (i != 6)
         {
                 free(line);
-                ft_exit("Map Not Valid\n", cub, 1);
+                ft_exit("Map :Not Valid\n", cub, 1);
         }
-        set_grid(cub, line, &i);
-        if (i != 7)
-                ft_exit("Map Not Valid\n", cub, 1);
+        set_grid(cub, line);
+        if (check_rest(cub))
+                ft_exit("Map :Not Valid\n", cub, 1);
+        parse_map_content(cub);
 }
 
 void print_cub(t_cub *cub)
@@ -187,10 +207,10 @@ void print_cub(t_cub *cub)
         printf("so : [%s]\n", cub->map.south_texture);
         printf("ea : [%s]\n", cub->map.east_texture);
         printf("we : [%s]\n", cub->map.west_texture);
-        if (cub->map.map)
+        if (cub->map.dup_map)
         {
-                for (int i = 0; cub->map.map[i]; i++)
-                        printf("%s", cub->map.map[i]);
+                for (int i = 0; cub->map.dup_map[i]; i++)
+                        printf("[%s]\n", cub->map.dup_map[i]);
         }
         else
                 printf("map : (null)\n");
@@ -204,11 +224,8 @@ int main(int ac, char **av)
 
         memset(&cub, 0, sizeof(t_cub));
         cub.map.fd = -1;
-        print_cub(&cub);
-        puts("ook");
         basic_parse(&cub, ac, av);
         read_map(av[1], &cub);
-        print_cub(&cub);
         cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
         if (!cub.mlx)
                 ft_error(&cub, 1);
