@@ -39,7 +39,7 @@ int     check_line(char *info[7], char *line, t_cub *cub)
                 {
                         if (!ft_strcmp(info[i], "F") || !ft_strcmp(info[i], "C")) 
                         {
-                                if (!set_info(info[i], line, cub, 0))
+                                if (!set_info(&info[i], line, cub, 0))
                                 {
                                     free(line);
                                     ft_exit("Collooor \n", cub, 1);
@@ -47,7 +47,7 @@ int     check_line(char *info[7], char *line, t_cub *cub)
                         }
                         else
                         {
-                                if (!set_info(info[i], line, cub, 1))
+                                if (!set_info(&info[i], line, cub, 1))
                                 {
                                     free(line);
                                     ft_exit("Collooor \n", cub, 1);

@@ -107,7 +107,7 @@ void set_info_helper(char *value, t_cub *cub, char *key)
 }
 
 
-int set_info(char *key, char *line, t_cub * cub, int f)
+int set_info(char **key, char *line, t_cub * cub, int f)
 {
         char *exts[4] = {".png", ".xpm", ".xpm42", NULL};
         char *text = rm_new_line(cub, line); 
@@ -120,7 +120,8 @@ int set_info(char *key, char *line, t_cub * cub, int f)
                 {
                         if (!check_extension(text, exts[i])) // check if exits
                         {
-                                set_info_helper(text, cub, key);
+                                set_info_helper(text, cub, *key);
+                                *key = "";
                                 return (1);
                         }
                         i++;
@@ -130,7 +131,8 @@ int set_info(char *key, char *line, t_cub * cub, int f)
         }
         else if (!f)
         {
-                set_info_helper(text, cub, key);
+                set_info_helper(text, cub, *key);
+                *key = "";
         }
 
         return (1);

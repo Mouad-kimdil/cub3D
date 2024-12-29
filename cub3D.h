@@ -108,7 +108,7 @@ int     only_one(char *str);
 int     only_digit(char *str);
 void    init_info(char *info[7]);
 int     check_line(char *info[7], char *line, t_cub *cub);
-int     set_info(char *key, char *line, t_cub * cub, int f);
+int     set_info(char **key, char *line, t_cub * cub, int f);
 void    set_info_helper(char *value, t_cub *cub, char *key);
 int     color_set(t_cub *cub, t_color *color, char *clean_line);
 void    parse_map_content(t_cub *cub);
