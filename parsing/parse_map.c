@@ -6,15 +6,11 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/29 10:18:23 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/30 17:14:06 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3D.h"
-#include <math.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int     check_texture(t_map *map)
 {
@@ -83,29 +79,6 @@ int count_char(char *str)
     return (j);
 }
 
-int  check_is_bounded(char **map, int i)
-{
-    size_t x = 0;
-    size_t l = ft_strlen(map[i - 1]);
-    size_t k = ft_strlen(map[i + 1]);
-    while (map[i][x])
-    {
-        if (map[i][x] == '0')
-        {
-            if (x >= l || x >= k)
-                return (1);
-            
-           if (map[i - 1][x] != '0' && map[i - 1][x] != '1')
-            return (1); 
-           if (map[i + 1][x] != '0' && map[i + 1][x] != '1')
-            return (1);
-
-        }
-        x++;
-    }
-    return (0);
-}
-
 int check_map(t_map *map)
 {
     int i = 0;
@@ -122,7 +95,7 @@ int check_map(t_map *map)
             if (!only_one(map->map[0]) || !only_one(map->map[l - 1]))
                 return (1);
         }
-        else if (check_boundries(map->map[i]) || check_is_bounded(map->map, i))
+        else if (check_boundries(map->map[i]))
             return (1);
         p += count_char(map->map[i]);
         if (p > 1)
@@ -318,16 +291,102 @@ int check_map_spaces(t_cub *cub)
     return (0);
 }
 
+int in_bounds(t_map *map, int x, int y)
+{
+    return (x >= 0 && y >= 0 && x < arr_len(map->dup) && y < ft_strlen(map->dup[x]));
+}
+
+void flood_fill_recursive(t_map *map, int x, int y)
+{
+    if (!in_bounds(map, x, y))
+        return;
+
+    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V')
+        return;
+
+     map->dup[x][y] = 'V';
+
+    flood_fill_recursive(map, x - 1, y);
+    flood_fill_recursive(map, x + 1, y);
+    flood_fill_recursive(map, x, y - 1);
+    flood_fill_recursive(map, x, y + 1);
+}
+
+int check_place(char **dup, size_t i, size_t j)
+{
+        if (i > 0  && j >= ft_strlen(dup[i - 1]))
+                        return (puts("ook"), 1);
+        if (dup[i + 1] &&  j >= ft_strlen(dup[i + 1]))
+                        return (1);
+        return (0);
+}
+
+
+int is_valid_map(t_map *map)
+{
+        size_t i = 0;
+        size_t j = 0;
+        while (map->dup[i])
+        {
+                j = 0;
+                while (map->dup[i][j])
+                {
+                        if (map->dup[i][j] == 'V' && check_place(map->dup, i, j))
+                                        return (1);
+                        j++;
+                }
+                i++;
+        }
+        return (0);
+}
+
+int check_player_escape(t_map *map)
+{
+        int player[2];
+        map->dup = dup_map(map);
+
+        int i = 0;
+        int j = 0;
+        int f = 0;
+        player[0] = -1;
+        player[1] = -1;
+        while (map->dup[i])
+        {
+                j = 0;
+                while (map->dup[i][j])
+                {
+                        if (str_include("NSWE", map->dup[i][j]))
+                        {
+                                f = 1;
+                                player[0] = i; 
+                                player[1] = j;
+                                break ;
+                        }
+                        j++;
+                }
+                if (f)
+                        break;
+                i++;
+        }
+    if (player[0] != -1 && player[1] != -1)
+        flood_fill_recursive(map, player[0], player[1]);
+   if (is_valid_map(map))
+                return (1);
+    return (0);
+}
+
 
 
 void parse_map_content(t_cub *cub)
 {
-    // if (check_texture(&cub->map))
-    //     ft_exit("Error  -Texture", cub, 1);
+//     if (check_texture(&cub->map))
+//         ft_exit("Error  -Texture", cub, 1);
     if (!check_colors(&cub->map.ceil) || !check_colors(&cub->map.floor))
         ft_exit("Error Color", cub, 1);         
     if (check_map(&cub->map))
         ft_exit("Error ----**  Mapp", cub, 1);         
+    if (check_player_escape(&cub->map))
+        ft_exit("gggggg", cub, 1);
     if (check_map_spaces(cub))
         ft_exit("Error  space map", cub, 1);         
     print_cub(cub);

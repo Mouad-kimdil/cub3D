@@ -42,6 +42,7 @@ typedef struct s_map
         int          fd;
         char         **map;
         char         **dup_map;
+        char         **dup;
         char         *north_texture;
         char         *south_texture;
         char         *west_texture;

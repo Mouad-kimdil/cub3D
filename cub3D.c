@@ -209,10 +209,10 @@ void print_cub(t_cub *cub)
         printf("so : [%s]\n", cub->map.south_texture);
         printf("ea : [%s]\n", cub->map.east_texture);
         printf("we : [%s]\n", cub->map.west_texture);
-        if (cub->map.dup_map)
+        if (cub->map.map)
         {
-                for (int i = 0; cub->map.dup_map[i]; i++)
-                        printf("[%s]\n", cub->map.dup_map[i]);
+                for (int i = 0; cub->map.map[i]; i++)
+                        printf("[%s]\n", cub->map.map[i]);
         }
         else
                 printf("map : (null)\n");
