@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/30 17:14:06 by hel-asli         ###   ########.fr       */
+/*   Updated: 2024/12/30 21:28:38 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -211,86 +211,48 @@ int space_count(char *str)
 //         }
 //         return (0);
 // }
-
-int check_way(char **map, int i, int j)
+//
+//
+int ft_cond(char **map, int i, int j)
 {
-        if (j > 0 && map[i][j - 1] != '1' && !ft_is_space(map[i][j - 1]))
-                return (1);
-        while (map[i][j] && ft_is_space(map[i][j]))
-                j++;
-        if (map[i][j] && map[i][j] != '1' && !ft_is_space(map[i][j]))
-                return (1);
-                
-        return (0);
-}
-
-int check_up_down(char **map, int i, int j, int x)
-{
-        int s = space_count(&map[i][j]);
-        int n;
-        
-        if (i + x < 0 || !map[i + x])
-                return (1);
-        n = j;
-        while (n < j + s)
-        {
-                if (!map[i + x][n])
+        if (i > 0 && (map[i - 1][j] == '*' || map[i - 1][j] == 'B'))
                         return (1);
-                if (!ft_is_space(map[i + x][n]) && map[i + x][n] != '1')
-                        return (1);
-                n++;
-        }
-        return (0);
-}
-
-int check_helper(char **map, int i, int j)
-{
-        if (i > 0 && check_up_down(map, i, j, -1))
+        if (j > 0 && (map[i][j - 1] == '*' || map[i][j - 1] == 'B'))
                 return (1);
-        if (map[i + 1] && check_up_down(map, i, j, 1))
+        if (map[i][j + 1] == '*' || map[i][j + 1] == 'B')
                 return (1);
-        if (check_way(map, i, j))
+        if (map[i + 1] && (map[i + 1][j] == '*' || map[i + 1][j] == 'B'))
                 return (1);
         return (0);
 }
 
-int check_space_bound(t_map *map)
+int is_valid_helper(t_map *map)
 {
         int i = 0;
         int j = 0;
-        while (map->dup_map[i])
+        while (map->dup[i])
         {
                 j = 0;
-                while (map->dup_map[i][j])
+                while (map->dup[i][j])
                 {
-                        if (ft_is_space(map->dup_map[i][j]))
-                        {
-                                if (check_helper(map->dup_map, i, j))
-                                {
-                                        return (1);
-                                }
-                                j += space_count(&map->dup_map[i][j]);
-                        }
-                        else
-                                j++;
+                        if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
+                                return (1);
+                        j++;
                 }
                 i++;
         }
         return (0);
 }
 
-int check_map_spaces(t_cub *cub)
+int is_valid_map(t_map *map)
 {
-    cub->map.dup_map = dup_map(&cub->map); 
-    if (!cub->map.dup_map)
-        ft_exit("malloc", cub, 1);
-    normalise_map(&cub->map);
-    for (int i = 0; cub->map.dup[i]; i++)
-    {
-        printf("%s\n", cub->map.dup[i]);
-    }
-    if (check_space_bound(&cub->map))
+    map->dup_map = dup_map(map); 
+    if (!map->dup_map)
+            return (-1);
+    normalise_map(map);
+    if (is_valid_helper(map))
             return (1);
+        
     return (0);
 }
 
@@ -316,36 +278,7 @@ void flood_fill_recursive(t_map *map, int x, int y)
     flood_fill_recursive(map, x, y - 1);
     flood_fill_recursive(map, x, y + 1);
 }
-
-int check_place(char **dup, int i, int j)
-{
-        if (i > 0  && j >= ft_strlen(dup[i - 1]))
-                        return (1);
-        if (dup[i + 1] &&  j >= ft_strlen(dup[i + 1]))
-                        return (1);
-        return (0);
-}
-
-
-int is_valid_map(t_map *map)
-{
-        int i = 0;
-        int  j = 0;
-        while (map->dup[i])
-        {
-                j = 0;
-                while (map->dup[i][j])
-                {
-                        if (map->dup[i][j] == 'V' && check_place(map->dup, i, j))
-                                        return (1);
-                        j++;
-                }
-                i++;
-        }
-        return (0);
-}
-
-int check_player_escape(t_map *map)
+void  build_check_map(t_map *map)
 {
         int player[2];
         map->dup = dup_map(map);
@@ -373,9 +306,7 @@ int check_player_escape(t_map *map)
                         break;
                 i++;
         }
-    if (player[0] != -1 && player[1] != -1)
-        flood_fill_recursive(map, player[0], player[1]);
-    return (0);
+    flood_fill_recursive(map, player[0], player[1]);
 }
 
 
@@ -388,10 +319,9 @@ void parse_map_content(t_cub *cub)
         ft_exit("Error Color", cub, 1);         
     if (check_map(&cub->map))
         ft_exit("Error ----**  Mapp", cub, 1);         
-    if (check_player_escape(&cub->map))
-        ft_exit("gggggg", cub, 1);
-    if (check_map_spaces(cub))
-        ft_exit("Error  space map", cub, 1);         
+    build_check_map(&cub->map);
+    if (is_valid_map(&cub->map))
+        ft_exit("Error  mappppppp", cub, 1);         
     print_cub(cub);
 
 }
