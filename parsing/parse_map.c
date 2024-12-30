@@ -124,15 +124,14 @@ char **dup_map(t_map *map)
     return (dup_map);
 }
 
-size_t longest_len(t_map *map)
+int longest_len(char **map)
 {
     int i = 0;
-    size_t l = 0;
-    size_t m = 0;
-    m = 0;
-    while (map->dup_map[i])
+    int l = 0;
+    int m = 0;
+    while (map[i])
     {
-        l =  ft_strlen(map->dup_map[i]);
+        l =  ft_strlen(map[i]);
         if (l > m)
             m = l;
         i++;
@@ -154,7 +153,7 @@ char *normalise_line(char *str, size_t l)
        }
        while (i < l)
        {
-               ptr[i] = '1';
+               ptr[i] = '*';
                i++;
        }
        ptr[i] = '\0';
@@ -164,15 +163,15 @@ char *normalise_line(char *str, size_t l)
 void normalise_map(t_map *map)
 {
         int i = 0;
-        size_t l = longest_len(map);
+        int l = longest_len(map->dup);
         char *tmp;
-        while (map->dup_map[i])
+        while (map->dup[i])
         {
-                if (ft_strlen(map->dup_map[i]) != l)
+                if (ft_strlen(map->dup[i]) != l)
                 {
-                        tmp = normalise_line(map->dup_map[i], l);
-                        free(map->dup_map[i]);
-                        map->dup_map[i] = tmp;
+                        tmp = normalise_line(map->dup[i], l);
+                        free(map->dup[i]);
+                        map->dup[i] = tmp;
                 }
                 i++;         
         }
@@ -286,6 +285,10 @@ int check_map_spaces(t_cub *cub)
     if (!cub->map.dup_map)
         ft_exit("malloc", cub, 1);
     normalise_map(&cub->map);
+    for (int i = 0; cub->map.dup[i]; i++)
+    {
+        printf("%s\n", cub->map.dup[i]);
+    }
     if (check_space_bound(&cub->map))
             return (1);
     return (0);
@@ -301,21 +304,23 @@ void flood_fill_recursive(t_map *map, int x, int y)
     if (!in_bounds(map, x, y))
         return;
 
-    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V')
+    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B')
         return;
 
-     map->dup[x][y] = 'V';
-
+    if (map->dup[x][y] == '0')
+        map->dup[x][y] = 'V';
+    if (map->dup[x][y] == 32 || map->dup[x][y] == '\t')
+        map->dup[x][y] = 'B';
     flood_fill_recursive(map, x - 1, y);
     flood_fill_recursive(map, x + 1, y);
     flood_fill_recursive(map, x, y - 1);
     flood_fill_recursive(map, x, y + 1);
 }
 
-int check_place(char **dup, size_t i, size_t j)
+int check_place(char **dup, int i, int j)
 {
         if (i > 0  && j >= ft_strlen(dup[i - 1]))
-                        return (puts("ook"), 1);
+                        return (1);
         if (dup[i + 1] &&  j >= ft_strlen(dup[i + 1]))
                         return (1);
         return (0);
@@ -324,8 +329,8 @@ int check_place(char **dup, size_t i, size_t j)
 
 int is_valid_map(t_map *map)
 {
-        size_t i = 0;
-        size_t j = 0;
+        int i = 0;
+        int  j = 0;
         while (map->dup[i])
         {
                 j = 0;
@@ -370,8 +375,6 @@ int check_player_escape(t_map *map)
         }
     if (player[0] != -1 && player[1] != -1)
         flood_fill_recursive(map, player[0], player[1]);
-   if (is_valid_map(map))
-                return (1);
     return (0);
 }
 

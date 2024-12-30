@@ -27,7 +27,7 @@ void ft_putstr_fd(const char *str, int fd)
 
 int     starts_with(char *line, char *str)
 {
-        size_t i;
+        int i;
 
         i = 0;
         while (line[i] && str[i] && str[i] == line[i])

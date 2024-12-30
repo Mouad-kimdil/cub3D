@@ -1,8 +1,8 @@
 #include "../cub3D.h"
 
-size_t arr_len(char **arr)
+int arr_len(char **arr)
 {
-        size_t i;
+        int i;
 
         i = 0;
         if (!arr)
@@ -15,7 +15,7 @@ size_t arr_len(char **arr)
 char **add_arr(char **arr, char *str)
 {
         char    **new_arr;
-        size_t  len;
+        int  len;
         int     i;
 
         len = arr_len(arr);

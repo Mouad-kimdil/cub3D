@@ -2,7 +2,7 @@
 
 int only_one(char *str)
 {
-        size_t i;
+        int i;
 
         i = 0;
         if (!str)
