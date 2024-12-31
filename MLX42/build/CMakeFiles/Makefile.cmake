@@ -7,11 +7,11 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 # The top level Makefile was generated from the following files:
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
-  "/mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/CMakeLists.txt"
+  "/mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/CMakeLists.txt"
   "CMakeFiles/3.31.0/CMakeCCompiler.cmake"
   "CMakeFiles/3.31.0/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.31.0/CMakeSystem.cmake"
-  "/mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/cmake/Findglfw3.cmake"
+  "/mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/cmake/Findglfw3.cmake"
   "/usr/local/share/cmake-3.31/Modules/CMakeCCompiler.cmake.in"
   "/usr/local/share/cmake-3.31/Modules/CMakeCCompilerABI.c"
   "/usr/local/share/cmake-3.31/Modules/CMakeCInformation.cmake"

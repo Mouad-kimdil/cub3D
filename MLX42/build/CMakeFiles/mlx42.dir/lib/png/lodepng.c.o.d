@@ -1,7 +1,7 @@
 CMakeFiles/mlx42.dir/lib/png/lodepng.c.o: \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/lib/png/lodepng.c \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/lib/png/lodepng.c \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/lodepng/lodepng.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/lodepng/lodepng.h \
  /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/x86_64-linux-gnu/sys/cdefs.h \

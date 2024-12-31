@@ -1,5 +1,5 @@
 CMakeFiles/mlx42.dir/lib/glad/glad.c.o: \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/lib/glad/glad.c \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/lib/glad/glad.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/x86_64-linux-gnu/sys/cdefs.h \
@@ -29,8 +29,8 @@ CMakeFiles/mlx42.dir/lib/glad/glad.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib.h /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/glad/glad.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/KHR/khrplatform.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/glad/glad.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-linux-gnu/9/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \

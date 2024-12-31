@@ -1,7 +1,7 @@
 CMakeFiles/mlx42.dir/src/font/mlx_font.c.o: \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/src/font/mlx_font.c \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/src/font/mlx_font.c \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/src/font/font.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/src/font/font.h \
  /usr/lib/gcc/x86_64-linux-gnu/9/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/x86_64-linux-gnu/sys/cdefs.h \
@@ -16,15 +16,15 @@ CMakeFiles/mlx42.dir/src/font/mlx_font.c.o: \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/MLX42/MLX42_Int.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/MLX42/MLX42.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/MLX42/MLX42_Int.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/MLX42/MLX42.h \
  /usr/lib/gcc/x86_64-linux-gnu/9/include/stddef.h \
  /usr/lib/gcc/x86_64-linux-gnu/9/include/stdbool.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/lodepng/lodepng.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/lodepng/lodepng.h \
  /usr/include/string.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/glad/glad.h \
- /mnt/c/Users/hp/OneDrive/Desktop/raycasting/MLX42/include/KHR/khrplatform.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/glad/glad.h \
+ /mnt/c/Users/hp/OneDrive/Desktop/raycast/MLX42/include/KHR/khrplatform.h \
  /usr/include/GLFW/glfw3.h /usr/include/GL/gl.h /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \

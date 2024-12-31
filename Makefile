@@ -3,18 +3,21 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: shisui <shisui@student.42.fr>              +#+  +:+       +#+         #
+#    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2024/12/26 23:46:30 by shisui           ###   ########.fr        #
+#    Updated: 2024/12/31 18:54:32 by mkimdil          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -Ofast -fsanitize=address
+CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -Ofast #-fsanitize=address -g
 SRCS = cub3D.c utils/err_utils.c utils/str_utils.c get_next_line/get_next_line.c \
-		get_next_line/get_next_line_utils.c
+	get_next_line/get_next_line_utils.c utils/ft_split.c utils/ft_splitv2.c \
+	parsing/parsing_utils.c parsing/parsing_utils2.c utils/mem_utils.c utils/arr_utils.c \
+	parsing/parse_map.c
+
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = cub3D.h
