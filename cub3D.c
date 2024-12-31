@@ -91,20 +91,6 @@ int color_set(t_cub *cub, t_color *color, char *clean_line)
     return (0);
 }
 
-/*
-   int check_line_char(char *line)
-   {
-   int i = 0;
-   while (line[i])
-   {
-   if (!str_include("NSWE01\n \t", line[i]))
-   return (1);
-   i++;
-   }
-   return (0);
-   }
-   */
-
 int only_map_chars(char *str)
 {
     int i;
@@ -258,18 +244,234 @@ void print_cub(t_cub *cub)
     printf("\e[0;37m");
 }
 
+double	*set_val(double x1, double x2, double x3, double x4)
+{
+	double	*arr;
+
+	arr = malloc(sizeof(double) * 4);
+	arr[0] = x1;
+	arr[1] = x2;
+	arr[2] = x3;
+	arr[3] = x4;
+	return (arr);
+}
+
+void	set_direction(t_cub *cub)
+{
+	cub->direction.dir = ft_strdup("NSEW");
+	cub->direction.dir_x = set_val(0, 0, 1, -1);
+	cub->direction.dir_y = set_val(-1, 1, 0, 0);
+	cub->direction.plane_x = set_val(0.66, -0.66, 0, 0);
+	cub->direction.plane_y = set_val(0, 0, 0.66, -0.66);
+}
+
+void	set_player_dir(t_cub *cub, char dir, int x, int y)
+{
+	int	i;
+
+	cub->raycast.pos_x = x + 0.5;
+	cub->raycast.pos_y = y + 0.5;
+	cub->map.map[y][x] = '0';
+	i = 0;
+	while (i < 4)
+	{
+		if (dir == cub->direction.dir[i])
+		{
+			cub->raycast.dir_x = cub->direction.dir_x[i];
+			cub->raycast.dir_y = cub->direction.dir_y[i];
+			cub->raycast.plane_x = cub->direction.plane_x[i];
+			cub->raycast.plane_y = cub->direction.plane_y[i];
+			break ;
+		}
+		i++;
+	}
+}
+
+void    find_player(t_cub *cub)
+{
+	int		x;
+	int		y;
+	char	dir;
+
+	y = 0;
+    cub->raycast.move_speed = 0.1;
+    cub->raycast.rot_speed = 0.1;
+	while (cub->map.map[y])
+	{
+		x = 0;
+		while (cub->map.map[y][x])
+		{
+			dir	= cub->map.map[y][x];
+			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
+				set_player_dir(cub, dir, x, y);
+			x++;
+		}
+		y++;
+	}
+}
+
+void raycast(t_cub *cub)
+{
+	int	ray;
+	int	y;
+
+	ray = 0;
+	while (ray < WIDTH)
+	{
+		cub->raycast.camera_x = 2 * ray / (float)WIDTH - 1;
+		cub->raycast.ray_dir_x = cub->raycast.dir_x + cub->raycast.plane_x * cub->raycast.camera_x;
+		cub->raycast.ray_dir_y = cub->raycast.dir_y + cub->raycast.plane_y * cub->raycast.camera_x;
+		cub->raycast.map_x = (int)cub->raycast.pos_x;
+		cub->raycast.map_y = (int)cub->raycast.pos_y;
+		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
+		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
+		cub->raycast.hit = 0;
+		int side;
+		if (cub->raycast.ray_dir_x < 0)
+		{
+			cub->raycast.step_x = -1;
+			cub->raycast.side_dist_x = (cub->raycast.pos_x - cub->raycast.map_x) * cub->raycast.delta_dist_x;
+		}
+		else
+		{
+			cub->raycast.step_x = 1;
+			cub->raycast.side_dist_x = (cub->raycast.map_x + 1.0 - cub->raycast.pos_x) * cub->raycast.delta_dist_x;
+		}
+		if (cub->raycast.ray_dir_y < 0)
+		{
+			cub->raycast.step_y = -1;
+			cub->raycast.side_dist_y = (cub->raycast.pos_y - cub->raycast.map_y) * cub->raycast.delta_dist_y;
+		}
+		else
+		{
+			cub->raycast.step_y = 1;
+			cub->raycast.side_dist_y = (cub->raycast.map_y + 1.0 - cub->raycast.pos_y) * cub->raycast.delta_dist_y;
+		}
+		while (!cub->raycast.hit)
+		{
+			if (cub->raycast.side_dist_x < cub->raycast.side_dist_y)
+			{
+				cub->raycast.side_dist_x += cub->raycast.delta_dist_x;
+				cub->raycast.map_x += cub->raycast.step_x;
+				side = 0;
+			}
+			else
+			{
+				cub->raycast.side_dist_y += cub->raycast.delta_dist_y;
+				cub->raycast.map_y += cub->raycast.step_y;
+				side = 1;
+			}
+			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
+				cub->raycast.hit = 1;
+		}
+		if (side == 0)
+			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
+		else
+			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
+		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
+		cub->raycast.draw_start = -cub->raycast.line_height / 2 + HEIGHT / 2;
+		if (cub->raycast.draw_start < 0)
+			cub->raycast.draw_start = 0;
+		cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
+		if (cub->raycast.draw_end >= HEIGHT)
+			cub->raycast.draw_end = HEIGHT - 1;
+		
+		cub->raycast.color = 0xFFFFFF;
+		if (side == 1)
+			cub->raycast.color = 0xAAAAAA;
+		y = cub->raycast.draw_start;
+		while (y < cub->raycast.draw_end)
+		{
+			mlx_put_pixel(cub->img, ray, y, cub->raycast.color);
+			y++;
+		}
+		ray++;
+	}
+}
+
+void	hooks(void *param)
+{
+	t_cub	*cub;
+	float   old_dir_x;
+	float   old_plane_x;
+
+	cub = (t_cub *)param;
+	ft_memset(cub->img->pixels, 0, WIDTH * HEIGHT * sizeof(uint32_t));
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
+	{
+		mlx_close_window(cub->mlx);
+		mlx_terminate(cub->mlx);
+		clean_cub(cub);
+		exit(EXIT_SUCCESS);
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x += cub->raycast.dir_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y += cub->raycast.dir_y * cub->raycast.move_speed;
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x -= cub->raycast.dir_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y -= cub->raycast.dir_y * cub->raycast.move_speed;
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
+	{
+		old_dir_x = cub->raycast.dir_x;	
+		cub->raycast.dir_x = cub->raycast.dir_x * cos(cub->raycast.rot_speed) - cub->raycast.dir_y * sin(cub->raycast.rot_speed);
+		cub->raycast.dir_y = old_dir_x * sin(cub->raycast.rot_speed) + cub->raycast.dir_y * cos(cub->raycast.rot_speed);
+		old_plane_x = cub->raycast.plane_x;
+		cub->raycast.plane_x = cub->raycast.plane_x * cos(cub->raycast.rot_speed) - cub->raycast.plane_y * sin(cub->raycast.rot_speed);
+		cub->raycast.plane_y = old_plane_x * sin(cub->raycast.rot_speed) + cub->raycast.plane_y * cos(cub->raycast.rot_speed);
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
+	{
+		old_dir_x = cub->raycast.dir_x;
+		cub->raycast.dir_x = cub->raycast.dir_x * cos(-cub->raycast.rot_speed) - cub->raycast.dir_y * sin(-cub->raycast.rot_speed);
+		cub->raycast.dir_y = old_dir_x * sin(-cub->raycast.rot_speed) + cub->raycast.dir_y * cos(-cub->raycast.rot_speed);
+		old_plane_x = cub->raycast.plane_x;
+		cub->raycast.plane_x = cub->raycast.plane_x * cos(-cub->raycast.rot_speed) - cub->raycast.plane_y * sin(-cub->raycast.rot_speed);
+		cub->raycast.plane_y = old_plane_x * sin(-cub->raycast.rot_speed) + cub->raycast.plane_y * cos(-cub->raycast.rot_speed);
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x -= cub->raycast.plane_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y -= cub->raycast.plane_y * cub->raycast.move_speed;
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x += cub->raycast.plane_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
+	}
+	raycast(cub);
+	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
+}
+
 int main(int ac, char **av)
 {
-    t_cub cub;
+    t_cub   cub;
 
     ft_memset(&cub, 0, sizeof(t_cub));
     cub.map.fd = -1;
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);
+    set_direction(&cub);
+    find_player(&cub);
     cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
     if (!cub.mlx)
         ft_error(&cub, 1);
+    cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
+    if (!cub.img)
+        ft_error(&cub, 1);
+    mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_terminate(cub.mlx);
     clean_cub(&cub);

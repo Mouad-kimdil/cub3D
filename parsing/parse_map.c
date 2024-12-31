@@ -306,8 +306,6 @@ void  build_check_map(t_map *map)
     flood_fill_recursive(map, player[0], player[1]);
 }
 
-
-
 void parse_map_content(t_cub *cub)
 {
     //     if (check_texture(&cub->map))
