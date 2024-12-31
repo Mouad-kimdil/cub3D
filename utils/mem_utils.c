@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mem_utils.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
+/*   Updated: 2024/12/31 11:27:41 by hel-asli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3D.h"
 
@@ -24,5 +35,30 @@ void clean_cub(t_cub *cub)
         free(cub->map.east_texture);
         free(cub->map.west_texture);
         arr_free(cub->map.map);
-        arr_free(cub->map.dup_map);
+        arr_free(cub->map.dup);
+        free_line(&cub->map.line);
+}
+
+void    free_line(char  **line)
+{
+    if (line)
+    {
+        free(*line);
+        *line = NULL;
+    }
+}
+
+void	*ft_memset(void *str, int c, size_t n)
+{
+	unsigned char	*s;
+	size_t			i;
+
+	i = 0;
+	s = (unsigned char *)str;
+	while (i < n)
+	{
+		s[i] = (unsigned char)c; 
+		i++;
+	}
+	return (str);
 }
