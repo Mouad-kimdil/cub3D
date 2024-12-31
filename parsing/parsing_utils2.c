@@ -52,19 +52,10 @@ int     check_line(t_cub *cub, t_map *map, char *line)
             if (!ft_strcmp(map->ids[i], "F") || !ft_strcmp(map->ids[i], "C")) 
             {
                 if (!set_info(&map->ids[i], line, cub, 0))
-                {
-                    free(line);
-                    ft_exit("Collooor \n", cub, 1);
-                }
+                    return (1);
             }
-            else
-            {
-                if (!set_info(&map->ids[i], line, cub, 1))
-                {
-                    free(line);
-                    ft_exit("Collooor \n", cub, 1);
-                }
-            }
+            else if (!set_info(&map->ids[i], line, cub, 1))
+                    return (1);
             return (0);
         }
         i++;
