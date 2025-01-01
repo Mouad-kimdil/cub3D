@@ -308,8 +308,8 @@ void  build_check_map(t_map *map)
 
 void parse_map_content(t_cub *cub)
 {
-    //     if (check_texture(&cub->map))
-    //         ft_exit("Error  -Texture", cub, 1);
+    if (check_texture(&cub->map))
+        ft_exit("Error  -Texture", cub, 1);
     if (!check_colors(&cub->map.ceil) || !check_colors(&cub->map.floor))
         ft_exit("Error Color", cub, 1);         
     if (check_map(&cub->map))

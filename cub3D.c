@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 19:53:58 by mkimdil          ###   ########.fr       */
+/*   Updated: 2024/12/31 12:52:05 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,6 +147,19 @@ void set_info_helper(char *value, t_cub *cub, char *key)
 }
 
 
+int check_text_ext(char *text)
+{
+    char *valid_ext[3] = {".png", ".ext", NULL};
+    int i = 0;
+    while (valid_ext[i])
+    {
+        if (!check_extension(text, valid_ext[i]))
+            return (0);
+        i++;
+    }
+    return (1);
+}
+
 int set_info(char **key, char *line, t_cub * cub, int f)
 {
     char *text = rm_new_line(cub, line); 
@@ -154,7 +167,7 @@ int set_info(char **key, char *line, t_cub * cub, int f)
         ft_exit("Error\n", cub, 1);
     if (f)
     {
-        if (check_extension(text, ".png")) // check if exits
+        if (check_text_ext(text)) // check if exits
             return (free(text), 0);
         set_info_helper(text, cub, *key);
         *key = "";
@@ -310,15 +323,12 @@ void    find_player(t_cub *cub)
 	}
 }
 
-int get_rgba(int r, int g, int b, int a)
-{
-    return (r << 24 | g << 16 | b << 8 | a);
-}
-
 void raycast(t_cub *cub)
 {
 	int	ray;
+    double wx;
 	int	y;
+    mlx_texture_t *t;
 
 	ray = 0;
 	while (ray < WIDTH)
@@ -369,38 +379,69 @@ void raycast(t_cub *cub)
 			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
 				cub->raycast.hit = 1;
 		}
-		if (side == 0)
-			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
-		else
-			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
+        
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
 		cub->raycast.draw_start = -cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_start < 0)
 			cub->raycast.draw_start = 0;
 		cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_end >= HEIGHT)
-			cub->raycast.draw_end = HEIGHT - 1;		
-		cub->raycast.color = 0xFFFFFF;
-		if (side == 1)
-			cub->raycast.color = 0xFF00FF;
-        y = 0;
-        while (y < cub->raycast.draw_start)
+			cub->raycast.draw_end = HEIGHT - 1;
+		
+		// cub->raycast.color = cub->ceil_color;
+		// if (side == 1)
+		// 	cub->raycast.color = cub->floor_color;
+        // texture .
+        
+		if (side == 0)
+			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
+		else
+			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
+        
+        if (side == 0)
+            wx  = cub->raycast.pos_y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_y);          
+        else
+            wx = cub->raycast.pos_x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_x);
+        
+        wx -= floor(wx);
+
+        if (side == 0)
         {
-            mlx_put_pixel(cub->img, ray, y, get_rgba(cub->map.ceil.r, cub->map.ceil.g, cub->map.ceil.b, 255));
-            y++;
+            if (cub->raycast.ray_dir_x > 0)
+                t = cub->text.ea_text;
+            else
+                t = cub->text.we_text;
         }
-        // Wall color
+        else
+        {
+            if (cub->raycast.ray_dir_y > 0)
+                t = cub->text.so_text;
+            else
+                t = cub->text.no_text;
+        }
+
+        long tx = (wx * t->width);
+
+        if (side == 0 && cub->raycast.ray_dir_x > 0)
+            tx = t->width - tx - 1;
+        if (side == 1 && cub->raycast.ray_dir_y < 0)
+            tx = t->width - tx - 1;
+        double step = 1.0 * t->height / cub->raycast.line_height;
+        double tex_pos = (cub->raycast.draw_start - HEIGHT / 2 + cub->raycast.line_height / 2) * step;
         y = cub->raycast.draw_start;
-        while (y < cub->raycast.draw_end)
-        {
-            mlx_put_pixel(cub->img, ray, y, cub->raycast.color);
-            y++;
-        }
-        // Floor color
-        y = cub->raycast.draw_end;
-        while (y < HEIGHT)
-        {
-            mlx_put_pixel(cub->img, ray, y, get_rgba(cub->map.floor.r, cub->map.floor.g, cub->map.floor.b, 255));
+		while (y < cub->raycast.draw_end)
+		{
+            long tex_y = ((int)tex_pos) % t->height;
+            if (tex_y < 0)
+                tex_y += t->height;
+
+            tex_pos += step;
+            if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
+            {
+                uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
+                uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+                mlx_put_pixel(cub->img, ray, y, color);
+            }
             y++;
         }
 		ray++;
@@ -419,6 +460,7 @@ void	hooks(void *param)
 	{
 		mlx_close_window(cub->mlx);
 		mlx_terminate(cub->mlx);
+        mlx_delete_image(cub->mlx, cub->img);
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
@@ -468,19 +510,69 @@ void	hooks(void *param)
 		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
 			cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
 	}
+    img_prepare(cub);
 	raycast(cub);
 	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
+}
+
+int get_rgb(t_color *color)
+{
+    return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
+}
+void load_text(t_cub *cub)
+{
+    cub->text.no_text = mlx_load_png(cub->map.north_texture);
+    cub->text.so_text = mlx_load_png(cub->map.south_texture);
+    cub->text.ea_text = mlx_load_png(cub->map.east_texture);
+    cub->text.we_text = mlx_load_png(cub->map.west_texture);
+    if (!cub->text.no_text || !cub->text.so_text || !cub->text.ea_text || !cub->text.we_text)
+        ft_error(cub, 1);
+    cub->ceil_color = get_rgb(&cub->map.ceil); 
+    cub->floor_color = get_rgb(&cub->map.floor); 
+}
+
+void clean_text(t_cub *cub)
+{
+    mlx_delete_texture(cub->text.ea_text);
+    mlx_delete_texture(cub->text.we_text);
+    mlx_delete_texture(cub->text.no_text);
+    mlx_delete_texture(cub->text.so_text);
+}
+
+void draw_line(t_cub *cub, int y, uint32_t color)
+{
+    int i = 0;
+    while (i < WIDTH)
+    {
+        mlx_put_pixel(cub->img, i, y, color);
+        i++;
+    }
+}
+
+void img_prepare(t_cub *cub)
+{
+    int y = 0;
+    
+    while (y < HEIGHT / 2)
+    {
+        draw_line(cub, y, cub->ceil_color);
+        y++;   
+    }
+    while (y < HEIGHT)
+    {
+        draw_line(cub, y, cub->floor_color);
+        y++;
+    }
 }
 
 int main(int ac, char **av)
 {
     t_cub   cub;
 
-    ft_memset(&cub, 0, sizeof(t_cub));
-    cub.map.fd = -1;
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);
+    load_text(&cub);
     set_direction(&cub);
     find_player(&cub);
     cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
@@ -491,6 +583,8 @@ int main(int ac, char **av)
         ft_error(&cub, 1);
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
+    mlx_delete_image(cub.mlx, cub.img);
+    clean_text(&cub);
     mlx_terminate(cub.mlx);
     clean_cub(&cub);
     return (0);

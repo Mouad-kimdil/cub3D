@@ -1,10 +1,10 @@
-NO          ./textures/wall_north.png   
-WE ./textures/wall_west.png    
-EA ./textures/wall_west.png
-SO ./textures/wall_south.png    
+NO    textures/natural-stone.png
+WE  textures/natural-stone.png
+EA  textures/natural-stone.png
+SO  textures/natural-stone.png
 
-F 255,44,44         
-C 65,105,225
+F       34,139,34         
+C 135,206,.235
 
 111111111111111111111111
 1010000000000000000000001

@@ -95,16 +95,24 @@ typedef struct s_map
     t_color      floor;
 }	t_map;
 
+typedef struct s_text
+{
+	mlx_texture_t *no_text;
+	mlx_texture_t *so_text;
+	mlx_texture_t *we_text;
+	mlx_texture_t *ea_text;
+} t_text;
+
 typedef struct s_cub
 {
     mlx_t		*mlx;
 	mlx_image_t	*img;
+	t_text		text;
     t_map		map;
 	t_raycast	raycast;
-	
 	t_dir		direction;
-    int			ceil_color;
-    int			floor_color;
+    uint32_t	ceil_color;
+    uint32_t	floor_color;
 } t_cub;
 
 
@@ -143,6 +151,8 @@ void    set_info_helper(char *value, t_cub *cub, char *key);
 int     color_set(t_cub *cub, t_color *color, char *clean_line);
 void    parse_map_content(t_cub *cub);
 int     is_valid_map(t_map *map);
+
+void img_prepare(t_cub *cub); 
 
 #endif
 
