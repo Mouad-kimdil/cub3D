@@ -1,10 +1,10 @@
-NO           text.png
-WE text.png
-EA  text.png 
-SO text.png   
+NO    textures/natural-stone.png
+WE  textures/natural-stone.png
+EA  textures/natural-stone.png
+SO  textures/natural-stone.png
 
-F       120,112,123         
-C 135,20,6
+F       34,139,34         
+C 135,206,235
 
 111111111111111111111111
 1010000000000000000000001

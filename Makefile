@@ -12,7 +12,7 @@
 
 NAME = cub3D
 CC = cc
-CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code  -fsanitize=address -g
+CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -O3  -fsanitize=address -g
 SRCS = cub3D.c utils/err_utils.c utils/str_utils.c get_next_line/get_next_line.c \
 	get_next_line/get_next_line_utils.c utils/ft_split.c utils/ft_splitv2.c \
 	parsing/parsing_utils.c parsing/parsing_utils2.c utils/mem_utils.c utils/arr_utils.c \

@@ -331,18 +331,6 @@ void raycast(t_cub *cub)
     mlx_texture_t *t;
 
 	ray = 0;
-
-    for (int i = 0; i < WIDTH; i++)
-    {
-        for (int k = 0; k < HEIGHT; k++)
-        {
-            if (k < HEIGHT / 2)
-                mlx_put_pixel(cub->img, i, k, cub->floor_color);
-            else
-                mlx_put_pixel(cub->img, i, k, cub->ceil_color);
-
-        }
-    } 
 	while (ray < WIDTH)
 	{
 		cub->raycast.camera_x = 2 * ray / (float)WIDTH - 1;
@@ -522,6 +510,7 @@ void	hooks(void *param)
 		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
 			cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
 	}
+    img_prepare(cub);
 	raycast(cub);
 	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
 }
@@ -548,6 +537,32 @@ void clean_text(t_cub *cub)
     mlx_delete_texture(cub->text.we_text);
     mlx_delete_texture(cub->text.no_text);
     mlx_delete_texture(cub->text.so_text);
+}
+
+void draw_line(t_cub *cub, int y, uint32_t color)
+{
+    int i = 0;
+    while (i < WIDTH)
+    {
+        mlx_put_pixel(cub->img, i, y, color);
+        i++;
+    }
+}
+
+void img_prepare(t_cub *cub)
+{
+    int y = 0;
+    
+    while (y < HEIGHT / 2)
+    {
+        draw_line(cub, y, cub->ceil_color);
+        y++;   
+    }
+    while (y < HEIGHT)
+    {
+        draw_line(cub, y, cub->floor_color);
+        y++;
+    }
 }
 
 int main(int ac, char **av)
