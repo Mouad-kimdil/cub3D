@@ -310,9 +310,9 @@ void    find_player(t_cub *cub)
 	}
 }
 
-int generate_color(int t, int r, int g, int b)
+int get_rgba(int r, int g, int b, int a)
 {
-    return ((t << 24) | (r << 16) | (g << 8) | b);
+    return (r << 24 | g << 16 | b << 8 | a);
 }
 
 void raycast(t_cub *cub)
@@ -383,11 +383,10 @@ void raycast(t_cub *cub)
 		cub->raycast.color = 0xFFFFFF;
 		if (side == 1)
 			cub->raycast.color = 0xFF00FF;
-        // Cell color (ceiling)
         y = 0;
         while (y < cub->raycast.draw_start)
         {
-            mlx_put_pixel(cub->img, ray, y, generate_color(255, cub->map.ceil.r, cub->map.ceil.g, cub->map.ceil.b));
+            mlx_put_pixel(cub->img, ray, y, get_rgba(cub->map.ceil.r, cub->map.ceil.g, cub->map.ceil.b, 255));
             y++;
         }
         // Wall color
@@ -401,10 +400,9 @@ void raycast(t_cub *cub)
         y = cub->raycast.draw_end;
         while (y < HEIGHT)
         {
-            mlx_put_pixel(cub->img, ray, y, generate_color(255, cub->map.floor.r, cub->map.floor.g, cub->map.floor.b));
+            mlx_put_pixel(cub->img, ray, y, get_rgba(cub->map.floor.r, cub->map.floor.g, cub->map.floor.b, 255));
             y++;
         }
-
 		ray++;
 	}
 }

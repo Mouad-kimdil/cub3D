@@ -3,8 +3,8 @@ WE ./textures/wall_west.png
 EA ./textures/wall_west.png
 SO ./textures/wall_south.png    
 
-F       255,44,44         
-C 0,0,255
+F 255,44,44         
+C 65,105,225
 
 111111111111111111111111
 1010000000000000000000001
