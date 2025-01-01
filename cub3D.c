@@ -457,9 +457,9 @@ void	handle_mouse(t_cub *cub)
 	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
 	delta_x = mouse_x - old_mouse_x;
 	if (delta_x > 0)
-		rotate(cub, cub->raycast.rot_speed);
+		rotate(cub, cub->raycast.rot_speed + 0.1);
 	else if (delta_x < 0)
-		rotate(cub, -cub->raycast.rot_speed);
+		rotate(cub, -cub->raycast.rot_speed - 0.1);
 	old_mouse_x = mouse_x;
 }
 
