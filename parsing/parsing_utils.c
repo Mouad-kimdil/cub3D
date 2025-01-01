@@ -31,6 +31,7 @@ void basic_parse(t_cub *cub, int ac, char **av)
         ft_exit(MSG_ERR, cub, 1);
     if (check_extension(av[1], ".cub"))
         ft_exit(EXT_ERR, cub, 1);
+    ft_memset(cub, 0, sizeof(t_cub));
     cub->map.fd = open(av[1], O_RDONLY);
     if (cub->map.fd < 0)
         ft_exit(OPEN_MSG, cub, 0);

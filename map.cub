@@ -1,7 +1,7 @@
-NO          ./textures/wall_north 
-WE ./textures/wall_west.png    
-EA ./textures/wall_west.png
-SO ./textures/wall_south.png    
+NO           text.png
+WE text.png
+EA  text.png 
+SO text.png   
 
 F       120,112,123         
 C 135,20,6
