@@ -1,10 +1,10 @@
-NO    textures/natural-stone.png
-WE  textures/natural-stone.png
-EA  textures/natural-stone.png
-SO  textures/natural-stone.png
+NO  assets/textures/brick-wall-normal.png
+WE  assets/textures/castle.png
+EA  assets/textures/natural-stone.png
+SO  assets/textures/wall-texture.png
 
-F       34,139,34         
-C 135,206,.235
+F 34,139,34
+C 135,206,235
 
 111111111111111111111111
 1010000000000000000000001
