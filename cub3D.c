@@ -127,7 +127,7 @@ int set_grid(t_map *map)
 void set_info_helper(char *value, t_cub *cub, char *key)
 {
     if (!ft_strncmp(key, "NO", 2))
-        cub->map.north_texture = value; // check for NULL
+        cub->map.north_texture = value;
     else if (!ft_strncmp(key, "SO", 2))
         cub->map.south_texture = value;
     else if (!ft_strncmp(key, "WE", 2))
@@ -145,7 +145,6 @@ void set_info_helper(char *value, t_cub *cub, char *key)
             ft_exit("Map Not Valid", cub, 1);
     }
 }
-
 
 int check_text_ext(char *text)
 {
@@ -167,7 +166,7 @@ int set_info(char **key, char *line, t_cub * cub, int f)
         ft_exit("Error\n", cub, 1);
     if (f)
     {
-        if (check_text_ext(text)) // check if exits
+        if (check_text_ext(text))
             return (free(text), 0);
         set_info_helper(text, cub, *key);
         *key = "";
@@ -177,7 +176,6 @@ int set_info(char **key, char *line, t_cub * cub, int f)
         set_info_helper(text, cub, *key);
         *key = "";
     }
-
     return (1);
 }
 
@@ -379,7 +377,6 @@ void raycast(t_cub *cub)
 			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
 				cub->raycast.hit = 1;
 		}
-        
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
 		cub->raycast.draw_start = -cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_start < 0)
@@ -387,24 +384,15 @@ void raycast(t_cub *cub)
 		cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_end >= HEIGHT)
 			cub->raycast.draw_end = HEIGHT - 1;
-		
-		// cub->raycast.color = cub->ceil_color;
-		// if (side == 1)
-		// 	cub->raycast.color = cub->floor_color;
-        // texture .
-        
 		if (side == 0)
 			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
 		else
 			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
-        
         if (side == 0)
             wx  = cub->raycast.pos_y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_y);          
         else
             wx = cub->raycast.pos_x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_x);
-        
         wx -= floor(wx);
-
         if (side == 0)
         {
             if (cub->raycast.ray_dir_x > 0)
@@ -419,9 +407,7 @@ void raycast(t_cub *cub)
             else
                 t = cub->text.no_text;
         }
-
         long tx = (wx * t->width);
-
         if (side == 0 && cub->raycast.ray_dir_x > 0)
             tx = t->width - tx - 1;
         if (side == 1 && cub->raycast.ray_dir_y < 0)
@@ -448,11 +434,38 @@ void raycast(t_cub *cub)
 	}
 }
 
+void	rotate(t_cub *cub, double rot_speed)
+{
+	double	old_dir_x;
+	double	old_plane_x;
+
+    old_dir_x = cub->raycast.dir_x;	
+	cub->raycast.dir_x = cub->raycast.dir_x * cos(rot_speed) - cub->raycast.dir_y * sin(rot_speed);
+	cub->raycast.dir_y = old_dir_x * sin(rot_speed) + cub->raycast.dir_y * cos(rot_speed);
+	old_plane_x = cub->raycast.plane_x;
+	cub->raycast.plane_x = cub->raycast.plane_x * cos(rot_speed) - cub->raycast.plane_y * sin(rot_speed);
+	cub->raycast.plane_y = old_plane_x * sin(rot_speed) + cub->raycast.plane_y * cos(rot_speed);
+}
+
+void	handle_mouse(t_cub *cub)
+{
+	static int	old_mouse_x;
+	int			mouse_x;
+	int			mouse_y;
+	int			delta_x;
+
+	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
+	delta_x = mouse_x - old_mouse_x;
+	if (delta_x > 0)
+		rotate(cub, cub->raycast.rot_speed);
+	else if (delta_x < 0)
+		rotate(cub, -cub->raycast.rot_speed);
+	old_mouse_x = mouse_x;
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
-	float   old_dir_x;
-	float   old_plane_x;
 
 	cub = (t_cub *)param;
 	ft_memset(cub->img->pixels, 0, WIDTH * HEIGHT * sizeof(uint32_t));
@@ -478,24 +491,6 @@ void	hooks(void *param)
 		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
 			cub->raycast.pos_y -= cub->raycast.dir_y * cub->raycast.move_speed;
 	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
-	{
-		old_dir_x = cub->raycast.dir_x;	
-		cub->raycast.dir_x = cub->raycast.dir_x * cos(cub->raycast.rot_speed) - cub->raycast.dir_y * sin(cub->raycast.rot_speed);
-		cub->raycast.dir_y = old_dir_x * sin(cub->raycast.rot_speed) + cub->raycast.dir_y * cos(cub->raycast.rot_speed);
-		old_plane_x = cub->raycast.plane_x;
-		cub->raycast.plane_x = cub->raycast.plane_x * cos(cub->raycast.rot_speed) - cub->raycast.plane_y * sin(cub->raycast.rot_speed);
-		cub->raycast.plane_y = old_plane_x * sin(cub->raycast.rot_speed) + cub->raycast.plane_y * cos(cub->raycast.rot_speed);
-	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
-	{
-		old_dir_x = cub->raycast.dir_x;
-		cub->raycast.dir_x = cub->raycast.dir_x * cos(-cub->raycast.rot_speed) - cub->raycast.dir_y * sin(-cub->raycast.rot_speed);
-		cub->raycast.dir_y = old_dir_x * sin(-cub->raycast.rot_speed) + cub->raycast.dir_y * cos(-cub->raycast.rot_speed);
-		old_plane_x = cub->raycast.plane_x;
-		cub->raycast.plane_x = cub->raycast.plane_x * cos(-cub->raycast.rot_speed) - cub->raycast.plane_y * sin(-cub->raycast.rot_speed);
-		cub->raycast.plane_y = old_plane_x * sin(-cub->raycast.rot_speed) + cub->raycast.plane_y * cos(-cub->raycast.rot_speed);
-	}
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
 	{
 		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
@@ -510,6 +505,11 @@ void	hooks(void *param)
 		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
 			cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
 	}
+    if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
+		rotate(cub, cub->raycast.rot_speed);
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
+		rotate(cub, -cub->raycast.rot_speed);
+    handle_mouse(cub);
     img_prepare(cub);
 	raycast(cub);
 	mlx_image_to_window(cub->mlx, cub->img, 0, 0);

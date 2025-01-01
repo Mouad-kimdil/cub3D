@@ -262,10 +262,8 @@ void flood_fill_recursive(t_map *map, int x, int y)
 {
     if (!in_bounds(map, x, y))
         return;
-
     if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B')
         return;
-
     if (map->dup[x][y] == '0')
         map->dup[x][y] = 'V';
     if (map->dup[x][y] == 32 || map->dup[x][y] == '\t')
