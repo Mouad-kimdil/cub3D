@@ -463,6 +463,38 @@ void	handle_mouse(t_cub *cub)
 	old_mouse_x = mouse_x;
 }
 
+void	move_player_up_down(t_cub *cub, int dir)
+{
+	if (dir == -1)
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x -= cub->raycast.dir_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y -= cub->raycast.dir_y * cub->raycast.move_speed;
+		return ;
+	}
+	if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
+		cub->raycast.pos_x += cub->raycast.dir_x * cub->raycast.move_speed;
+	if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+		cub->raycast.pos_y += cub->raycast.dir_y * cub->raycast.move_speed;
+}
+
+void	move_left_and_right(t_cub *cub, int dir)
+{
+	if (dir == -1)
+	{
+		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
+			cub->raycast.pos_x -= cub->raycast.plane_x * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+			cub->raycast.pos_y -= cub->raycast.plane_y * cub->raycast.move_speed;
+		return ;
+	}
+	if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
+		cub->raycast.pos_x += cub->raycast.plane_x * cub->raycast.move_speed;
+	if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
+		cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
@@ -472,39 +504,19 @@ void	hooks(void *param)
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
-		mlx_terminate(cub->mlx);
         mlx_delete_image(cub->mlx, cub->img);
+		mlx_terminate(cub->mlx);
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x += cub->raycast.dir_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y += cub->raycast.dir_y * cub->raycast.move_speed;
-	}
+		move_player_up_down(cub, 1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x -= cub->raycast.dir_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y -= cub->raycast.dir_y * cub->raycast.move_speed;
-	}
+		move_player_up_down(cub, -1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x -= cub->raycast.plane_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y -= cub->raycast.plane_y * cub->raycast.move_speed;
-	}
+		move_left_and_right(cub, -1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x += cub->raycast.plane_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
-	}
+		move_left_and_right(cub, 1);
     if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
 		rotate(cub, cub->raycast.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
