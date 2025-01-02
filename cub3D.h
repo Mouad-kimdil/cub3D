@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-	# define WIDTH 800
-	# define HEIGHT 800
+	# define WIDTH 1600
+	# define HEIGHT 900
 
 typedef struct s_color
 {

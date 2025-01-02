@@ -315,7 +315,7 @@ void parse_map_content(t_cub *cub)
     build_check_map(&cub->map);
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
-    print_cub(cub);
+    //print_cub(cub);
 
 }
 

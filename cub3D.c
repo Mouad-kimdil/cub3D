@@ -272,8 +272,8 @@ void	set_direction(t_cub *cub)
 	cub->direction.dir = ft_strdup("NSEW");
 	cub->direction.dir_x = set_val(0, 0, 1, -1);
 	cub->direction.dir_y = set_val(-1, 1, 0, 0);
-	cub->direction.plane_x = set_val(0.66, -0.66, 0, 0);
-	cub->direction.plane_y = set_val(0, 0, 0.66, -0.66);
+	cub->direction.plane_x = set_val(0.70, -0.70, 0, 0);
+	cub->direction.plane_y = set_val(0, 0, 0.70, -0.70);
 }
 
 void	set_player_dir(t_cub *cub, char dir, int x, int y)
