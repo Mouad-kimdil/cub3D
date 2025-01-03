@@ -321,7 +321,7 @@ void    find_player(t_cub *cub)
 	}
 }
 
-void raycast(t_cub *cub)
+void    raycast(t_cub *cub)
 {
 	int	ray;
     double wx;
@@ -339,7 +339,6 @@ void raycast(t_cub *cub)
 		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
 		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
 		cub->raycast.hit = 0;
-		int side;
 		if (cub->raycast.ray_dir_x < 0)
 		{
 			cub->raycast.step_x = -1;
@@ -366,13 +365,13 @@ void raycast(t_cub *cub)
 			{
 				cub->raycast.side_dist_x += cub->raycast.delta_dist_x;
 				cub->raycast.map_x += cub->raycast.step_x;
-				side = 0;
+				cub->raycast.side = 0;
 			}
 			else
 			{
 				cub->raycast.side_dist_y += cub->raycast.delta_dist_y;
 				cub->raycast.map_y += cub->raycast.step_y;
-				side = 1;
+				cub->raycast.side = 1;
 			}
 			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
 				cub->raycast.hit = 1;
@@ -384,16 +383,16 @@ void raycast(t_cub *cub)
 		cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_end >= HEIGHT)
 			cub->raycast.draw_end = HEIGHT - 1;
-		if (side == 0)
+		if (cub->raycast.side == 0)
 			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
 		else
 			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
-        if (side == 0)
+        if (cub->raycast.side == 0)
             wx  = cub->raycast.pos_y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_y);          
         else
             wx = cub->raycast.pos_x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_x);
         wx -= floor(wx);
-        if (side == 0)
+        if (cub->raycast.side == 0)
         {
             if (cub->raycast.ray_dir_x > 0)
                 t = cub->text.ea_text;
@@ -408,9 +407,9 @@ void raycast(t_cub *cub)
                 t = cub->text.no_text;
         }
         long tx = (wx * t->width);
-        if (side == 0 && cub->raycast.ray_dir_x > 0)
+        if (cub->raycast.side == 0 && cub->raycast.ray_dir_x > 0)
             tx = t->width - tx - 1;
-        if (side == 1 && cub->raycast.ray_dir_y < 0)
+        if (cub->raycast.side == 1 && cub->raycast.ray_dir_y < 0)
             tx = t->width - tx - 1;
         double step = 1.0 * t->height / cub->raycast.line_height;
         double tex_pos = (cub->raycast.draw_start - HEIGHT / 2 + cub->raycast.line_height / 2) * step;
