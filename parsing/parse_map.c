@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/03 20:11:47 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:39:39 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -246,7 +246,7 @@ int is_valid_helper(t_map *map)
         {
             if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
                 return (1);
-            if (map->dup[i][j] == 'D' && door_cond(map->dup, i, j))
+            if (map->dup[i][j] == 'D' && (ft_cond(map->dup, i, j) || door_cond(map->dup, i, j)))
                 return (1);
             j++;
         }
@@ -326,6 +326,10 @@ void parse_map_content(t_cub *cub)
     if (check_map(&cub->map))
         ft_exit("Error :InValid map\n", cub, 1);         
     build_check_map(&cub->map);
+    for (int i = 0; cub->map.dup[i]; i++)
+    {
+        printf("%s\n", cub->map.dup[i]);
+    }
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
     //print_cub(cub);
