@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 12:49:54 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/04 11:39:39 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -226,6 +226,15 @@ int ft_cond(char **map, int i, int j)
     return (0);
 }
 
+int door_cond(char **map, int i, int j)
+{
+        if ((i > 0 && map[i - 1][j] == 'V') && (map[i + 1] && map[i + 1][j] == 'V'))
+                return (0);
+        if ((j > 0 && map[i][j - 1] == 'V') && (map[i][j + 1] == 'V'))
+                return (0);
+        return (1);
+}
+
 int is_valid_helper(t_map *map)
 {
     int i = 0;
@@ -236,6 +245,8 @@ int is_valid_helper(t_map *map)
         while (map->dup[i][j])
         {
             if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
+                return (1);
+            if (map->dup[i][j] == 'D' && (ft_cond(map->dup, i, j) || door_cond(map->dup, i, j)))
                 return (1);
             j++;
         }
@@ -262,12 +273,14 @@ void flood_fill_recursive(t_map *map, int x, int y)
 {
     if (!in_bounds(map, x, y))
         return;
-    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B')
+    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B' || map->dup[x][y] == 'D')
         return;
     if (map->dup[x][y] == '0')
         map->dup[x][y] = 'V';
     if (map->dup[x][y] == 32 || map->dup[x][y] == '\t')
         map->dup[x][y] = 'B';
+    if (map->dup[x][y] == 'P')
+        map->dup[x][y] = 'D';
     flood_fill_recursive(map, x - 1, y);
     flood_fill_recursive(map, x + 1, y);
     flood_fill_recursive(map, x, y - 1);
@@ -313,6 +326,10 @@ void parse_map_content(t_cub *cub)
     if (check_map(&cub->map))
         ft_exit("Error :InValid map\n", cub, 1);         
     build_check_map(&cub->map);
+    for (int i = 0; cub->map.dup[i]; i++)
+    {
+        printf("%s\n", cub->map.dup[i]);
+    }
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
     //print_cub(cub);
