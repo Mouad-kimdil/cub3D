@@ -339,6 +339,7 @@ void    raycast(t_cub *cub)
 		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
 		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
 		cub->raycast.hit = 0;
+        cub->raycast.tr = 0;
 		if (cub->raycast.ray_dir_x < 0)
 		{
 			cub->raycast.step_x = -1;
@@ -375,6 +376,11 @@ void    raycast(t_cub *cub)
 			}
 			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
 				cub->raycast.hit = 1;
+            if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == 'P')
+            {
+                cub->raycast.tr = 1;
+                cub->raycast.hit = 1;
+            }
 		}
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
 		cub->raycast.draw_start = -cub->raycast.line_height / 2 + HEIGHT / 2;
