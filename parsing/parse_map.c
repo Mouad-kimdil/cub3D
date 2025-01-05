@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/04 11:39:39 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/04 20:02:43 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,11 +228,35 @@ int ft_cond(char **map, int i, int j)
 
 int door_cond(char **map, int i, int j)
 {
-        if ((i > 0 && map[i - 1][j] == 'V') && (map[i + 1] && map[i + 1][j] == 'V'))
-                return (0);
-        if ((j > 0 && map[i][j - 1] == 'V') && (map[i][j + 1] == 'V'))
-                return (0);
+        if ((i > 0 && str_include("NSEWV", map[i - 1][j])) && (map[i + 1] && str_include("NSEWV", map[i + 1][j])))
+        {
+                if ((j > 0 && map[i][j - 1] == '1') && (map[i][j + 1] == '1'))
+                        return (0);
+        }
+        if ((j > 0 && str_include("NSEWV", map[i][j - 1])) && (str_include("NSEWV", map[i][j + 1])))
+        {
+                if ((i > 0 && map[i - 1][j] == '1') && (map[i + 1] && map[i + 1][j] == '1'))
+                        return (0);
+        }
         return (1);
+}
+
+int space_cond(char **map, int i, int j)
+{
+        if ((i > 0 && str_include("NSWE", map[i - 1][j])) || (map[i + 1] && str_include("NSWE", map[i + 1][j])))
+                                return (1);
+        if ((j > 0 && str_include("NSWE", map[i][j - 1])) || str_include("NSEW", map[i][j + 1]))
+                                return (1);
+        return (0);
+}
+
+int escape_cond(char **map, int i, int j)
+{
+        if (i > 0 && str_include("NSWE", map[i - 1][j]))
+                        return (1);
+        if (map[i + 1] && str_include("NSWE", map[i + 1][j]))
+                        return (1);
+        return (0);
 }
 
 int is_valid_helper(t_map *map)
@@ -246,8 +270,12 @@ int is_valid_helper(t_map *map)
         {
             if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
                 return (1);
-            if (map->dup[i][j] == 'D' && (ft_cond(map->dup, i, j) || door_cond(map->dup, i, j)))
+            if (map->dup[i][j] == 'D' && door_cond(map->dup, i, j))
                 return (1);
+            if (map->dup[i][j] == 'B' && space_cond(map->dup, i, j))
+                    return (1);
+            if (map->dup[i][j] == '*' && escape_cond(map->dup, i, j))
+                    return (1);
             j++;
         }
         i++;
@@ -326,10 +354,6 @@ void parse_map_content(t_cub *cub)
     if (check_map(&cub->map))
         ft_exit("Error :InValid map\n", cub, 1);         
     build_check_map(&cub->map);
-    for (int i = 0; cub->map.dup[i]; i++)
-    {
-        printf("%s\n", cub->map.dup[i]);
-    }
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
     //print_cub(cub);

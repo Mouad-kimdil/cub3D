@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/03 20:13:23 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/04 19:25:30 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ int only_map_chars(char *str)
     i = 0;
     while (str[i])
     {
-        if (!str_include("10NSWEP \t\n", str[i]))
+        if (!str_include("10NSWEPA \t\n", str[i]))
             return (1);
         i++;
     }
