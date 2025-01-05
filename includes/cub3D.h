@@ -19,8 +19,8 @@
 # include <fcntl.h>
 # include <math.h>
 # include <stddef.h>
-# include "get_next_line/get_next_line.h"
-# include "MLX42/include/MLX42/MLX42.h"
+# include "get_next_line.h"
+# include "../MLX42/include/MLX42/MLX42.h"
 
 
 # define MSG_ERR "Error : \n expected : ./cub3D <map.cub>\n"
@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-	# define WIDTH 1600
-	# define HEIGHT 900
+# define WIDTH 1600
+# define HEIGHT 900
 
 typedef struct s_color
 {
@@ -43,7 +43,6 @@ typedef struct s_color
 
 typedef struct s_raycast
 {
-	int			tr;
     float		move_speed; // player move speed
 	float		pos_x; // player start position in the x axis
 	float		pos_y; // player start position in the y axis

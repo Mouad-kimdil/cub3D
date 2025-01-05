@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3D.h"
+#include "../includes/cub3D.h"
 
 int check_rgb(char *str)
 {
@@ -98,7 +98,7 @@ int only_map_chars(char *str)
     i = 0;
     while (str[i])
     {
-        if (!str_include("10NSWEPA \t\n", str[i]))
+        if (!str_include("10NSWE \t\n", str[i]))
             return (1);
         i++;
     }
@@ -200,7 +200,6 @@ void comp_read(t_cub *cub, t_map *map)
     if (check_rest(map))
         ft_exit("Error :\n InValid Map Content expec (TEXT ->  CL -> MAP)\n", cub, 1);  
 }
-
 
 void read_map(t_cub *cub)
 {
@@ -339,7 +338,6 @@ void    raycast(t_cub *cub)
 		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
 		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
 		cub->raycast.hit = 0;
-        cub->raycast.tr = 0;
 		if (cub->raycast.ray_dir_x < 0)
 		{
 			cub->raycast.step_x = -1;
@@ -376,11 +374,6 @@ void    raycast(t_cub *cub)
 			}
 			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
 				cub->raycast.hit = 1;
-            if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == 'P')
-            {
-                cub->raycast.tr = 1;
-                cub->raycast.hit = 1;
-            }
 		}
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
 		cub->raycast.draw_start = -cub->raycast.line_height / 2 + HEIGHT / 2;
@@ -452,22 +445,6 @@ void	rotate(t_cub *cub, double rot_speed)
 	cub->raycast.plane_y = old_plane_x * sin(rot_speed) + cub->raycast.plane_y * cos(rot_speed);
 }
 
-void	handle_mouse(t_cub *cub)
-{
-	static int	old_mouse_x;
-	int			mouse_x;
-	int			mouse_y;
-	int			delta_x;
-
-	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
-	delta_x = mouse_x - old_mouse_x;
-	if (delta_x > 0)
-		rotate(cub, cub->raycast.rot_speed + 0.1);
-	else if (delta_x < 0)
-		rotate(cub, -cub->raycast.rot_speed - 0.1);
-	old_mouse_x = mouse_x;
-}
-
 void	move_player_up_down(t_cub *cub, int dir)
 {
 	if (dir == -1)
@@ -526,7 +503,6 @@ void	hooks(void *param)
 		rotate(cub, cub->raycast.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->raycast.rot_speed);
-    handle_mouse(cub);
     img_prepare(cub);
 	raycast(cub);
 	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
@@ -536,6 +512,7 @@ int get_rgb(t_color *color)
 {
     return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
 }
+
 void load_text(t_cub *cub)
 {
     cub->text.no_text = mlx_load_png(cub->map.north_texture);

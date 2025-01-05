@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D.h"
 
 int     check_texture(t_map *map)
 {
@@ -23,7 +23,6 @@ int     check_texture(t_map *map)
     texts[2] = map->west_texture;
     texts[3] = map->east_texture;
     texts[4] = NULL;
-
     while (texts[i])
     {
         fd = open(texts[i], O_RDONLY);
@@ -36,7 +35,6 @@ int     check_texture(t_map *map)
     }
     return (0);
 }
-
 
 int  check_colors(t_color *color)
 {
@@ -75,7 +73,6 @@ int count_char(char *str)
             j++;
         i++;
     }
-
     return (j);
 }
 
@@ -185,34 +182,6 @@ int space_count(char *str)
     return (i);
 }
 
-// int check_way(char **map, int i, int j)
-// {
-//         if (j > 0 && map[i][j - 1] != '1')
-//                 return (1);
-//         while (map[i][j] && ft_is_space(map[i][j]))
-//                 j++;
-//         if (map[i][j] != '1' && map[i][j] != '\0')
-//                 return (1);
-//         return (0);
-// }
-
-// int check_up_down(char **map, int i, int j, int x)
-// {
-//         int k = 0;
-//         int t = 0;
-
-//         k = space_count(&map[i][j]);
-//         while (map[i + x][j] && t <= k)
-//         {
-//                 if (!ft_is_space(map[i + x][j]) && map[i + x][j] != '1')
-//                         return (1);
-//                 j++;
-//                 t++;
-//         }
-//         return (0);
-// }
-//
-//
 int ft_cond(char **map, int i, int j)
 {
     if (i > 0 && (map[i - 1][j] == '*' || map[i - 1][j] == 'B'))
@@ -224,21 +193,6 @@ int ft_cond(char **map, int i, int j)
     if (map[i + 1] && (map[i + 1][j] == '*' || map[i + 1][j] == 'B'))
         return (1);
     return (0);
-}
-
-int door_cond(char **map, int i, int j)
-{
-        if ((i > 0 && str_include("NSEWV", map[i - 1][j])) && (map[i + 1] && str_include("NSEWV", map[i + 1][j])))
-        {
-                if ((j > 0 && map[i][j - 1] == '1') && (map[i][j + 1] == '1'))
-                        return (0);
-        }
-        if ((j > 0 && str_include("NSEWV", map[i][j - 1])) && (str_include("NSEWV", map[i][j + 1])))
-        {
-                if ((i > 0 && map[i - 1][j] == '1') && (map[i + 1] && map[i + 1][j] == '1'))
-                        return (0);
-        }
-        return (1);
 }
 
 int space_cond(char **map, int i, int j)
@@ -270,8 +224,6 @@ int is_valid_helper(t_map *map)
         {
             if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
                 return (1);
-            if (map->dup[i][j] == 'D' && door_cond(map->dup, i, j))
-                return (1);
             if (map->dup[i][j] == 'B' && space_cond(map->dup, i, j))
                     return (1);
             if (map->dup[i][j] == '*' && escape_cond(map->dup, i, j))
@@ -301,14 +253,12 @@ void flood_fill_recursive(t_map *map, int x, int y)
 {
     if (!in_bounds(map, x, y))
         return;
-    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B' || map->dup[x][y] == 'D')
+    if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B')
         return;
     if (map->dup[x][y] == '0')
         map->dup[x][y] = 'V';
     if (map->dup[x][y] == 32 || map->dup[x][y] == '\t')
         map->dup[x][y] = 'B';
-    if (map->dup[x][y] == 'P')
-        map->dup[x][y] = 'D';
     flood_fill_recursive(map, x - 1, y);
     flood_fill_recursive(map, x + 1, y);
     flood_fill_recursive(map, x, y - 1);
@@ -356,7 +306,5 @@ void parse_map_content(t_cub *cub)
     build_check_map(&cub->map);
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
-    //print_cub(cub);
-
 }
 
