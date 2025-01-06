@@ -19,8 +19,8 @@
 # include <fcntl.h>
 # include <math.h>
 # include <stddef.h>
-# include "get_next_line.h"
 # include "../MLX42/include/MLX42/MLX42.h"
+# include "../includes/get_next_line.h"
 
 
 # define MSG_ERR "Error : \n expected : ./cub3D <map.cub>\n"

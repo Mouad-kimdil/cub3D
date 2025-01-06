@@ -12,17 +12,24 @@
 
 NAME = cub3D
 CC = cc
-CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -O3  -fsanitize=address -g
+MANDATORY = mandatory
+BONUS = bonus
+CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -O3  -fsanitize=address -g -Iincludes
 
-SRCS = mandatory/cub3D.c mandatory/utils/err_utils.c mandatory/utils/str_utils.c get_next_line/get_next_line.c \
-		get_next_line/get_next_line_utils.c mandatory/utils/ft_split.c mandatory/utils/ft_splitv2.c \
-		mandatory/parsing/parsing_utils.c mandatory/parsing/parsing_utils2.c mandatory/utils/mem_utils.c \
-		mandatory/utils/arr_utils.c mandatory/parsing/parse_map.c
+SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY)/utils/str_utils.c \
+		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \
+		$(MANDATORY)/parsing/parsing_utils2.c $(MANDATORY)/utils/mem_utils.c $(MANDATORY)/utils/arr_utils.c \
+		$(MANDATORY)/parsing/parse_map.c
+SRCS_BONUS = $(BONUS)/cub3D.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
+		$(BONUS)/parsing/parsing_utils.c $(BONUS)/parsing/parsing_utils2.c $(BONUS)/utils/mem_utils.c \
+		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map.c
 
+GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = includes/cub3D.h
+BHEADER = includes/cub3D_bonus.h
 MLX_LIB = MLX42/build/libmlx42.a
 OS = $(shell uname -s)
 
@@ -40,18 +47,34 @@ else
 	LINK = -lglfw -ldl -L/Users/$(USER)/.brew/opt/glfw/lib
 endif
 
-OBJS = $(addprefix obj/, $(SRCS:.c=.o))
+
+OBJS_MANDATORY = $(addprefix obj/, $(SRCS_MANDATORY:.c=.o))
+OBJS_BONUS = $(addprefix obj/, $(SRCS_BONUS:.c=.o))
+OBJS_GNL = $(addprefix obj/, $(GNL_SRCS:.c=.o))
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(MLX_LIB)
-	$(CC) $(CFLAGS) $(OBJS) $(MLX_LIB) $(LINK) -o $@
+bonus : $(NAME)_bonus
+
+$(NAME): $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
+
+$(NAME)_bonus: $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
 
 $(MLX_LIB):
 	@cmake -S MLX42 -B MLX42/build
 	@make -C MLX42/build -j$(NPROC)
 
-obj/%.o: %.c $(HEADER)
+obj/$(MANDATORY)/%.o: $(MANDATORY)/%.c $(HEADER)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+obj/$(BONUS)/%.o: $(BONUS)/%.c $(BHEADER)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+obj/get_next_line/%.o: get_next_line/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -59,7 +82,7 @@ clean:
 	$(RM) obj
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) $(NAME)_bonus
 	$(RM) $(MLX_LIB) MLX42/build
 
 re: fclean all
