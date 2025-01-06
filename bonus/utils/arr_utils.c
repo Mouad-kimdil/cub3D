@@ -1,4 +1,4 @@
-#include "../../includes/cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 int arr_len(char **arr)
 {

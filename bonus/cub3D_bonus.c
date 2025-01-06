@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3D.h"
+#include "../includes/cub3D_bonus.h"
 
 int check_rgb(char *str)
 {
@@ -134,6 +134,8 @@ void set_info_helper(char *value, t_cub *cub, char *key)
         cub->map.west_texture = value;
     else if (!ft_strncmp(key, "EA", 2))
         cub->map.east_texture = value;
+    else if (!ft_strncmp(key, "SP", 2))
+        cub->map.sprit = value;
     else if (!ft_strncmp(key, "F", 2))
     {
         if (color_set(cub, &cub->map.floor, value) == 2)
@@ -226,7 +228,7 @@ void read_map(t_cub *cub)
         }
         (1) && (free_line(&cub->map.line), i++);
     }
-    if (i != 6)
+    if (i != 7)
     {
         free_line(&cub->map.line);
         ft_exit("Map :Not Valid (Texutre || Color) Pro\n", cub, 1);
@@ -241,6 +243,7 @@ void print_cub(t_cub *cub)
     printf("color ceil : %d-%d-%d\n",cub->map.ceil.b, cub->map.ceil.g, cub->map.ceil.r);
     printf("color floor : %d-%d-%d\n", cub->map.floor.b, cub->map.floor.g, cub->map.floor.r);
     printf("no : [%s]\n", cub->map.north_texture);
+    printf("sp : [%s]\n", cub->map.sprit);
     printf("so : [%s]\n", cub->map.south_texture);
     printf("ea : [%s]\n", cub->map.east_texture);
     printf("we : [%s]\n", cub->map.west_texture);
@@ -590,6 +593,7 @@ int main(int ac, char **av)
     cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
     if (!cub.mlx)
         ft_error(&cub, 1);
+    print_cub(&cub);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
     if (!cub.img)
         ft_error(&cub, 1);

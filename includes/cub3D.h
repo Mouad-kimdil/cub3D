@@ -86,7 +86,7 @@ typedef struct s_map
     char        **map;
     char        **dup;
     char        *line;
-    char         *ids[7];
+    char         *ids[8];
     char         *north_texture;
     char         *south_texture;
     char         *west_texture;

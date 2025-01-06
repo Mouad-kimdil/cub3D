@@ -86,11 +86,12 @@ typedef struct s_map
     char        **map;
     char        **dup;
     char        *line;
-    char         *ids[7];
+    char         *ids[8];
     char         *north_texture;
     char         *south_texture;
     char         *west_texture;
     char         *east_texture;
+	char		 *sprit;
     t_color      ceil;
     t_color      floor;
 }	t_map;
@@ -101,6 +102,7 @@ typedef struct s_text
 	mlx_texture_t *so_text;
 	mlx_texture_t *we_text;
 	mlx_texture_t *ea_text;
+	mlx_texture_t *sprit;
 } t_text;
 
 typedef struct s_cub
@@ -144,7 +146,7 @@ char    *rm_new_line(t_cub * cub, char *str);
 int     empty_line(char *line);
 int     only_one(char *str);
 int     only_digit(char *str);
-void    init_info(char *info[7]);
+void    init_info(char *info[8]);
 int     check_line(t_cub *cub, t_map *map, char *line);
 int     set_info(char **key, char *line, t_cub * cub, int f);
 void    set_info_helper(char *value, t_cub *cub, char *key);

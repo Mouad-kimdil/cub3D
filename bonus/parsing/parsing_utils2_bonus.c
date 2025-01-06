@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 int only_one(char *str)
 {
@@ -31,7 +31,7 @@ int only_one(char *str)
     return (0);
 }
 
-void init_info(char *info[7])
+void init_info(char *info[8])
 {
     info[0] = "NO";
     info[1] = "SO";
@@ -39,7 +39,8 @@ void init_info(char *info[7])
     info[3] = "EA";
     info[4] = "F";
     info[5] = "C";
-    info[6] = NULL;
+    info[6] = "SP";
+    info[7] = NULL;
 }
 
 int     check_line(t_cub *cub, t_map *map, char *line)
