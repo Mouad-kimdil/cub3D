@@ -20,9 +20,9 @@ SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY
 		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \
 		$(MANDATORY)/parsing/parsing_utils2.c $(MANDATORY)/utils/mem_utils.c $(MANDATORY)/utils/arr_utils.c \
 		$(MANDATORY)/parsing/parse_map.c
-SRCS_BONUS = $(BONUS)/cub3D.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
-		$(BONUS)/parsing/parsing_utils.c $(BONUS)/parsing/parsing_utils2.c $(BONUS)/utils/mem_utils.c \
-		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map.c
+SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
+		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c \
+		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
