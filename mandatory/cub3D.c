@@ -127,13 +127,13 @@ int set_grid(t_map *map)
 void set_info_helper(char *value, t_cub *cub, char *key)
 {
     if (!ft_strncmp(key, "NO", 2))
-        cub->map.north_texture = value;
+        cub->textures.north.path = value;
     else if (!ft_strncmp(key, "SO", 2))
-        cub->map.south_texture = value;
+        cub->textures.south.path = value;
     else if (!ft_strncmp(key, "WE", 2))
-        cub->map.west_texture = value;
+        cub->textures.west.path = value;
     else if (!ft_strncmp(key, "EA", 2))
-        cub->map.east_texture = value;
+        cub->textures.east.path = value;
     else if (!ft_strncmp(key, "F", 2))
     {
         if (color_set(cub, &cub->map.floor, value) == 2)
@@ -146,19 +146,6 @@ void set_info_helper(char *value, t_cub *cub, char *key)
     }
 }
 
-int check_text_ext(char *text)
-{
-    char *valid_ext[3] = {".png", ".ext", NULL};
-    int i = 0;
-    while (valid_ext[i])
-    {
-        if (!check_extension(text, valid_ext[i]))
-            return (0);
-        i++;
-    }
-    return (1);
-}
-
 int set_info(char **key, char *line, t_cub * cub, int f)
 {
     char *text = rm_new_line(cub, line); 
@@ -166,7 +153,7 @@ int set_info(char **key, char *line, t_cub * cub, int f)
         ft_exit("Error\n", cub, 1);
     if (f)
     {
-        if (check_text_ext(text))
+        if (check_extension(text, ".png"))
             return (free(text), 0);
         set_info_helper(text, cub, *key);
         *key = "";
@@ -239,10 +226,10 @@ void print_cub(t_cub *cub)
     printf("--------------------------------------------\n");
     printf("color ceil : %d-%d-%d\n",cub->map.ceil.b, cub->map.ceil.g, cub->map.ceil.r);
     printf("color floor : %d-%d-%d\n", cub->map.floor.b, cub->map.floor.g, cub->map.floor.r);
-    printf("no : [%s]\n", cub->map.north_texture);
-    printf("so : [%s]\n", cub->map.south_texture);
-    printf("ea : [%s]\n", cub->map.east_texture);
-    printf("we : [%s]\n", cub->map.west_texture);
+    printf("no : [%s]\n", cub->textures.north.path);
+    printf("so : [%s]\n", cub->textures.south.path);
+    printf("ea : [%s]\n", cub->textures.east.path);
+    printf("we : [%s]\n", cub->textures.west.path);
     if (cub->map.map)
     {
         for (int i = 0; cub->map.map[i]; i++)
@@ -394,16 +381,16 @@ void    raycast(t_cub *cub)
         if (cub->raycast.side == 0)
         {
             if (cub->raycast.ray_dir_x > 0)
-                t = cub->text.ea_text;
+                t = cub->textures.east.png_texture;
             else
-                t = cub->text.we_text;
+                t = cub->textures.west.png_texture;
         }
         else
         {
             if (cub->raycast.ray_dir_y > 0)
-                t = cub->text.so_text;
+                t = cub->textures.south.png_texture;
             else
-                t = cub->text.no_text;
+                t = cub->textures.north.png_texture;
         }
         long tx = (wx * t->width);
         if (cub->raycast.side == 0 && cub->raycast.ray_dir_x > 0)
@@ -515,11 +502,11 @@ int get_rgb(t_color *color)
 
 void load_text(t_cub *cub)
 {
-    cub->text.no_text = mlx_load_png(cub->map.north_texture);
-    cub->text.so_text = mlx_load_png(cub->map.south_texture);
-    cub->text.ea_text = mlx_load_png(cub->map.east_texture);
-    cub->text.we_text = mlx_load_png(cub->map.west_texture);
-    if (!cub->text.no_text || !cub->text.so_text || !cub->text.ea_text || !cub->text.we_text)
+    cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
+    cub->textures.south.png_texture = mlx_load_png(cub->textures.south.path);
+    cub->textures.east.png_texture = mlx_load_png(cub->textures.east.path);
+    cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
+    if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture)
         ft_error(cub, 1);
     cub->ceil_color = get_rgb(&cub->map.ceil); 
     cub->floor_color = get_rgb(&cub->map.floor); 
@@ -527,11 +514,12 @@ void load_text(t_cub *cub)
 
 void clean_text(t_cub *cub)
 {
-    mlx_delete_texture(cub->text.ea_text);
-    mlx_delete_texture(cub->text.we_text);
-    mlx_delete_texture(cub->text.no_text);
-    mlx_delete_texture(cub->text.so_text);
+    mlx_delete_texture(cub->textures.east.png_texture);
+    mlx_delete_texture(cub->textures.west.png_texture);
+    mlx_delete_texture(cub->textures.north.png_texture);
+    mlx_delete_texture(cub->textures.south.png_texture);
 }
+
 
 void draw_line(t_cub *cub, int y, uint32_t color)
 {
@@ -566,6 +554,7 @@ int main(int ac, char **av)
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);
+    //print_cub(&cub);
     load_text(&cub);
     set_direction(&cub);
     find_player(&cub);

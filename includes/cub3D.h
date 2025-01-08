@@ -95,19 +95,27 @@ typedef struct s_map
     t_color      floor;
 }	t_map;
 
-typedef struct s_text
+typedef struct s_texture
 {
-	mlx_texture_t *no_text;
-	mlx_texture_t *so_text;
-	mlx_texture_t *we_text;
-	mlx_texture_t *ea_text;
-} t_text;
+	char			*path;
+	mlx_texture_t	*png_texture;
+} t_texture;
+
+
+typedef struct s_textures
+{
+	t_texture north;
+	t_texture south;
+	t_texture west;
+	t_texture east;
+} t_textures;
+
 
 typedef struct s_cub
 {
     mlx_t		*mlx;
 	mlx_image_t	*img;
-	t_text		text;
+	t_textures	textures;
     t_map		map;
 	t_raycast	raycast;
 	t_dir		direction;
