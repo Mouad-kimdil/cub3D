@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-# define WIDTH 1600
-# define HEIGHT 900
+# define WIDTH 800
+# define HEIGHT 800
 
 typedef struct s_color
 {
@@ -47,20 +47,22 @@ typedef struct s_vector
 	double y;
 } t_vector;
 
+typedef struct s_vect_int
+{
+        int x;
+        int y;
+} t_vect_int;
+
+
 typedef struct s_raycast
 {
-	int			map_x; // player start position as int in x axis
-	int			map_y; // player start position as int in y axis
+    t_vect_int  map_pos;
 	float		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
-	float		ray_dir_x; // direction of the current ray in x axis
-	float		ray_dir_y; // direction of the current ray in y axis
-	float		delta_dist_x; // distance the ray travels to cross one grid cell in the x direction
-	float		delta_dist_y; // distance the ray travels to cross one grid cell in the y direction
-	float		side_dist_x; // the current distance from the ray's starting position to the next horizontal grid line
-	float		side_dist_y; // the current distance from the ray's starting position to the next vertical grid line
+    t_vector    ray_dir;
+    t_vector    delta_dist;
+    t_vector    side_dist;
 	float		perp_wall_dist; // the distance to walls
-	int			step_x; // step to move in x axis 1 move right -1 move left
-	int			step_y; // steo to move in y axis 1 move up -1 move down
+    t_vect_int  step;
 	int			hit; // variable to stop the raycast loop
 	int			side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
 	int			line_height; // the wall height

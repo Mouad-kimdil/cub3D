@@ -111,48 +111,48 @@ void    raycast(t_cub *cub)
 	while (ray < WIDTH)
 	{
 		cub->raycast.camera_x = 2 * ray / (float)WIDTH - 1;
-		cub->raycast.ray_dir_x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
-		cub->raycast.ray_dir_y = cub->player.dir.y + cub->player.plan.y * cub->raycast.camera_x;
-		cub->raycast.map_x = (int)cub->player.pos.x;
-		cub->raycast.map_y = (int)cub->player.pos.y;
-		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
-		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
+		cub->raycast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
+		cub->raycast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->raycast.camera_x;
+		cub->raycast.map_pos.x = (int)cub->player.pos.x;
+		cub->raycast.map_pos.y = (int)cub->player.pos.y;
+		cub->raycast.delta_dist.x = sqrt(1 + (cub->raycast.ray_dir.y * cub->raycast.ray_dir.y) / (cub->raycast.ray_dir.x * cub->raycast.ray_dir.x));
+		cub->raycast.delta_dist.y = sqrt(1 + (cub->raycast.ray_dir.x * cub->raycast.ray_dir.x) / (cub->raycast.ray_dir.y * cub->raycast.ray_dir.y));
 		cub->raycast.hit = 0;
-		if (cub->raycast.ray_dir_x < 0)
+		if (cub->raycast.ray_dir.x < 0)
 		{
-			cub->raycast.step_x = -1;
-			cub->raycast.side_dist_x = (cub->player.pos.x - cub->raycast.map_x) * cub->raycast.delta_dist_x;
+			cub->raycast.step.x = -1;
+			cub->raycast.side_dist.x = (cub->player.pos.x - cub->raycast.map_pos.x) * cub->raycast.delta_dist.x;
 		}
 		else
 		{
-			cub->raycast.step_x = 1;
-			cub->raycast.side_dist_x = (cub->raycast.map_x + 1.0 - cub->player.pos.x) * cub->raycast.delta_dist_x;
+			cub->raycast.step.x = 1;
+			cub->raycast.side_dist.x = (cub->raycast.map_pos.x + 1.0 - cub->player.pos.x) * cub->raycast.delta_dist.x;
 		}
-		if (cub->raycast.ray_dir_y < 0)
+		if (cub->raycast.ray_dir.y < 0)
 		{
-			cub->raycast.step_y = -1;
-			cub->raycast.side_dist_y = (cub->player.pos.y - cub->raycast.map_y) * cub->raycast.delta_dist_y;
+			cub->raycast.step.y = -1;
+			cub->raycast.side_dist.y = (cub->player.pos.y - cub->raycast.map_pos.y) * cub->raycast.delta_dist.y;
 		}
 		else
 		{
-			cub->raycast.step_y = 1;
-			cub->raycast.side_dist_y = (cub->raycast.map_y + 1.0 - cub->player.pos.y) * cub->raycast.delta_dist_y;
+			cub->raycast.step.y = 1;
+			cub->raycast.side_dist.y = (cub->raycast.map_pos.y + 1.0 - cub->player.pos.y) * cub->raycast.delta_dist.y;
 		}
 		while (!cub->raycast.hit)
 		{
-			if (cub->raycast.side_dist_x < cub->raycast.side_dist_y)
+			if (cub->raycast.side_dist.x < cub->raycast.side_dist.y)
 			{
-				cub->raycast.side_dist_x += cub->raycast.delta_dist_x;
-				cub->raycast.map_x += cub->raycast.step_x;
+				cub->raycast.side_dist.x += cub->raycast.delta_dist.x;
+				cub->raycast.map_pos.x += cub->raycast.step.x;
 				cub->raycast.side = 0;
 			}
 			else
 			{
-				cub->raycast.side_dist_y += cub->raycast.delta_dist_y;
-				cub->raycast.map_y += cub->raycast.step_y;
+				cub->raycast.side_dist.y += cub->raycast.delta_dist.y;
+				cub->raycast.map_pos.y += cub->raycast.step.y;
 				cub->raycast.side = 1;
 			}
-			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
+			if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == '1')
 				cub->raycast.hit = 1;
 		}
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
@@ -163,32 +163,32 @@ void    raycast(t_cub *cub)
 		if (cub->raycast.draw_end >= HEIGHT)
 			cub->raycast.draw_end = HEIGHT - 1;
 		if (cub->raycast.side == 0)
-			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->player.pos.x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
+			cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
 		else
-			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->player.pos.y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
+			cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
         if (cub->raycast.side == 0)
-            wx  = cub->player.pos.y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_y);          
+            wx  = cub->player.pos.y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.y);          
         else
-            wx = cub->player.pos.x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_x);
+            wx = cub->player.pos.x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.x);
         wx -= floor(wx);
         if (cub->raycast.side == 0)
         {
-            if (cub->raycast.ray_dir_x > 0)
+            if (cub->raycast.ray_dir.x > 0)
                 t = cub->textures.east.png_texture;
             else
                 t = cub->textures.west.png_texture;
         }
         else
         {
-            if (cub->raycast.ray_dir_y > 0)
+            if (cub->raycast.ray_dir.y > 0)
                 t = cub->textures.south.png_texture;
             else
                 t = cub->textures.north.png_texture;
         }
         long tx = (wx * t->width);
-        if (cub->raycast.side == 0 && cub->raycast.ray_dir_x > 0)
+        if (cub->raycast.side == 0 && cub->raycast.ray_dir.x > 0)
             tx = t->width - tx - 1;
-        if (cub->raycast.side == 1 && cub->raycast.ray_dir_y < 0)
+        if (cub->raycast.side == 1 && cub->raycast.ray_dir.y < 0)
             tx = t->width - tx - 1;
         double step = 1.0 * t->height / cub->raycast.line_height;
         double tex_pos = (cub->raycast.draw_start - HEIGHT / 2 + cub->raycast.line_height / 2) * step;
