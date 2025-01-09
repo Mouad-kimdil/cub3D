@@ -41,18 +41,17 @@ typedef struct s_color
     int b;
 } t_color;
 
+typedef struct s_vector
+{
+	double x;
+	double y;
+} t_vector;
+
 typedef struct s_raycast
 {
-    float		move_speed; // player move speed
-	float		pos_x; // player start position in the x axis
-	float		pos_y; // player start position in the y axis
 	int			map_x; // player start position as int in x axis
 	int			map_y; // player start position as int in y axis
-	float		dir_x; // which way the player is facing
-	float		dir_y; // which way the player is facing for example for the dirX and dirY (-1, 0) mean facing left side
 	float		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
-	float		plane_x; // define the player field of view (FOV)  in x axis
-	float		plane_y; // define the player field of view (FOV) in y axis determining how wide the vision is
 	float		ray_dir_x; // direction of the current ray in x axis
 	float		ray_dir_y; // direction of the current ray in y axis
 	float		delta_dist_x; // distance the ray travels to cross one grid cell in the x direction
@@ -62,7 +61,6 @@ typedef struct s_raycast
 	float		perp_wall_dist; // the distance to walls
 	int			step_x; // step to move in x axis 1 move right -1 move left
 	int			step_y; // steo to move in y axis 1 move up -1 move down
-	float		rot_speed; // rotation speed
 	int			hit; // variable to stop the raycast loop
 	int			side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
 	int			line_height; // the wall height
@@ -101,7 +99,6 @@ typedef struct s_texture
 	mlx_texture_t	*png_texture;
 } t_texture;
 
-
 typedef struct s_textures
 {
 	t_texture north;
@@ -111,12 +108,23 @@ typedef struct s_textures
 } t_textures;
 
 
+typedef struct s_player
+{
+	t_vector pos;
+	t_vector dir;
+	t_vector plan;
+	float	move_speed;
+	float	rot_speed;
+} t_player;
+
+
 typedef struct s_cub
 {
     mlx_t		*mlx;
 	mlx_image_t	*img;
 	t_textures	textures;
     t_map		map;
+	t_player	player;
 	t_raycast	raycast;
 	t_dir		direction;
     uint32_t	ceil_color;
