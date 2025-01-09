@@ -87,10 +87,6 @@ typedef struct s_map
     char        **dup;
     char        *line;
     char         *ids[8];
-    char         *north_texture;
-    char         *south_texture;
-    char         *west_texture;
-    char         *east_texture;
     t_color      ceil;
     t_color      floor;
 }	t_map;

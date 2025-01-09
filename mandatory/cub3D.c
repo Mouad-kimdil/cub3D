@@ -82,8 +82,10 @@ void    find_player(t_cub *cub)
 	int		x;
 	int		y;
 	char	dir;
+	int		f;
 
 	y = 0;
+	f = 0;
     cub->player.move_speed = 0.1;
     cub->player.rot_speed = 0.1;
 	while (cub->map.map[y])
@@ -93,9 +95,15 @@ void    find_player(t_cub *cub)
 		{
 			dir	= cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
+			{
 				set_player_dir(cub, dir, x, y);
+				f = 1;
+				break ;
+			}
 			x++;
 		}
+		if (f)
+			break ;
 		y++;
 	}
 }
@@ -347,7 +355,7 @@ int main(int ac, char **av)
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);
-    //print_cub(&cub);
+    print_cub(&cub);
     load_text(&cub);
     set_direction(&cub);
     find_player(&cub);

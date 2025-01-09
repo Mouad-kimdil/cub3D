@@ -4,8 +4,11 @@ EA assets/textures/brick-wall-normal.png
 SO assets/textures/brick-wall-normal.png
 
 
-F 34,139,34
-C 135,206,235
+F assets/textures/brick-wall-normal.png
+C assets/textures/brick-wall-normal.png
+
+DO assets/textures/brick-wall-normal.png
+
 
 11111111111111111111111111 
 10100000000000000000000011

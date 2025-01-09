@@ -39,7 +39,7 @@ void init_info(char *info[8])
     info[3] = "EA";
     info[4] = "F";
     info[5] = "C";
-    info[6] = "SP";
+    info[6] = "DO";
     info[7] = NULL;
 }
 
@@ -50,13 +50,8 @@ int     check_line(t_cub *cub, t_map *map, char *line)
     {
         if (starts_with(line, map->ids[i]))
         {
-            if (!ft_strcmp(map->ids[i], "F") || !ft_strcmp(map->ids[i], "C")) 
-            {
-                if (!set_info(&map->ids[i], line, cub, 0))
-                    return (1);
-            }
-            else if (!set_info(&map->ids[i], line, cub, 1))
-                    return (1);
+            if (!set_info(&map->ids[i], line, cub))
+                return (1);
             return (0);
         }
         i++;

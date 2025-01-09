@@ -41,28 +41,28 @@ typedef struct s_color
     int b;
 } t_color;
 
+typedef struct s_vector
+{
+	double x;
+	double y;
+} t_vector;
+
+typedef struct s_vect_int
+{
+        int x;
+        int y;
+} t_vect_int;
+
+
 typedef struct s_raycast
 {
-    float		move_speed; // player move speed
-	float		pos_x; // player start position in the x axis
-	float		pos_y; // player start position in the y axis
-	int			map_x; // player start position as int in x axis
-	int			map_y; // player start position as int in y axis
-	float		dir_x; // which way the player is facing
-	float		dir_y; // which way the player is facing for example for the dirX and dirY (-1, 0) mean facing left side
+    t_vect_int  map_pos;
 	float		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
-	float		plane_x; // define the player field of view (FOV)  in x axis
-	float		plane_y; // define the player field of view (FOV) in y axis determining how wide the vision is
-	float		ray_dir_x; // direction of the current ray in x axis
-	float		ray_dir_y; // direction of the current ray in y axis
-	float		delta_dist_x; // distance the ray travels to cross one grid cell in the x direction
-	float		delta_dist_y; // distance the ray travels to cross one grid cell in the y direction
-	float		side_dist_x; // the current distance from the ray's starting position to the next horizontal grid line
-	float		side_dist_y; // the current distance from the ray's starting position to the next vertical grid line
+    t_vector    ray_dir;
+    t_vector    delta_dist;
+    t_vector    side_dist;
 	float		perp_wall_dist; // the distance to walls
-	int			step_x; // step to move in x axis 1 move right -1 move left
-	int			step_y; // steo to move in y axis 1 move up -1 move down
-	float		rot_speed; // rotation speed
+    t_vect_int  step;
 	int			hit; // variable to stop the raycast loop
 	int			side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
 	int			line_height; // the wall height
@@ -91,30 +91,47 @@ typedef struct s_map
     char         *south_texture;
     char         *west_texture;
     char         *east_texture;
-	char		 *sprit;
-    t_color      ceil;
-    t_color      floor;
+	char		 *ceil_texture;
+	char		 *floor_texture;
 }	t_map;
 
-typedef struct s_text
+typedef struct s_texture
 {
-	mlx_texture_t *no_text;
-	mlx_texture_t *so_text;
-	mlx_texture_t *we_text;
-	mlx_texture_t *ea_text;
-	mlx_texture_t *sprit;
-} t_text;
+	char			*path;
+	mlx_texture_t	*png_texture;
+} t_texture;
+
+typedef struct s_textures
+{
+	t_texture north;
+	t_texture south;
+	t_texture west;
+	t_texture east;
+	t_texture ceil;
+	t_texture floor;
+	t_texture door;
+} t_textures;
+
+
+typedef struct s_player
+{
+	t_vector pos;
+	t_vector dir;
+	t_vector plan;
+	float	move_speed;
+	float	rot_speed;
+} t_player;
+
 
 typedef struct s_cub
 {
     mlx_t		*mlx;
 	mlx_image_t	*img;
-	t_text		text;
+	t_textures	textures;
     t_map		map;
+	t_player	player;
 	t_raycast	raycast;
 	t_dir		direction;
-    uint32_t	ceil_color;
-    uint32_t	floor_color;
 } t_cub;
 
 
@@ -148,13 +165,19 @@ int     only_one(char *str);
 int     only_digit(char *str);
 void    init_info(char *info[8]);
 int     check_line(t_cub *cub, t_map *map, char *line);
-int     set_info(char **key, char *line, t_cub * cub, int f);
+int     set_info(char **key, char *line, t_cub * cub);
 void    set_info_helper(char *value, t_cub *cub, char *key);
-int     color_set(t_cub *cub, t_color *color, char *clean_line);
 void    parse_map_content(t_cub *cub);
 int     is_valid_map(t_map *map);
-
-void img_prepare(t_cub *cub); 
+void	img_prepare(t_cub *cub); 
+void	check_color(t_cub *cub, char **rgb);
+int		color_set(t_cub *cub, t_color *color, char *clean_line);
+int		check_colors(t_color *color);
+int		only_map_chars(char *str);
+int		set_grid(t_map *map);
+int		check_rest(t_map *map);
+void	comp_read(t_cub *cub, t_map *map);
+void	read_map(t_cub *cub);
 
 #endif
 

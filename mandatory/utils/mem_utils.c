@@ -40,10 +40,10 @@ void	clean_cub(t_cub *cub)
 {
 	if (cub->map.fd >= 0)
 		close(cub->map.fd);
-	free(cub->map.north_texture);
-	free(cub->map.south_texture);
-	free(cub->map.east_texture);
-	free(cub->map.west_texture);
+	free(cub->textures.north.path);
+	free(cub->textures.south.path);
+	free(cub->textures.east.path);
+	free(cub->textures.west.path);
 	arr_free(cub->map.map);
 	arr_free(cub->map.dup);
 	free_line(&cub->map.line);

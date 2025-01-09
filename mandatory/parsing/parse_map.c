@@ -12,16 +12,16 @@
 
 #include "../../includes/cub3D.h"
 
-int     check_texture(t_map *map)
+int     check_texture(t_cub *cub)
 {
     char *texts[5];
     int i = 0;
     int fd;
 
-    texts[0] = map->north_texture;
-    texts[1] = map->south_texture;
-    texts[2] = map->west_texture;
-    texts[3] = map->east_texture;
+    texts[0] = cub->textures.north.path;
+    texts[1] = cub->textures.south.path;
+    texts[2] = cub->textures.west.path;
+    texts[3] = cub->textures.east.path;
     texts[4] = NULL;
     while (texts[i])
     {
@@ -286,7 +286,7 @@ void  build_check_map(t_map *map)
 
 void parse_map_content(t_cub *cub)
 {
-    if (check_texture(&cub->map))
+    if (check_texture(cub))
         ft_exit("Error  -Texture", cub, 1);
     if (!check_colors(&cub->map.ceil) || !check_colors(&cub->map.floor))
         ft_exit("Error Color", cub, 1);         

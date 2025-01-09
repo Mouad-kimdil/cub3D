@@ -12,241 +12,16 @@
 
 #include "../includes/cub3D_bonus.h"
 
-int check_rgb(char *str)
-{
-    int i = 0;
-    int j = 0;
-    while (str[i])
-    {
-        if (str[i] == ',')
-            j++;
-        i++;
-    }
-    if (j != 2)
-        return (1);
-    return (0);
-}
-
-int big_num(char *num)
-{
-    int i;
-    int j;
-
-    i = 0;
-    j = 0;
-    while (num[i] && num[i] == '0')
-    {
-        i++;
-    }
-    while (num[i])
-    {
-        i++;
-        j++;
-    }
-    if (j > 3)
-        return (1);
-    return (0);
-}
-
-void check_color(t_cub *cub, char **rgb)
-{
-    int i;
-
-    i = 0;
-    while (rgb[i])
-    {
-        if (!only_digit(rgb[i]))
-            ft_exit("Error :\n rgb is 3 number >= 0 && <= 255\n", cub, 1);
-        if (big_num(rgb[i]))
-            ft_exit("Error :\n number to big for RGB\n", cub, 1);
-        i++;
-    }
-
-}
-
-int color_set(t_cub *cub, t_color *color, char *clean_line)
-{
-    int i = 0;
-    char **sp;
-
-    if (check_rgb(clean_line))
-        ft_exit("Error :\n invalid ceil or floor value\n", cub, 1);
-    sp = ft_splitv2(clean_line, ',');
-    free(clean_line);
-    if (!sp)
-        ft_exit(MALLOC_FAILURE, cub, 1);
-    if (arr_len(sp) != 3)
-        ft_exit("Ceil && floor must have 3 int >= 0 && <= 255 rgb\n", cub, 1);
-    check_color(cub, sp);
-    int rgb[4];
-    while (sp[i])
-    {
-        rgb[i] = atoi(sp[i]);
-        i++;
-    }
-    color->r = rgb[0];
-    color->g = rgb[1];
-    color->b = rgb[2];
-    arr_free(sp);
-    return (0);
-}
-
-int only_map_chars(char *str)
-{
-    int i;
-
-    i = 0;
-    while (str[i])
-    {
-        if (!str_include("10NSWEPA \t\n", str[i]))
-            return (1);
-        i++;
-    }
-    return (0);
-}
-
-int set_grid(t_map *map)
-{
-    map->map = add_arr(map->map, map->line);
-    free_line(&map->line);
-    while (true)
-    {
-        map->line = get_next_line(map->fd);
-        if (!map->line)
-            break;
-        if (empty_line(map->line))
-            return (free_line(&map->line), 0);
-        map->map = add_arr(map->map, map->line);
-        if (only_map_chars(map->line))
-            return (free_line(&map->line), 1);
-        free_line(&map->line);
-    }
-    return (0);
-}
-
-void set_info_helper(char *value, t_cub *cub, char *key)
-{
-    if (!ft_strncmp(key, "NO", 2))
-        cub->map.north_texture = value;
-    else if (!ft_strncmp(key, "SO", 2))
-        cub->map.south_texture = value;
-    else if (!ft_strncmp(key, "WE", 2))
-        cub->map.west_texture = value;
-    else if (!ft_strncmp(key, "EA", 2))
-        cub->map.east_texture = value;
-    else if (!ft_strncmp(key, "SP", 2))
-        cub->map.sprit = value;
-    else if (!ft_strncmp(key, "F", 2))
-    {
-        if (color_set(cub, &cub->map.floor, value) == 2)
-            ft_exit("Map Not Valid", cub, 1);
-    }
-    else if (!ft_strncmp(key, "C", 2))
-    {
-        if (color_set(cub, &cub->map.ceil, value) == 2)
-            ft_exit("Map Not Valid", cub, 1);
-    }
-}
-
-int check_text_ext(char *text)
-{
-    char *valid_ext[3] = {".png", ".ext", NULL};
-    int i = 0;
-    while (valid_ext[i])
-    {
-        if (!check_extension(text, valid_ext[i]))
-            return (0);
-        i++;
-    }
-    return (1);
-}
-
-int set_info(char **key, char *line, t_cub * cub, int f)
-{
-    char *text = rm_new_line(cub, line); 
-    if (!text)
-        ft_exit("Error\n", cub, 1);
-    if (f)
-    {
-        if (check_text_ext(text))
-            return (free(text), 0);
-        set_info_helper(text, cub, *key);
-        *key = "";
-    }
-    else if (!f)
-    {
-        set_info_helper(text, cub, *key);
-        *key = "";
-    }
-    return (1);
-}
-
-int check_rest(t_map *map)
-{
-    while (true)
-    {
-        map->line =get_next_line(map->fd);
-        if (!map->line)
-            break;
-        if (!empty_line(map->line))
-            return (free_line(&map->line), 1);
-        free_line(&map->line);
-    }
-    return (0);
-}
-
-void comp_read(t_cub *cub, t_map *map)
-{
-    if (set_grid(map))
-        ft_exit("Error :\n InValid Char In Map\n", cub, 1);
-    if (check_rest(map))
-        ft_exit("Error :\n InValid Map Content expec (TEXT ->  CL -> MAP)\n", cub, 1);  
-}
-
-
-void read_map(t_cub *cub)
-{
-    int i;
-
-    i = 0;
-    while (true)
-    {
-        cub->map.line = get_next_line(cub->map.fd);
-        if (!cub->map.line)
-            ft_exit(INVALID_MAP, cub, 1);
-        else if (empty_line(cub->map.line))
-        {
-            free_line(&cub->map.line);
-            continue ;
-        }
-        else if (only_one(cub->map.line))
-            break ;
-        if (check_line(cub, &cub->map, cub->map.line))
-        {
-            free_line(&cub->map.line);
-            ft_exit("Error :\n Map Not Valid (Texture || Color) Prob\n", cub, 1);
-        }
-        (1) && (free_line(&cub->map.line), i++);
-    }
-    if (i != 7)
-    {
-        free_line(&cub->map.line);
-        ft_exit("Map :Not Valid (Texutre || Color) Pro\n", cub, 1);
-    }
-    comp_read(cub, &cub->map);
-}
-
 void print_cub(t_cub *cub)
 {
     printf("\e[0;31m");
     printf("--------------------------------------------\n");
-    printf("color ceil : %d-%d-%d\n",cub->map.ceil.b, cub->map.ceil.g, cub->map.ceil.r);
-    printf("color floor : %d-%d-%d\n", cub->map.floor.b, cub->map.floor.g, cub->map.floor.r);
     printf("no : [%s]\n", cub->map.north_texture);
-    printf("sp : [%s]\n", cub->map.sprit);
     printf("so : [%s]\n", cub->map.south_texture);
     printf("ea : [%s]\n", cub->map.east_texture);
     printf("we : [%s]\n", cub->map.west_texture);
+    printf("ceil : [%s]\n", cub->map.ceil_texture);
+    printf("floor : [%s]\n", cub->map.floor_texture);
     if (cub->map.map)
     {
         for (int i = 0; cub->map.map[i]; i++)
@@ -283,18 +58,18 @@ void	set_player_dir(t_cub *cub, char dir, int x, int y)
 {
 	int	i;
 
-	cub->raycast.pos_x = x + 0.5;
-	cub->raycast.pos_y = y + 0.5;
+	cub->player.pos.x = x + 0.5;
+	cub->player.pos.y = y + 0.5;
 	cub->map.map[y][x] = '0';
 	i = 0;
 	while (i < 4)
 	{
 		if (dir == cub->direction.dir[i])
 		{
-			cub->raycast.dir_x = cub->direction.dir_x[i];
-			cub->raycast.dir_y = cub->direction.dir_y[i];
-			cub->raycast.plane_x = cub->direction.plane_x[i];
-			cub->raycast.plane_y = cub->direction.plane_y[i];
+			cub->player.dir.x = cub->direction.dir_x[i];
+			cub->player.dir.y = cub->direction.dir_y[i];
+			cub->player.plan.x = cub->direction.plane_x[i];
+			cub->player.plan.y = cub->direction.plane_y[i];
 			break ;
 		}
 		i++;
@@ -306,10 +81,12 @@ void    find_player(t_cub *cub)
 	int		x;
 	int		y;
 	char	dir;
+    int     f;
 
 	y = 0;
-    cub->raycast.move_speed = 0.1;
-    cub->raycast.rot_speed = 0.1;
+    f = 0;
+    cub->player.move_speed = 0.1;
+    cub->player.rot_speed = 0.1;
 	while (cub->map.map[y])
 	{
 		x = 0;
@@ -317,14 +94,20 @@ void    find_player(t_cub *cub)
 		{
 			dir	= cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
+            {
 				set_player_dir(cub, dir, x, y);
+                f = 1;
+                break;
+            }
 			x++;
 		}
+        if (f)
+            break ;
 		y++;
 	}
 }
 
-void raycast(t_cub *cub)
+void    raycast(t_cub *cub)
 {
 	int	ray;
     double wx;
@@ -335,49 +118,48 @@ void raycast(t_cub *cub)
 	while (ray < WIDTH)
 	{
 		cub->raycast.camera_x = 2 * ray / (float)WIDTH - 1;
-		cub->raycast.ray_dir_x = cub->raycast.dir_x + cub->raycast.plane_x * cub->raycast.camera_x;
-		cub->raycast.ray_dir_y = cub->raycast.dir_y + cub->raycast.plane_y * cub->raycast.camera_x;
-		cub->raycast.map_x = (int)cub->raycast.pos_x;
-		cub->raycast.map_y = (int)cub->raycast.pos_y;
-		cub->raycast.delta_dist_x = sqrt(1 + (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y) / (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x));
-		cub->raycast.delta_dist_y = sqrt(1 + (cub->raycast.ray_dir_x * cub->raycast.ray_dir_x) / (cub->raycast.ray_dir_y * cub->raycast.ray_dir_y));
+		cub->raycast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
+		cub->raycast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->raycast.camera_x;
+		cub->raycast.map_pos.x = (int)cub->player.pos.x;
+		cub->raycast.map_pos.y = (int)cub->player.pos.y;
+		cub->raycast.delta_dist.x = sqrt(1 + (cub->raycast.ray_dir.y * cub->raycast.ray_dir.y) / (cub->raycast.ray_dir.x * cub->raycast.ray_dir.x));
+		cub->raycast.delta_dist.y = sqrt(1 + (cub->raycast.ray_dir.x * cub->raycast.ray_dir.x) / (cub->raycast.ray_dir.y * cub->raycast.ray_dir.y));
 		cub->raycast.hit = 0;
-		int side;
-		if (cub->raycast.ray_dir_x < 0)
+		if (cub->raycast.ray_dir.x < 0)
 		{
-			cub->raycast.step_x = -1;
-			cub->raycast.side_dist_x = (cub->raycast.pos_x - cub->raycast.map_x) * cub->raycast.delta_dist_x;
+			cub->raycast.step.x = -1;
+			cub->raycast.side_dist.x = (cub->player.pos.x - cub->raycast.map_pos.x) * cub->raycast.delta_dist.x;
 		}
 		else
 		{
-			cub->raycast.step_x = 1;
-			cub->raycast.side_dist_x = (cub->raycast.map_x + 1.0 - cub->raycast.pos_x) * cub->raycast.delta_dist_x;
+			cub->raycast.step.x = 1;
+			cub->raycast.side_dist.x = (cub->raycast.map_pos.x + 1.0 - cub->player.pos.x) * cub->raycast.delta_dist.x;
 		}
-		if (cub->raycast.ray_dir_y < 0)
+		if (cub->raycast.ray_dir.y < 0)
 		{
-			cub->raycast.step_y = -1;
-			cub->raycast.side_dist_y = (cub->raycast.pos_y - cub->raycast.map_y) * cub->raycast.delta_dist_y;
+			cub->raycast.step.y = -1;
+			cub->raycast.side_dist.y = (cub->player.pos.y - cub->raycast.map_pos.y) * cub->raycast.delta_dist.y;
 		}
 		else
 		{
-			cub->raycast.step_y = 1;
-			cub->raycast.side_dist_y = (cub->raycast.map_y + 1.0 - cub->raycast.pos_y) * cub->raycast.delta_dist_y;
+			cub->raycast.step.y = 1;
+			cub->raycast.side_dist.y = (cub->raycast.map_pos.y + 1.0 - cub->player.pos.y) * cub->raycast.delta_dist.y;
 		}
 		while (!cub->raycast.hit)
 		{
-			if (cub->raycast.side_dist_x < cub->raycast.side_dist_y)
+			if (cub->raycast.side_dist.x < cub->raycast.side_dist.y)
 			{
-				cub->raycast.side_dist_x += cub->raycast.delta_dist_x;
-				cub->raycast.map_x += cub->raycast.step_x;
-				side = 0;
+				cub->raycast.side_dist.x += cub->raycast.delta_dist.x;
+				cub->raycast.map_pos.x += cub->raycast.step.x;
+				cub->raycast.side = 0;
 			}
 			else
 			{
-				cub->raycast.side_dist_y += cub->raycast.delta_dist_y;
-				cub->raycast.map_y += cub->raycast.step_y;
-				side = 1;
+				cub->raycast.side_dist.y += cub->raycast.delta_dist.y;
+				cub->raycast.map_pos.y += cub->raycast.step.y;
+				cub->raycast.side = 1;
 			}
-			if (cub->map.map[cub->raycast.map_y][cub->raycast.map_x] == '1')
+			if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == '1')
 				cub->raycast.hit = 1;
 		}
 		cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
@@ -387,33 +169,33 @@ void raycast(t_cub *cub)
 		cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
 		if (cub->raycast.draw_end >= HEIGHT)
 			cub->raycast.draw_end = HEIGHT - 1;
-		if (side == 0)
-			cub->raycast.perp_wall_dist = (cub->raycast.map_x - cub->raycast.pos_x + (1 - cub->raycast.step_x) / 2) / cub->raycast.ray_dir_x;
+		if (cub->raycast.side == 0)
+			cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
 		else
-			cub->raycast.perp_wall_dist = (cub->raycast.map_y - cub->raycast.pos_y + (1 - cub->raycast.step_y) / 2) / cub->raycast.ray_dir_y;
-        if (side == 0)
-            wx  = cub->raycast.pos_y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_y);          
+			cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
+        if (cub->raycast.side == 0)
+            wx  = cub->player.pos.y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.y);          
         else
-            wx = cub->raycast.pos_x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir_x);
+            wx = cub->player.pos.x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.x);
         wx -= floor(wx);
-        if (side == 0)
+        if (cub->raycast.side == 0)
         {
-            if (cub->raycast.ray_dir_x > 0)
-                t = cub->text.ea_text;
+            if (cub->raycast.ray_dir.x > 0)
+                t = cub->textures.east.png_texture;
             else
-                t = cub->text.we_text;
+                t = cub->textures.west.png_texture;
         }
         else
         {
-            if (cub->raycast.ray_dir_y > 0)
-                t = cub->text.so_text;
+            if (cub->raycast.ray_dir.y > 0)
+                t = cub->textures.south.png_texture;
             else
-                t = cub->text.no_text;
+                t = cub->textures.north.png_texture;
         }
         long tx = (wx * t->width);
-        if (side == 0 && cub->raycast.ray_dir_x > 0)
+        if (cub->raycast.side == 0 && cub->raycast.ray_dir.x > 0)
             tx = t->width - tx - 1;
-        if (side == 1 && cub->raycast.ray_dir_y < 0)
+        if (cub->raycast.side == 1 && cub->raycast.ray_dir.y < 0)
             tx = t->width - tx - 1;
         double step = 1.0 * t->height / cub->raycast.line_height;
         double tex_pos = (cub->raycast.draw_start - HEIGHT / 2 + cub->raycast.line_height / 2) * step;
@@ -442,13 +224,14 @@ void	rotate(t_cub *cub, double rot_speed)
 	double	old_dir_x;
 	double	old_plane_x;
 
-    old_dir_x = cub->raycast.dir_x;	
-	cub->raycast.dir_x = cub->raycast.dir_x * cos(rot_speed) - cub->raycast.dir_y * sin(rot_speed);
-	cub->raycast.dir_y = old_dir_x * sin(rot_speed) + cub->raycast.dir_y * cos(rot_speed);
-	old_plane_x = cub->raycast.plane_x;
-	cub->raycast.plane_x = cub->raycast.plane_x * cos(rot_speed) - cub->raycast.plane_y * sin(rot_speed);
-	cub->raycast.plane_y = old_plane_x * sin(rot_speed) + cub->raycast.plane_y * cos(rot_speed);
+    old_dir_x = cub->player.dir.x;	
+	cub->player.dir.x = cub->player.dir.x * cos(rot_speed) - cub->player.dir.y * sin(rot_speed);
+	cub->player.dir.y = old_dir_x * sin(rot_speed) + cub->player.dir.y * cos(rot_speed);
+	old_plane_x = cub->player.plan.x;
+	cub->player.plan.x = cub->player.plan.x * cos(rot_speed) - cub->player.plan.y * sin(rot_speed);
+	cub->player.plan.y = old_plane_x * sin(rot_speed) + cub->player.plan.y * cos(rot_speed);
 }
+
 
 void	handle_mouse(t_cub *cub)
 {
@@ -460,9 +243,9 @@ void	handle_mouse(t_cub *cub)
 	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
 	delta_x = mouse_x - old_mouse_x;
 	if (delta_x > 0)
-		rotate(cub, cub->raycast.rot_speed + 0.1);
+		rotate(cub, cub->player.rot_speed + 0.1);
 	else if (delta_x < 0)
-		rotate(cub, -cub->raycast.rot_speed - 0.1);
+		rotate(cub, -cub->player.rot_speed - 0.1);
 	old_mouse_x = mouse_x;
 }
 
@@ -470,32 +253,32 @@ void	move_player_up_down(t_cub *cub, int dir)
 {
 	if (dir == -1)
 	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x -= cub->raycast.dir_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y -= cub->raycast.dir_y * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] != '1')
+			cub->player.pos.x -= cub->player.dir.x * cub->player.move_speed;
+		if (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] != '1')
+			cub->player.pos.y -= cub->player.dir.y * cub->player.move_speed;
 		return ;
 	}
-	if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.dir_x * cub->raycast.move_speed)] != '1')
-		cub->raycast.pos_x += cub->raycast.dir_x * cub->raycast.move_speed;
-	if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.dir_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-		cub->raycast.pos_y += cub->raycast.dir_y * cub->raycast.move_speed;
+	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] != '1')
+		cub->player.pos.x += cub->player.dir.x * cub->player.move_speed;
+	if (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] != '1')
+		cub->player.pos.y += cub->player.dir.y * cub->player.move_speed;
 }
 
 void	move_left_and_right(t_cub *cub, int dir)
 {
 	if (dir == -1)
 	{
-		if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x - cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
-			cub->raycast.pos_x -= cub->raycast.plane_x * cub->raycast.move_speed;
-		if (cub->map.map[(int)(cub->raycast.pos_y - cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-			cub->raycast.pos_y -= cub->raycast.plane_y * cub->raycast.move_speed;
+		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] != '1')
+			cub->player.pos.x -= cub->player.plan.x * cub->player.move_speed;
+		if (cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] != '1')
+			cub->player.pos.y -= cub->player.plan.y * cub->player.move_speed;
 		return ;
 	}
-	if (cub->map.map[(int)(cub->raycast.pos_y)][(int)(cub->raycast.pos_x + cub->raycast.plane_x * cub->raycast.move_speed)] != '1')
-		cub->raycast.pos_x += cub->raycast.plane_x * cub->raycast.move_speed;
-	if (cub->map.map[(int)(cub->raycast.pos_y + cub->raycast.plane_y * cub->raycast.move_speed)][(int)(cub->raycast.pos_x)] != '1')
-		cub->raycast.pos_y += cub->raycast.plane_y * cub->raycast.move_speed;
+	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] != '1')
+		cub->player.pos.x += cub->player.plan.x * cub->player.move_speed;
+	if (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] != '1')
+		cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
 }
 
 void	hooks(void *param)
@@ -521,9 +304,9 @@ void	hooks(void *param)
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
 		move_left_and_right(cub, 1);
     if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
-		rotate(cub, cub->raycast.rot_speed);
+		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
-		rotate(cub, -cub->raycast.rot_speed);
+		rotate(cub, -cub->player.rot_speed);
     handle_mouse(cub);
     img_prepare(cub);
 	raycast(cub);
@@ -536,22 +319,20 @@ int get_rgb(t_color *color)
 }
 void load_text(t_cub *cub)
 {
-    cub->text.no_text = mlx_load_png(cub->map.north_texture);
-    cub->text.so_text = mlx_load_png(cub->map.south_texture);
-    cub->text.ea_text = mlx_load_png(cub->map.east_texture);
-    cub->text.we_text = mlx_load_png(cub->map.west_texture);
-    if (!cub->text.no_text || !cub->text.so_text || !cub->text.ea_text || !cub->text.we_text)
+    cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
+    cub->textures.south.png_texture = mlx_load_png(cub->textures.south.path);
+    cub->textures.east.png_texture = mlx_load_png(cub->textures.east.path);
+    cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
+    if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture)
         ft_error(cub, 1);
-    cub->ceil_color = get_rgb(&cub->map.ceil); 
-    cub->floor_color = get_rgb(&cub->map.floor); 
 }
 
 void clean_text(t_cub *cub)
 {
-    mlx_delete_texture(cub->text.ea_text);
-    mlx_delete_texture(cub->text.we_text);
-    mlx_delete_texture(cub->text.no_text);
-    mlx_delete_texture(cub->text.so_text);
+    mlx_delete_texture(cub->textures.east.png_texture);
+    mlx_delete_texture(cub->textures.west.png_texture);
+    mlx_delete_texture(cub->textures.north.png_texture);
+    mlx_delete_texture(cub->textures.south.png_texture);
 }
 
 void draw_line(t_cub *cub, int y, uint32_t color)
@@ -570,12 +351,12 @@ void img_prepare(t_cub *cub)
     
     while (y < HEIGHT / 2)
     {
-        draw_line(cub, y, cub->ceil_color);
+        draw_line(cub, y, 0x0000FFFF);
         y++;   
     }
     while (y < HEIGHT)
     {
-        draw_line(cub, y, cub->floor_color);
+        draw_line(cub, y, 0x00FF00FF);
         y++;
     }
 }
