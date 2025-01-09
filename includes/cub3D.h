@@ -159,8 +159,17 @@ void    set_info_helper(char *value, t_cub *cub, char *key);
 int     color_set(t_cub *cub, t_color *color, char *clean_line);
 void    parse_map_content(t_cub *cub);
 int     is_valid_map(t_map *map);
-
-void img_prepare(t_cub *cub); 
+int		check_rgb(char *str);
+int		big_num(char *num);
+void	img_prepare(t_cub *cub); 
+void	check_color(t_cub *cub, char **rgb);
+int		color_set(t_cub *cub, t_color *color, char *clean_line);
+int		check_colors(t_color *color);
+int		only_map_chars(char *str);
+int		set_grid(t_map *map);
+int		check_rest(t_map *map);
+void	comp_read(t_cub *cub, t_map *map);
+void	read_map(t_cub *cub);
 
 #endif
 

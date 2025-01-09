@@ -36,15 +36,6 @@ int     check_texture(t_map *map)
     return (0);
 }
 
-int  check_colors(t_color *color)
-{
-    if ((color->g >= 0 && color->g <= 255) &&
-            (color->b >= 0 && color->b <= 255) &&
-            (color->r >= 0 && color->r <= 255))
-        return (1);
-    return (0);
-}
-
 int    check_boundries(char *line)
 {
     int l = ft_strlen(line);
@@ -195,22 +186,22 @@ int ft_cond(char **map, int i, int j)
     return (0);
 }
 
-int space_cond(char **map, int i, int j)
+int is_player(char c)
 {
-        if ((i > 0 && str_include("NSWE", map[i - 1][j])) || (map[i + 1] && str_include("NSWE", map[i + 1][j])))
-                                return (1);
-        if ((j > 0 && str_include("NSWE", map[i][j - 1])) || str_include("NSEW", map[i][j + 1]))
-                                return (1);
-        return (0);
+    return (c == 'N' || c == 'S' || c == 'E' || c == 'N');
 }
 
-int escape_cond(char **map, int i, int j)
+int player_check(char **map, int i, int j)
 {
-        if (i > 0 && str_include("NSWE", map[i - 1][j]))
-                        return (1);
-        if (map[i + 1] && str_include("NSWE", map[i + 1][j]))
-                        return (1);
-        return (0);
+    if (i > 0 && (map[i - 1][j] == 'B' || map[i - 1][j] == '*'))
+        return (1);
+    if (map[i + 1] && (map[i + 1][j] == 'B' || map[i + 1][j] == '*'))
+        return (1);
+    if (j > 0  && (map[i][j - 1] == 'B' || map[i][j - 1] == '*'))
+        return (1);
+    if (map[i][j + 1] == 'B' || map[i][j + 1] == '*')
+        return (1);
+    return (0);
 }
 
 int is_valid_helper(t_map *map)
@@ -224,10 +215,8 @@ int is_valid_helper(t_map *map)
         {
             if (map->dup[i][j] == 'V' && ft_cond(map->dup,i, j))
                 return (1);
-            if (map->dup[i][j] == 'B' && space_cond(map->dup, i, j))
-                    return (1);
-            if (map->dup[i][j] == '*' && escape_cond(map->dup, i, j))
-                    return (1);
+            if (is_player(map->dup[i][j]) &&  player_check(map->dup, i, j))
+                return (1);
             j++;
         }
         i++;

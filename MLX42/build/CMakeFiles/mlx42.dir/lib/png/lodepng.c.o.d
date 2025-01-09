@@ -1,6 +1,6 @@
 CMakeFiles/mlx42.dir/lib/png/lodepng.c.o: \
- /home/hamza/tetet/MLX42/lib/png/lodepng.c /usr/include/stdc-predef.h \
- /home/hamza/tetet/MLX42/include/lodepng/lodepng.h /usr/include/string.h \
+ /home/hamza/cub3D/MLX42/lib/png/lodepng.c /usr/include/stdc-predef.h \
+ /home/hamza/cub3D/MLX42/include/lodepng/lodepng.h /usr/include/string.h \
  /usr/include/bits/libc-header-start.h /usr/include/features.h \
  /usr/include/features-time64.h /usr/include/bits/wordsize.h \
  /usr/include/bits/timesize.h /usr/include/sys/cdefs.h \

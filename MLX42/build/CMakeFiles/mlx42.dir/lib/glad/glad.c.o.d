@@ -1,5 +1,5 @@
 CMakeFiles/mlx42.dir/lib/glad/glad.c.o: \
- /home/hamza/tetet/MLX42/lib/glad/glad.c /usr/include/stdc-predef.h \
+ /home/hamza/cub3D/MLX42/lib/glad/glad.c /usr/include/stdc-predef.h \
  /usr/include/stdio.h /usr/include/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/bits/wordsize.h /usr/include/bits/timesize.h \
@@ -16,8 +16,8 @@ CMakeFiles/mlx42.dir/lib/glad/glad.c.o: \
  /usr/include/bits/floatn-common.h /usr/include/bits/stdio.h \
  /usr/include/stdlib.h /usr/include/bits/stdlib-bsearch.h \
  /usr/include/bits/stdlib-float.h /usr/include/string.h \
- /home/hamza/tetet/MLX42/include/glad/glad.h \
- /home/hamza/tetet/MLX42/include/KHR/khrplatform.h \
+ /home/hamza/cub3D/MLX42/include/glad/glad.h \
+ /home/hamza/cub3D/MLX42/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/wchar.h \
  /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \

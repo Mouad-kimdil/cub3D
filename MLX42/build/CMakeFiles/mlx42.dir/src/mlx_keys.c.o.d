@@ -1,7 +1,7 @@
 CMakeFiles/mlx42.dir/src/mlx_keys.c.o: \
- /home/hamza/tetet/MLX42/src/mlx_keys.c /usr/include/stdc-predef.h \
- /home/hamza/tetet/MLX42/include/MLX42/MLX42_Int.h \
- /home/hamza/tetet/MLX42/include/MLX42/MLX42.h \
+ /home/hamza/cub3D/MLX42/src/mlx_keys.c /usr/include/stdc-predef.h \
+ /home/hamza/cub3D/MLX42/include/MLX42/MLX42_Int.h \
+ /home/hamza/cub3D/MLX42/include/MLX42/MLX42.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stddef.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/libc-header-start.h \
@@ -14,9 +14,9 @@ CMakeFiles/mlx42.dir/src/mlx_keys.c.o: \
  /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stdbool.h \
- /home/hamza/tetet/MLX42/include/lodepng/lodepng.h /usr/include/string.h \
- /home/hamza/tetet/MLX42/include/glad/glad.h \
- /home/hamza/tetet/MLX42/include/KHR/khrplatform.h \
+ /home/hamza/cub3D/MLX42/include/lodepng/lodepng.h /usr/include/string.h \
+ /home/hamza/cub3D/MLX42/include/glad/glad.h \
+ /home/hamza/cub3D/MLX42/include/KHR/khrplatform.h \
  /usr/include/GLFW/glfw3.h /usr/include/stdlib.h \
  /usr/include/bits/floatn.h /usr/include/bits/floatn-common.h \
  /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-float.h \
