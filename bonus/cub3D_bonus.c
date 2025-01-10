@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cub3D.c                                            :+:      :+:    :+:   */
+/*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/06 11:29:15 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/10 12:37:36 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@ void print_cub(t_cub *cub)
 {
     printf("\e[0;31m");
     printf("--------------------------------------------\n");
-    printf("no : [%s]\n", cub->map.north_texture);
-    printf("so : [%s]\n", cub->map.south_texture);
-    printf("ea : [%s]\n", cub->map.east_texture);
-    printf("we : [%s]\n", cub->map.west_texture);
-    printf("ceil : [%s]\n", cub->map.ceil_texture);
-    printf("floor : [%s]\n", cub->map.floor_texture);
+    printf("no : [%s]\n", cub->textures.north.path);
+    printf("so : [%s]\n", cub->textures.south.path);
+    printf("ea : [%s]\n", cub->textures.west.path);
+    printf("we : [%s]\n", cub->textures.east.path);
+    printf("ceil : [%s]\n", cub->textures.ceil.path);
+    printf("floor : [%s]\n", cub->textures.floor.path);
     if (cub->map.map)
     {
         for (int i = 0; cub->map.map[i]; i++)

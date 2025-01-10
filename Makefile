@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
+#    By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2024/12/31 18:54:32 by mkimdil          ###   ########.fr        #
+#    Updated: 2025/01/10 12:28:07 by hel-asli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = cub3D
 CC = cc
 MANDATORY = mandatory
 BONUS = bonus
-CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -O3  -fsanitize=address -g -Iincludes
+CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -fsanitize=address -g -Iincludes
 
 SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY)/utils/str_utils.c \
 		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \
