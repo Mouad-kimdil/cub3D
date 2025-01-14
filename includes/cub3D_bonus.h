@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-# define WIDTH 1600
-# define HEIGHT 900
+# define WIDTH 800
+# define HEIGHT 800
 
 typedef struct s_color
 {
@@ -68,7 +68,9 @@ typedef struct s_raycast
 	int			line_height; // the wall height
 	int			draw_start; // start position of the vertical line on the screen
 	int			draw_end; // end position of the vertical line on the screen
-	int			color;
+	uint32_t	color;
+	mlx_texture_t *texture; // selected texture for wall (NO || SO || WE || EA) 
+	double		wall_x; // where exacly the wall was hit .
 }	t_raycast;
 
 typedef	struct s_dir
@@ -80,6 +82,8 @@ typedef	struct s_dir
 	double		*plane_y;
 }	t_dir;
 
+
+
 typedef struct s_map
 {
     int         fd;
@@ -87,6 +91,7 @@ typedef struct s_map
     char        **dup;
     char        *line;
     char         *ids[8];
+	int			height;
     char         *north_texture;
     char         *south_texture;
     char         *west_texture;
@@ -122,6 +127,13 @@ typedef struct s_player
 	float	rot_speed;
 } t_player;
 
+typedef struct s_minimap
+{
+    int     radius;
+    int     pos_x;
+    int     pos_y;
+    double  scale;
+} t_minimap;
 
 typedef struct s_cub
 {
@@ -129,6 +141,7 @@ typedef struct s_cub
 	mlx_image_t	*img;
 	t_textures	textures;
     t_map		map;
+	t_minimap	minimap;
 	t_player	player;
 	t_raycast	raycast;
 	t_dir		direction;
@@ -178,6 +191,27 @@ int		set_grid(t_map *map);
 int		check_rest(t_map *map);
 void	comp_read(t_cub *cub, t_map *map);
 void	read_map(t_cub *cub);
+
+
+// raycast
+void raycast_calc(t_cub *cub, int ray);
+void dda_perform(t_cub *cub);
+void walls_text(t_cub *cub, int ray);
+void raycast(t_cub *cub);
+
+// hooks
+
+void	rotate(t_cub *cub, double rot_speed);
+void	handle_mouse(t_cub *cub);
+void	move_player_up_down(t_cub *cub, int dir);
+void	move_left_and_right(t_cub *cub, int dir);
+void	hooks(void *param);
+
+
+// texture
+mlx_texture_t	*chose_texture(t_cub *cub);
+void			ceil_floor_text(t_cub *cub, int ray, int f);
+
 
 #endif
 

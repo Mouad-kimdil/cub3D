@@ -1,13 +1,13 @@
-NO assets/textures/brick-wall-normal.png
-WE assets/textures/brick-wall-normal.png
+NO assets/textures/castle.png
+WE assets/textures/castle.png
 EA assets/textures/brick-wall-normal.png
 SO assets/textures/brick-wall-normal.png
 
 
-F assets/textures/brick-wall-normal.png
-C assets/textures/brick-wall-normal.png
+F assets/textures/natural-stone.png
+C assets/textures/text.png
 
-DO assets/textures/brick-wall-normal.png
+DO assets/doors/lma.png 
 
 
 11111111111111111111111111 
@@ -15,7 +15,7 @@ DO assets/textures/brick-wall-normal.png
 101111111011111110010001
 101000001000000011111111111100000000   1111
 1010111010111001101
-10000000100W0001001
+1000000010E001001
 1111111111111111111
 1000001010000000001
 1011101111111101101

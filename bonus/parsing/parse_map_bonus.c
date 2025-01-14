@@ -190,7 +190,7 @@ int ft_cond(char **map, int i, int j)
 
 int is_player(char c)
 {
-    return (c == 'N' || c == 'S' || c == 'E' || c == 'N');
+    return (c == 'N' || c == 'S' || c == 'E' || c == 'W');
 }
 
 int is_player_way(char c)
@@ -201,17 +201,17 @@ int is_player_way(char c)
 
 int door_cond(char **map, int i, int j)
 {
-        if ((i > 0 && is_player_way(map[i - 1][j])) && (map[i + 1] && is_player_way(map[i + 1][j])))
-        {
-                if ((j > 0 && map[i][j - 1] == '1') && (map[i][j + 1] == '1'))
-                        return (0);
-        }
-        if ((j > 0 && is_player_way(map[i][j - 1])) && (is_player_way(map[i][j + 1])))
-        {
-                if ((i > 0 && map[i - 1][j] == '1') && (map[i + 1] && map[i + 1][j] == '1'))
-                        return (0);
-        }
-        return (1);
+    if ((i > 0 && is_player_way(map[i - 1][j])) && (map[i + 1] && is_player_way(map[i + 1][j])))
+    {
+        if ((j > 0 && map[i][j - 1] == '1') && (map[i][j + 1] == '1'))
+            return (0);
+    }
+    if ((j > 0 && is_player_way(map[i][j - 1])) && (is_player_way(map[i][j + 1])))
+    {
+        if ((i > 0 && map[i - 1][j] == '1') && (map[i + 1] && map[i + 1][j] == '1'))
+            return (0);
+    }
+    return (1);
 }
 
 
@@ -255,7 +255,6 @@ int is_valid_map(t_map *map)
     normalise_map(map);
     if (is_valid_helper(map))
         return (1);
-
     return (0);
 }
 
@@ -319,6 +318,17 @@ void parse_map_content(t_cub *cub)
     if (check_map(&cub->map))
         ft_exit("Error :InValid map\n", cub, 1);         
     build_check_map(&cub->map);
+    for (int i = 0; cub->map.map[i]; i++)
+    {
+        for (int j = 0; cub->map.map[i][j]; j++)
+        {
+            if (cub->map.map[i][j] == 'P')
+            {
+                cub->map.map[i][j] = '9';
+            }
+        }
+
+    }
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
     //print_cub(cub);
