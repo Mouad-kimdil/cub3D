@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/12 21:07:22 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/18 17:49:40 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,8 @@ void dda_perform(t_cub *cub)
 void walls_text(t_cub *cub, int ray)
 {
 	int	y;
-	if (cub->raycast.perp_wall_dist <= 0.000001)
-		cub->raycast.perp_wall_dist = 0.000001;
+	if (cub->raycast.perp_wall_dist <= 0.1)
+		cub->raycast.perp_wall_dist = 0.1;
 	cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
 	cub->raycast.draw_start = HEIGHT / 2 - cub->raycast.line_height / 2;
 	if (cub->raycast.draw_start < 0)
@@ -113,6 +113,60 @@ void walls_text(t_cub *cub, int ray)
 	}
 }
 
+void draw_door(t_door *door, t_cub *cub)
+{
+    double sprite_x = door->x - cub->player.pos.x;
+    double sprite_y = door->y - cub->player.pos.y;
+    
+    double inv = 1.0 / (cub->player.plan.x * cub->player.dir.y
+                    - cub->player.dir.x * cub->player.plan.y);
+    double transform_x = inv * (cub->player.dir.y * sprite_x - cub->player.dir.x * sprite_y);
+    double transform_y = inv * (-cub->player.plan.y * sprite_x + cub->player.plan.x * sprite_y);
+    int sx = (int)((WIDTH / 2) * (1 + transform_x / transform_y));
+    int sprite_height = abs((int)(HEIGHT / transform_y));
+    int draw_start_y = HEIGHT / 2 - sprite_height / 2;
+    if (draw_start_y < 0)
+        draw_start_y = 0;
+    int draw_end_y = sprite_height / 2 + HEIGHT / 2;
+    if (draw_end_y >= HEIGHT)
+        draw_end_y = HEIGHT - 1;
+    
+    int sprite_width = abs((int)(HEIGHT / transform_y));
+    int draw_start_x = sx - sprite_width / 2;
+    if (draw_start_x < 0)
+        draw_start_x = 0;
+    int draw_end_x = sprite_width / 2 + sx;
+    if (draw_end_x >= WIDTH)
+        draw_end_x = WIDTH - 1;
+    
+    for (int stripe = draw_start_x; stripe < draw_end_x; stripe++)
+    {
+        if (transform_y > 0 && stripe >= 0 && stripe < WIDTH && transform_y < cub->zbuffer[stripe])
+        {
+            int tex_x = (int)(256 * (stripe - (-sprite_width / 2 + sx)) * door->door->width / sprite_width) / 256;
+            
+            if (tex_x >= 0 && tex_x < (int)door->door->width)
+            {
+                for (int y = draw_start_y; y < draw_end_y; y++)
+                {
+                    int d = y * 256 - HEIGHT * 128 + sprite_height * 128;
+                    int tex_y = ((d * door->door->height) / sprite_height) / 256;
+                    
+                    if (tex_y >= 0 && tex_y < (int)door->door->height)
+                    {
+                        uint8_t *pixel = &door->door->pixels[
+                            (tex_y * door->door->width + tex_x) * door->door->bytes_per_pixel];
+                        uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | 
+                                       (pixel[2] << 8) | pixel[3];
+						mlx_put_pixel(cub->img, stripe, y, color);
+                    }
+                }
+            }
+        }
+    }
+}
+
+
 void    raycast(t_cub *cub)
 {
 	int	ray;
@@ -120,6 +174,7 @@ void    raycast(t_cub *cub)
     mlx_texture_t *t;
 
 	ray = 0;
+
 	while (ray < WIDTH)
 	{
 		raycast_calc(cub, ray);
@@ -127,6 +182,16 @@ void    raycast(t_cub *cub)
 		walls_text(cub, ray);
 		ceil_floor_text(cub, ray, 0);
 		ceil_floor_text(cub, ray, 1);
+		cub->zbuffer[ray] = cub->raycast.perp_wall_dist;
 		ray++;
 	}
+	t_door *tmp;
+
+	tmp = cub->door;
+	while (tmp)
+	{
+		draw_door(tmp, cub);
+		tmp = tmp->next;
+	}
+	
 }

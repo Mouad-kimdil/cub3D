@@ -318,17 +318,6 @@ void parse_map_content(t_cub *cub)
     if (check_map(&cub->map))
         ft_exit("Error :InValid map\n", cub, 1);         
     build_check_map(&cub->map);
-    for (int i = 0; cub->map.map[i]; i++)
-    {
-        for (int j = 0; cub->map.map[i][j]; j++)
-        {
-            if (cub->map.map[i][j] == 'P')
-            {
-                cub->map.map[i][j] = '9';
-            }
-        }
-
-    }
     if (is_valid_map(&cub->map))
         ft_exit("Error :\n InValid map\n", cub, 1);         
     //print_cub(cub);

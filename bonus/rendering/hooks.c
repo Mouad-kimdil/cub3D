@@ -88,6 +88,10 @@ void	hooks(void *param)
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
+	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
+	// 	cub->door.door = cub->textures.op.png_texture;	
+	// else if (mlx_is_key_down(cub->mlx, MLX_KEY_C))
+	// 	cub->door.door = cub->textures.door.png_texture;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
 		move_player_up_down(cub, 1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))

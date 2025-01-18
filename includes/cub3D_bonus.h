@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-# define WIDTH 800
-# define HEIGHT 800
+# define WIDTH 1200
+# define HEIGHT 900
 
 typedef struct s_color
 {
@@ -52,6 +52,8 @@ typedef struct s_vect_int
         int x;
         int y;
 } t_vect_int;
+
+
 
 
 typedef struct s_raycast
@@ -115,6 +117,7 @@ typedef struct s_textures
 	t_texture ceil;
 	t_texture floor;
 	t_texture door;
+	t_texture op;
 } t_textures;
 
 
@@ -127,13 +130,28 @@ typedef struct s_player
 	float	rot_speed;
 } t_player;
 
-typedef struct s_minimap
+
+typedef enum e_door_state
 {
-    int     radius;
-    int     pos_x;
-    int     pos_y;
-    double  scale;
-} t_minimap;
+	OPEN,
+	CLOSE, 
+	OPENING,
+	CLOSING,
+} t_door_state;
+
+typedef struct s_door
+{
+	float			x;
+	float			y;
+	float			height;
+	mlx_texture_t	*door;
+	t_door_state	state;
+	float			distance;
+	int				f;
+	char			*path;
+	struct s_door	*next;
+} t_door;
+
 
 typedef struct s_cub
 {
@@ -141,14 +159,18 @@ typedef struct s_cub
 	mlx_image_t	*img;
 	t_textures	textures;
     t_map		map;
-	t_minimap	minimap;
+	t_door		*door;
+	t_vector	op;
+	t_vect_int	od;
+	char		*doors_path[6];
+	double		zbuffer[WIDTH];
 	t_player	player;
 	t_raycast	raycast;
 	t_dir		direction;
 } t_cub;
 
-
 //utils
+
 void    ft_putstr_fd(const char *str, int fd);
 int     ft_strlen(char *str);
 void    ft_exit(const char *msg, t_cub *cub, int flag);
@@ -211,6 +233,11 @@ void	hooks(void *param);
 // texture
 mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
+
+size_t lst_size(t_door *door);
+t_door *lst_new_door(float x, float y, char *path);
+t_door *lst_add_door(t_door **door, t_door *new);
+void	doors_clear(t_door *doors);
 
 
 #endif

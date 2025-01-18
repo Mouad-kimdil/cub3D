@@ -44,7 +44,10 @@ void ceil_floor_text(t_cub *cub, int ray, int f)
     }
     while (y < end)
     {
-        dt = HEIGHT / (2.0 * y - HEIGHT); // distance mn camera plan l floor || ceiling
+        if (!f)
+            dt = HEIGHT / (HEIGHT - 2.0 * y);
+        else
+            dt = HEIGHT / (2.0 * y - HEIGHT); // distance mn camera plan l floor
         fc_vect.x = cub->player.pos.x + dt * cub->raycast.ray_dir.x;
         fc_vect.y = cub->player.pos.y + dt * cub->raycast.ray_dir.y;
         text_cord.x = (int)(fc_vect.x * text->width) % text->width;
