@@ -28,20 +28,15 @@ size_t lst_size(t_door *door)
    return (i);
 }
 
-t_door *lst_new_door(float x, float y, char *path)
+t_door *lst_new_door(float prep, int side)
 {
     t_door *new;
 
     new = malloc(sizeof(t_door));
     if (!new)
         return (NULL);
-    new->x = x;
-    new->y = y;
-    new->f = 0;
-    new->distance = 0;
-    new->height = 1.0;
-    new->state = CLOSE;
-    new->path = ft_strdup(path);
+    new->prep_dist = prep;
+    new->side = side;
     new->next = NULL;
     return (new);
 }
@@ -54,7 +49,6 @@ t_door *lst_add_door(t_door **door, t_door *new)
         return (NULL);
     if (!*door)
     {
-        puts("ook");
         *door = new;
         return (*door);
     }
@@ -78,8 +72,6 @@ void doors_clear(t_door *doors)
     {
         tmp = curr;
         curr = curr->next;
-        if (tmp->path)
-            free(tmp->path);
         free(tmp);
     }
 }

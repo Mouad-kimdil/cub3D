@@ -143,8 +143,9 @@ void load_text(t_cub *cub)
     cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
+	cub->textures.door.png_texture = mlx_load_png(cub->textures.door.path);
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture)
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->textures.door.png_texture)
         ft_error(cub, 1);
 }
 
@@ -160,104 +161,6 @@ void clean_text(t_cub *cub)
 // {
 // 	// t_door *new = malloc(sizeof(t_door));
 // }
-
-void door_set(t_cub *cub)
-{
-	cub->door = NULL;
-	cub->doors_path[0] = "assets/doors/bigdoor1.png";
-	cub->doors_path[1] = "assets/doors/bigdoor2.png";
-	cub->doors_path[2] = "assets/doors/bigdoor3.png";
-	cub->doors_path[3] = "assets/doors/bigdoor4.png";
-	cub->doors_path[4] = "assets/doors/bigdoor6.png";
-	cub->doors_path[5] = NULL;
-	// cub->door.door = cub->textures.door.png_texture;
-	for (int i = 0; cub->map.dup[i]; i++)
-	{
-		for (int j = 0; cub->map.dup[i][j]; j++)
-		{
-			if (cub->map.dup[i][j] == 'D')
-			{
-				t_door *new = lst_new_door(j + 0.5, i + 0.5, cub->doors_path[i % 5]);
-				cub->door= lst_add_door(&cub->door, new);
-				if (!cub->door)
-					ft_exit(MALLOC_FAILURE, cub, 1);
-			}
-		}
-	}
-}
-
-
-t_door *find_min(t_door *doors)
-{
-	t_door *min;
-	t_door *tmp;
-
-	tmp = doors;
-	min = doors;
-	while (tmp)
-	{
-		if (!tmp->f)
-		{
-			if (tmp->distance <= min->distance)
-				min = tmp;
-		}
-		tmp = tmp->next;
-	}
-
-	min->f = 1;
-	return (min);
-}
-
-
-void prepare_doors(t_cub *cub)
-{
-	t_door *tmp;
-	t_door *min;
-	t_door *new;
-	t_door *sorted;
-
-	tmp = cub->door;
-	while (tmp)
-	{
-		// tmp->distance = (powf((cub->player.pos.x - tmp->x), 2.0) + powf((cub->player.pos.y - tmp->y), 2.0));
-		tmp->distance = (((cub->player.pos.x - tmp->x) * (cub->player.pos.x - tmp->x)) +
-					((cub->player.pos.y - tmp->y) * (cub->player.pos.y - tmp->y)));
-		tmp->door = mlx_load_png(tmp->path);
-		if (!tmp->door)
-			ft_error(cub, 1);
-		fprintf(stderr, "%f \n", tmp->distance);
-		tmp = tmp->next;
-	}
-	tmp = cub->door;
-	sorted = NULL;
-	while (tmp)
-	{
-		min = find_min(cub->door);
-		new = lst_new_door(min->x, min->y, min->path);
-		new->state = min->state;
-		new->distance = min->distance;
-		new->height = min->height;
-		new->door = min->door;
-		sorted = lst_add_door(&sorted, new);
-		if (!sorted)
-			ft_exit(MALLOC_FAILURE, cub, 1);
-		tmp = tmp->next;
-	}
-	doors_clear(cub->door);
-	cub->door = sorted;
-}
-
-void validate_door_list(t_door *door)
-{
-    t_door *tmp = door;
-    int count = 0;
-    
-    while (tmp)
-    {
-        printf("Door %d: x=%f, y=%f d: %f\n", count++, tmp->x, tmp->y, tmp->distance);
-        tmp = tmp->next;
-    }
-}
 
 int main(int ac, char **av)
 {
@@ -276,13 +179,6 @@ int main(int ac, char **av)
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
     if (!cub.img)
         ft_error(&cub, 1);
-	door_set(&cub);
-	cub.op.x = cub.player.plan.x;
-	cub.op.y = cub.player.plan.y;
-	cub.od.x = cub.player.dir.x;
-	cub.od.y = cub.player.dir.y;
-	prepare_doors(&cub);
-	validate_door_list(cub.door);
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);

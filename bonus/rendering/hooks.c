@@ -80,6 +80,8 @@ void	hooks(void *param)
 
 	cub = (t_cub *)param;
 	ft_memset(cub->img->pixels, 0, WIDTH * HEIGHT * sizeof(uint32_t));
+	doors_clear(cub->door);
+	cub->door = NULL;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);

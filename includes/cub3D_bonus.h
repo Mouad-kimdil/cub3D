@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-# define WIDTH 1200
-# define HEIGHT 900
+# define WIDTH 800
+# define HEIGHT 800
 
 typedef struct s_color
 {
@@ -141,14 +141,16 @@ typedef enum e_door_state
 
 typedef struct s_door
 {
-	float			x;
-	float			y;
-	float			height;
-	mlx_texture_t	*door;
-	t_door_state	state;
-	float			distance;
-	int				f;
-	char			*path;
+	float			prep_dist;
+	int				side;
+	t_vector		ray_dir;
+	int 			ray;
+	// float			height;
+	// mlx_texture_t	*door;
+	// t_door_state	state;
+	// float			distance;
+	// int				f;
+	// char			*path;
 	struct s_door	*next;
 } t_door;
 
@@ -217,7 +219,7 @@ void	read_map(t_cub *cub);
 
 // raycast
 void raycast_calc(t_cub *cub, int ray);
-void dda_perform(t_cub *cub);
+void dda_perform(t_cub *cub, int ray);
 void walls_text(t_cub *cub, int ray);
 void raycast(t_cub *cub);
 
@@ -235,7 +237,7 @@ mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 
 size_t lst_size(t_door *door);
-t_door *lst_new_door(float x, float y, char *path);
+t_door *lst_new_door(float prep, int side);
 t_door *lst_add_door(t_door **door, t_door *new);
 void	doors_clear(t_door *doors);
 

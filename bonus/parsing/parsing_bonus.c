@@ -60,7 +60,11 @@ void set_info_helper(char *value, t_cub *cub, char *key)
     else if (!ft_strncmp(key, "C", 2))
         cub->textures.floor.path = value;
     else if (!ft_strncmp(key, "DO", 2))
+    {
         cub->textures.door.path = value;
+        printf("%s\n", cub->textures.door.path);
+    }
+
 }
 
 int set_info(char **key, char *line, t_cub * cub)
