@@ -139,20 +139,28 @@ typedef enum e_door_state
 	CLOSING,
 } t_door_state;
 
-typedef struct s_door
+typedef struct s_door_ray
 {
-	float			prep_dist;
-	int				side;
-	t_vector		ray_dir;
-	int 			ray;
-	// float			height;
-	// mlx_texture_t	*door;
-	// t_door_state	state;
-	// float			distance;
-	// int				f;
-	// char			*path;
-	struct s_door	*next;
-} t_door;
+	float				prep_dist;
+	int					side;
+	t_vector			ray_dir;
+	int 				ray;
+	struct s_door_ray	*next;
+} t_door_ray;
+
+
+typedef struct s_doors
+{
+	t_vect_int		pos;
+	float			distance;
+	t_door_ray		*ray;
+	int				f;
+	float			height;
+	float			prev_pr;
+	mlx_texture_t	*door;
+	t_door_state	state;
+	struct s_doors	*next;
+} t_doors;
 
 
 typedef struct s_cub
@@ -160,8 +168,10 @@ typedef struct s_cub
     mlx_t		*mlx;
 	mlx_image_t	*img;
 	t_textures	textures;
+	int			width;
+	int			height;
     t_map		map;
-	t_door		*door;
+	t_doors		*doors;
 	t_vector	op;
 	t_vect_int	od;
 	char		*doors_path[6];
@@ -227,8 +237,8 @@ void raycast(t_cub *cub);
 
 void	rotate(t_cub *cub, double rot_speed);
 void	handle_mouse(t_cub *cub);
-void	move_player_up_down(t_cub *cub, int dir);
-void	move_left_and_right(t_cub *cub, int dir);
+void	move_player_up_down(t_cub *cub, int dir, t_doors *door);
+void	move_left_and_right(t_cub *cub, int dir, t_doors *door);
 void	hooks(void *param);
 
 
@@ -236,11 +246,15 @@ void	hooks(void *param);
 mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 
-size_t lst_size(t_door *door);
-t_door *lst_new_door(float prep, int side);
-t_door *lst_add_door(t_door **door, t_door *new);
-void	doors_clear(t_door *doors);
+size_t	lst_size(t_doors *door);
+t_doors *lst_new_door(t_door_ray *ray);
+t_doors *lst_add_door(t_doors **door, t_doors *new);
+void	doors_clear(t_doors *doors);
+t_door_ray *lst_new_ray(float pre, int side, int ray);
+t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray);
+void		rays_clear(t_door_ray *rays);
+t_doors		*get_last_door(t_doors *doors);
+
 
 
 #endif
-

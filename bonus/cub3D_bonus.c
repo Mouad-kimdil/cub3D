@@ -172,9 +172,13 @@ int main(int ac, char **av)
     load_text(&cub);
     set_direction(&cub);
     find_player(&cub);
-    cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-    if (!cub.mlx)
-        ft_error(&cub, 1);
+
+	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
+	if (!cub.mlx)
+		ft_error(&cub, 1);
+	mlx_get_monitor_size(0, &cub.width, &cub.height);
+	if (WIDTH > cub.width || HEIGHT > cub.height)
+		ft_exit("WIDTH || HEIGHT", &cub, 1);
     print_cub(&cub);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
     if (!cub.img)

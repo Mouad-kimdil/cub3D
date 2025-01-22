@@ -14,7 +14,7 @@ NAME = cub3D
 CC = cc
 MANDATORY = mandatory
 BONUS = bonus
-CFLAGS = -O3 #-Wall -Wextra -Werror -Wunreachable-code -fsanitize=address -g -Iincludes
+CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -fsanitize=address -O3 -g -Iincludes
 
 SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY)/utils/str_utils.c \
 		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \

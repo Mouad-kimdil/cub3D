@@ -12,11 +12,11 @@
 
 # include "../../includes/cub3D_bonus.h"
 
-size_t lst_size(t_door *door)
+size_t lst_size(t_doors *door)
 {
    size_t i = 0;
 
-    t_door *tmp;
+    t_doors *tmp;
     if (!door)
         return (0);
     tmp = door;
@@ -28,22 +28,69 @@ size_t lst_size(t_door *door)
    return (i);
 }
 
-t_door *lst_new_door(float prep, int side)
+t_doors *lst_new_door(t_door_ray *ray)
 {
-    t_door *new;
+    t_doors *new;
 
-    new = malloc(sizeof(t_door));
+    new = malloc(sizeof(t_doors));
     if (!new)
         return (NULL);
-    new->prep_dist = prep;
-    new->side = side;
+    new->ray =  ray;
+    new->state = CLOSE;
+    new->height = 1.0;
     new->next = NULL;
     return (new);
 }
 
-t_door *lst_add_door(t_door **door, t_door *new)
+t_doors *get_last_door(t_doors *doors)
 {
-    t_door *tmp;
+    t_doors *tmp;
+
+    tmp = doors;
+    while (tmp && tmp->next)
+    {
+
+        tmp = tmp->next;
+    }
+    return (tmp);
+}
+
+t_door_ray *lst_new_ray(float pre, int side, int ray)
+{
+    t_door_ray *new = malloc(sizeof(t_door_ray));
+    if (!new)
+        return (NULL);
+    new->prep_dist = pre;
+    new->side = side;
+    new->ray = ray;
+    new->next = NULL;
+    return (new);
+}
+
+t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray)
+{
+
+    t_door_ray *tmp;
+
+    if (!rays || !ray)
+        return (NULL);
+    if (!*rays)
+    {
+        *rays = ray;
+        return (*rays);
+    }
+    tmp = *rays;
+    while (tmp->next)
+    {
+        tmp = tmp->next;
+    } 
+    tmp->next = ray;
+    return (*rays);
+}
+
+t_doors *lst_add_door(t_doors **door, t_doors *new)
+{
+    t_doors *tmp;
 
     if (!door || !new)
         return (NULL);
@@ -62,10 +109,10 @@ t_door *lst_add_door(t_door **door, t_door *new)
 }
 
 
-void doors_clear(t_door *doors)
+void doors_clear(t_doors *doors)
 {
-    t_door *tmp;
-    t_door *curr;
+    t_doors *tmp;
+    t_doors *curr;
 
     curr = doors;
     while (curr)
@@ -76,3 +123,16 @@ void doors_clear(t_door *doors)
     }
 }
 
+void rays_clear(t_door_ray *rays)
+{
+    t_door_ray *tmp;
+    t_door_ray *curr;
+
+    curr = rays;
+    while (curr)
+    {
+        tmp = curr;
+        curr = curr->next;
+        free(tmp);
+    }
+}
