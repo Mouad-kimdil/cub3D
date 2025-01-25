@@ -90,7 +90,7 @@ void update_door(t_doors *door)
 	float speed = 1.0;
 	if (door->state == OPENING)
 	{
-		door->height -= 0.1 * speed;
+		door->height -= 0.02 * speed;
 		if (door->height <= 0.01)
 		{
 			door->height = 0.01;
@@ -99,7 +99,7 @@ void update_door(t_doors *door)
 	}
 	else if (door->state == CLOSING)
 	{
-		door->height += 0.1 * speed;
+		door->height += 0.02 * speed;
 		if (door->height >= 1.0)
 		{
 			door->height = 1.0;
@@ -122,16 +122,17 @@ void	hooks(void *param)
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
-	// t_doors *last = get_last_door(cub->doors);
-	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
-	// {
-	// 	last->state = OPENING;
-	// }
-	// if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
-	// {
-	// 	last->state = CLOSING;
-	// }
-	// update_door(last);
+	t_doors *last = get_last_door(cub->doors);
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
+	{
+		if (last->distance < 2)
+			last->state = OPENING;
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
+	{
+		last->state = CLOSING;
+	}
+	update_door(last);
 	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
 	// 	cub->door.door = cub->textures.op.png_texture;	
 	// else if (mlx_is_key_down(cub->mlx, MLX_KEY_C))
@@ -149,4 +150,13 @@ void	hooks(void *param)
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);
     handle_mouse(cub);
+	t_doors *current = cub->doors;
+	while (current)
+	{
+		rays_clear(current->ray);
+		current->ray = NULL;
+		current->distance = -1;
+		current->f = 0;
+		current = current->next;
+	}
 }

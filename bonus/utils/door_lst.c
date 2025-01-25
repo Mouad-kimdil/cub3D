@@ -53,7 +53,8 @@ t_doors *get_last_door(t_doors *doors)
     tmp = doors;
     while (tmp && tmp->next)
     {
-
+        if (tmp->next->distance < 0)
+            break ;
         tmp = tmp->next;
     }
     return (tmp);
