@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/12 21:09:37 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/25 16:38:55 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,44 +42,43 @@ void	handle_mouse(t_cub *cub)
 	old_mouse_x = mouse_x;
 }
 
-void	move_player_up_down(t_cub *cub, int dir, t_doors *door)
+void	move_player_up_down(t_cub *cub, int dir)
 {
-	(void)door;
 	if (dir == -1)
 	{
 		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == '0'
-			|| (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == 'P' && door->state == OPEN))
+			|| (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == 'P'))
 			cub->player.pos.x -= cub->player.dir.x * cub->player.move_speed;
 		if (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-			|| (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P' && door->state == OPEN))
+			|| (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'))
 			cub->player.pos.y -= cub->player.dir.y * cub->player.move_speed;
 		return ;
 	}
 	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == '0'
-	 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == 'P' && door->state == OPEN))
+	 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == 'P'))
 		cub->player.pos.x += cub->player.dir.x * cub->player.move_speed;
 	if (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-		|| (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P' && door->state == OPEN))
+		|| (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'))
 		cub->player.pos.y += cub->player.dir.y * cub->player.move_speed;
 }
 
-void	move_left_and_right(t_cub *cub, int dir, t_doors *door)
+void	move_left_and_right(t_cub *cub, int dir)
 {
 	if (dir == -1)
 	{
 		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == '0'
-		 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == 'P' && door->state == OPEN))
+		 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == 'P'))
 			cub->player.pos.x -= cub->player.plan.x * cub->player.move_speed;
 		if (cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-		 || (cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P' && door->state == OPEN))
+		 || (cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'))
 			cub->player.pos.y -= cub->player.plan.y * cub->player.move_speed;
 		return ;
 	}
 	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == '0'
-	  || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == 'P' && door->state == OPEN))
+	  || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == 'P'))
 		cub->player.pos.x += cub->player.plan.x * cub->player.move_speed;
 	if (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-	 || (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'  && door->state == OPEN))
+	 || (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'))
 		cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
 }
 
@@ -123,28 +122,28 @@ void	hooks(void *param)
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
-	t_doors *last = get_last_door(cub->doors);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
-	{
-		last->state = OPENING;
-	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
-	{
-		last->state = CLOSING;
-	}
-	update_door(last);
+	// t_doors *last = get_last_door(cub->doors);
+	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
+	// {
+	// 	last->state = OPENING;
+	// }
+	// if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
+	// {
+	// 	last->state = CLOSING;
+	// }
+	// update_door(last);
 	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
 	// 	cub->door.door = cub->textures.op.png_texture;	
 	// else if (mlx_is_key_down(cub->mlx, MLX_KEY_C))
 	// 	cub->door.door = cub->textures.door.png_texture;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-		move_player_up_down(cub, 1, last);
+		move_player_up_down(cub, 1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-		move_player_up_down(cub, -1, last);
+		move_player_up_down(cub, -1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-		move_left_and_right(cub, -1, last);
+		move_left_and_right(cub, -1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-		move_left_and_right(cub, 1, last);
+		move_left_and_right(cub, 1);
     if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
 		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))

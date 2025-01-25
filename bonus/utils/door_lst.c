@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/17 16:43:45 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/25 16:31:11 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ size_t lst_size(t_doors *door)
    return (i);
 }
 
-t_doors *lst_new_door(t_door_ray *ray)
+t_doors *lst_new_door(t_door_ray *ray, int x, int y)
 {
     t_doors *new;
 
@@ -36,6 +36,8 @@ t_doors *lst_new_door(t_door_ray *ray)
     if (!new)
         return (NULL);
     new->ray =  ray;
+	new->pos.x = x;
+	new->pos.y = y;
     new->state = CLOSE;
     new->height = 1.0;
     new->next = NULL;

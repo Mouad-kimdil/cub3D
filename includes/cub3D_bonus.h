@@ -152,7 +152,6 @@ typedef struct s_door_ray
 typedef struct s_doors
 {
 	t_vect_int		pos;
-	float			distance;
 	t_door_ray		*ray;
 	int				f;
 	float			height;
@@ -237,8 +236,8 @@ void raycast(t_cub *cub);
 
 void	rotate(t_cub *cub, double rot_speed);
 void	handle_mouse(t_cub *cub);
-void	move_player_up_down(t_cub *cub, int dir, t_doors *door);
-void	move_left_and_right(t_cub *cub, int dir, t_doors *door);
+void	move_player_up_down(t_cub *cub, int dir);
+void	move_left_and_right(t_cub *cub, int dir);
 void	hooks(void *param);
 
 
@@ -247,7 +246,7 @@ mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 
 size_t	lst_size(t_doors *door);
-t_doors *lst_new_door(t_door_ray *ray);
+t_doors *lst_new_door(t_door_ray *ray, int x, int y);
 t_doors *lst_add_door(t_doors **door, t_doors *new);
 void	doors_clear(t_doors *doors);
 t_door_ray *lst_new_ray(float pre, int side, int ray);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/18 17:49:40 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/25 16:44:40 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,10 @@ int is_door_exists(t_doors *doors, int x, int y)
 
 void dda_perform(t_cub *cub, int ray)
 {
+	(void)ray;
 	cub->raycast.hit = 0;
-	// int n = 0;
-	int c;
-	float pr;
+	int		c;
+	float	pr;
 
 	c = 0;
 	while (!cub->raycast.hit)
@@ -85,52 +85,24 @@ void dda_perform(t_cub *cub, int ray)
 			cub->raycast.hit = 1;
 		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P' && c == 0)
 		{
-			// dx = cub->raycast.map_pos.x;
-			// dy = cub->raycast.map_pos.y;
 			if (cub->raycast.side == 0)
 				pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
 			else
 				pr = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
-			// t_door_ray *n= lst_new_door(pr, cub->raycast.side);
-			// n->ray_dir.x = cub->raycast.ray_dir.x; 
-			// n->ray_dir.y = cub->raycast.ray_dir.y; 
-			// n->ray = ray;
-			// cub->door = lst_add_door(&cub->door, n);
-			if (is_door_exists(cub->doors, cub->raycast.map_pos.x, cub->raycast.map_pos.y))
+			t_door_ray *new = lst_new_ray(pr, cub->raycast.side, ray);
+			if (!new)
+				ft_exit(MALLOC_FAILURE, cub, 1);
+			new->ray_dir.x = cub->raycast.ray_dir.x;
+			new->ray_dir.y = cub->raycast.ray_dir.y;
+			t_doors *tmp = cub->doors;
+			while (tmp)
 			{
-				t_door_ray *new = lst_new_ray(pr, cub->raycast.side, ray);
-				if (!new)
-					ft_exit(MALLOC_FAILURE, cub, 1);
-				new->ray_dir.x = cub->raycast.ray_dir.x;
-				new->ray_dir.y = cub->raycast.ray_dir.y;
-				t_doors *d = lst_new_door(new);
-				if (!d)
-					ft_exit(MALLOC_FAILURE, cub, 1);
-				d->pos.x = cub->raycast.map_pos.x;
-				d->pos.y = cub->raycast.map_pos.y;
-				d->f = 0;
-				// d->ray->prep_dist 
-				d->distance = pr;
-				cub->doors = lst_add_door(&cub->doors, d);
-			}
-			else
-			{
-				t_door_ray *new = lst_new_ray(pr, cub->raycast.side, ray);
-				if (!new)
-					ft_exit(MALLOC_FAILURE, cub, 1);
-				new->ray_dir.x = cub->raycast.ray_dir.x;
-				new->ray_dir.y = cub->raycast.ray_dir.y;
-				t_doors *tmp = cub->doors;
-				while (tmp)
+				if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
 				{
-					if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
-					{
-						tmp->distance = pr;
-						tmp->ray = lst_add_ray(&tmp->ray, new);
-						break ;
-					}
-					tmp = tmp->next;
+					tmp->ray = lst_add_ray(&tmp->ray, new);
+					break ;
 				}
+				tmp = tmp->next;
 			}
 		}
 	}
@@ -235,26 +207,26 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 }
 
 
-t_doors *find_max(t_doors *doors)
-{
-    t_doors *tmp;
-    t_doors *max = NULL;
-    float max_dist = -1;
+// t_doors *find_max(t_doors *doors)
+// {
+//     t_doors *tmp;
+//     t_doors *max = NULL;
+//     float max_dist = -1;
 
-    tmp = doors;
-    while (tmp)
-    {
-        if (!tmp->f && tmp->distance > max_dist)
-        {
-            max_dist = tmp->distance;
-            max = tmp;
-        }
-        tmp = tmp->next;
-    }
-    if (max)
-        max->f = 1;
-    return (max);
-}
+//     tmp = doors;
+//     while (tmp)
+//     {
+//         if (!tmp->f && tmp->distance > max_dist)
+//         {
+//             max_dist = tmp->distance;
+//             max = tmp;
+//         }
+//         tmp = tmp->next;
+//     }
+//     if (max)
+//         max->f = 1;
+//     return (max);
+// }
 
 void raycast(t_cub *cub)
 {
@@ -270,49 +242,8 @@ void raycast(t_cub *cub)
         ceil_floor_text(cub, ray, 1);
         ray++;
     }
-    t_doors *sorted = NULL;
     t_doors *current;
-    
-    current = cub->doors;
-    while (current)
-    {
-        current->f = 0;
-        current = current->next;
-    }
 
-    // Sort doors by distance (farthest to nearest)
-    while ((current = find_max(cub->doors)) != NULL)
-    {
-        t_doors *new_door = lst_new_door(current->ray);
-        if (!new_door)
-            ft_exit(MALLOC_FAILURE, cub, 1);
-            
-        new_door->distance = current->distance;
-        new_door->pos.x = current->pos.x;
-        new_door->pos.y = current->pos.y;
-		new_door->state = current->state;
-		new_door->height = current->height;
-        new_door->f = 0;
-        sorted = lst_add_door(&sorted, new_door);
-    }
-
-    doors_clear(cub->doors);
-    cub->doors = sorted;
-
-    current = sorted;
-    while (current)
-    {
-        t_door_ray *ray_ptr = current->ray;
-        while (ray_ptr)
-        {
-            // if (ray_ptr->prep_dist > 0)
-            // {
-                door_text(cub,ray_ptr, current);
-            // }
-            ray_ptr = ray_ptr->next;
-        }
-        current = current->next;
-    }
 	current = cub->doors;
 	while (current)
 	{

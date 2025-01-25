@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/10 12:37:36 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/25 16:40:14 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,7 @@ mlx_texture_t *chose_texture(t_cub *cub)
 {
 	mlx_texture_t *t;
 
+	t = NULL;
 	if (!cub->raycast.side)
 	{
 		if (cub->raycast.ray_dir.x > 0)
@@ -157,10 +158,22 @@ void clean_text(t_cub *cub)
     mlx_delete_texture(cub->textures.south.png_texture);
 }
 
-// void add_door(t_cub *cub, float x, float y, char *parth)
-// {
-// 	// t_door *new = malloc(sizeof(t_door));
-// }
+void build_doors(t_cub *cub)
+{
+	char **map;
+
+	map = cub->map.dup;	
+	for (int i = 0; map[i]; i++)
+	{
+		for (int j = 0; map[i][j]; j++)
+		{
+			if (map[i][j] == 'D')
+			{
+				cub->doors = lst_add_door(&cub->doors, lst_new_door(NULL, j, i));
+			}
+		}
+	}
+}
 
 int main(int ac, char **av)
 {
@@ -172,14 +185,14 @@ int main(int ac, char **av)
     load_text(&cub);
     set_direction(&cub);
     find_player(&cub);
-
+	build_doors(&cub);
+	printf("%zu\n", lst_size(cub.doors));
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
-	mlx_get_monitor_size(0, &cub.width, &cub.height);
-	if (WIDTH > cub.width || HEIGHT > cub.height)
-		ft_exit("WIDTH || HEIGHT", &cub, 1);
-    print_cub(&cub);
+	// mlx_get_monitor_size(0, &cub.width, &cub.height);
+	// if (WIDTH > cub.width || HEIGHT > cub.height)
+	// 	ft_exit("WIDTH || HEIGHT", &cub, 1);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
     if (!cub.img)
         ft_error(&cub, 1);
