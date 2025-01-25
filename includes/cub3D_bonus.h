@@ -153,6 +153,7 @@ typedef struct s_doors
 {
 	t_vect_int		pos;
 	t_door_ray		*ray;
+	float			distance;
 	int				f;
 	float			height;
 	float			prev_pr;

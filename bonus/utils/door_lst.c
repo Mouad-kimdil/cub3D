@@ -35,6 +35,8 @@ t_doors *lst_new_door(t_door_ray *ray, int x, int y)
     new = malloc(sizeof(t_doors));
     if (!new)
         return (NULL);
+    new->distance = -1;
+    new->f = 0;
     new->ray =  ray;
 	new->pos.x = x;
 	new->pos.y = y;

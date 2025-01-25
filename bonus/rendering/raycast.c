@@ -99,6 +99,7 @@ void dda_perform(t_cub *cub, int ray)
 			{
 				if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
 				{
+					tmp->distance = pr;
 					tmp->ray = lst_add_ray(&tmp->ray, new);
 					break ;
 				}
@@ -207,26 +208,28 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 }
 
 
-// t_doors *find_max(t_doors *doors)
-// {
-//     t_doors *tmp;
-//     t_doors *max = NULL;
-//     float max_dist = -1;
+t_doors *find_max(t_doors *doors)
+{
+    t_doors *tmp;
+    t_doors *max = NULL;
+    float max_dist = -1;
 
-//     tmp = doors;
-//     while (tmp)
-//     {
-//         if (!tmp->f && tmp->distance > max_dist)
-//         {
-//             max_dist = tmp->distance;
-//             max = tmp;
-//         }
-//         tmp = tmp->next;
-//     }
-//     if (max)
-//         max->f = 1;
-//     return (max);
-// }
+    tmp = doors;
+    while (tmp)
+    {
+        if (!tmp->f && tmp->distance >= max_dist)
+        {
+			puts("oook");
+            max_dist = tmp->distance;
+            max = tmp;
+        }
+        tmp = tmp->next;
+    }
+	fprintf(stderr, "heree : %p\n", max);
+    if (max)
+        max->f = 1;
+    return (max);
+}
 
 void raycast(t_cub *cub)
 {
@@ -242,13 +245,47 @@ void raycast(t_cub *cub)
         ceil_floor_text(cub, ray, 1);
         ray++;
     }
+	t_doors *sorted;
     t_doors *current;
 
+	current = cub->doors;
+	sorted = NULL;
+
+	while (current)
+	{
+		t_doors *max = find_max(cub->doors);
+		// if (!max)
+		// 	break;
+		fprintf(stderr, "%p\n", max);
+		t_doors *n = lst_new_door(max->ray, max->pos.x, max->pos.y);
+		n->distance = max->distance;
+		n->height = max->height;
+		n->state = max->state;
+		n->f = max->f;
+		sorted = lst_add_door(&sorted, n);
+		current = current->next;
+	}
+	doors_clear(cub->doors);
+	cub->doors = sorted;
+	current = cub->doors;
+
+	while (current)
+	{
+		t_door_ray *t = current->ray;
+		while (t)
+		{
+			door_text(cub, t, current);
+			t = t->next;
+		}
+		current = current->next;
+	}
 	current = cub->doors;
 	while (current)
 	{
 		rays_clear(current->ray);
 		current->ray = NULL;
+		current->distance = -1;
+		current->f = 0;
 		current = current->next;
 	}
 }

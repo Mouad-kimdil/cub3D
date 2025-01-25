@@ -194,8 +194,9 @@ int main(int ac, char **av)
 	// if (WIDTH > cub.width || HEIGHT > cub.height)
 	// 	ft_exit("WIDTH || HEIGHT", &cub, 1);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
-    if (!cub.img)
-        ft_error(&cub, 1);
+	if (!cub.img)
+		ft_error(&cub, 1);
+	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);

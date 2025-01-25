@@ -111,9 +111,9 @@ void update_door(t_doors *door)
 void	hooks(void *param)
 {
 	t_cub	*cub;
-
 	cub = (t_cub *)param;
-	ft_memset(cub->img->pixels, 0, WIDTH * HEIGHT * sizeof(uint32_t));
+	raycast(cub);
+
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
@@ -149,6 +149,4 @@ void	hooks(void *param)
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);
     handle_mouse(cub);
-	raycast(cub);
-	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
 }
