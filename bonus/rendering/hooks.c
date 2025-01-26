@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/25 16:38:55 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/26 23:36:15 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,26 +42,37 @@ void	handle_mouse(t_cub *cub)
 	old_mouse_x = mouse_x;
 }
 
+
+int is_valid_move(t_cub *cub , int x, int y)
+{
+	if (cub->map.map[y][x] == '0')
+		return (1);
+	if (cub->map.map[y][x] == 'P' || cub->map.map[y][x] == 'H')
+	{
+		for (t_doors *tmp = cub->doors; tmp; tmp = tmp->next)
+		{
+			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != CLOSE)
+			{
+				return (1);
+			}
+		}
+	}
+	return (0);
+}
+
 void	move_player_up_down(t_cub *cub, int dir)
 {
 	if (dir == -1)
 	{
-		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == '0'
-			|| (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == 'P' ||
-				cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.dir.x * cub->player.move_speed)] == 'H'))
+		if (is_valid_move(cub, (int)(cub->player.pos.x - (cub->player.dir.x * cub->player.move_speed)) ,(int)cub->player.pos.y))
 			cub->player.pos.x -= cub->player.dir.x * cub->player.move_speed;
-		if (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-			|| (cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P' || cub->map.map[(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'H'))
+		if (is_valid_move(cub , (int)(cub->player.pos.x),(int)(cub->player.pos.y - cub->player.dir.y * cub->player.move_speed)))
 			cub->player.pos.y -= cub->player.dir.y * cub->player.move_speed;
 		return ;
 	}
-	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == '0'
-	 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == 'P' ||
-	 cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.dir.x * cub->player.move_speed)] == 'H'))
+	if (is_valid_move(cub, (int)(cub->player.pos.x + (cub->player.dir.x * cub->player.move_speed)) ,(int)cub->player.pos.y))
 		cub->player.pos.x += cub->player.dir.x * cub->player.move_speed;
-	if (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-		|| (cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'
-		 || cub->map.map[(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'H'))
+	if (is_valid_move(cub , (int)(cub->player.pos.x),(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)))
 		cub->player.pos.y += cub->player.dir.y * cub->player.move_speed;
 }
 
@@ -69,24 +80,16 @@ void	move_left_and_right(t_cub *cub, int dir)
 {
 	if (dir == -1)
 	{
-		if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == '0'
-		 || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == 'P'
-		  || cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed)] == 'H'))
+		if (is_valid_move(cub, (int)(cub->player.pos.x - cub->player.plan.x * cub->player.move_speed), (int)(cub->player.pos.y)))
 			cub->player.pos.x -= cub->player.plan.x * cub->player.move_speed;
-		if (cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0' ||
-			(cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'
-			 || cub->map.map[(int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'H'))
+		if (is_valid_move(cub, (int)(cub->player.pos.x), (int)(cub->player.pos.y - cub->player.plan.y * cub->player.move_speed)))
 			cub->player.pos.y -= cub->player.plan.y * cub->player.move_speed;
 		return ;
 	}
-	if (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == '0'
-	  || (cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == 'P'
-	   || cub->map.map[(int)(cub->player.pos.y)][(int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed)] == 'H'))
+	if (is_valid_move(cub, (int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed), (int)(cub->player.pos.y)))
 		cub->player.pos.x += cub->player.plan.x * cub->player.move_speed;
-	if (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == '0'
-	 || (cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'P'
-	  || cub->map.map[(int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)][(int)(cub->player.pos.x)] == 'H'))
-		cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
+	if (is_valid_move(cub, (int)(cub->player.pos.x), (int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)))
+			cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
 }
 
 
@@ -99,7 +102,7 @@ void update_door(t_doors *door, t_cub *cub)
 	{
 		if (door->state == OPENING)
 		{
-			door->height -= 0.02 * speed;
+			door->height -= 0.05 * speed;
 			if (door->height <= 0.01)
 			{
 				door->height = 0.01;
@@ -108,7 +111,7 @@ void update_door(t_doors *door, t_cub *cub)
 		}
 		else if (door->state == CLOSING)
 		{
-			door->height += 0.02 * speed;
+			door->height += 0.05 * speed;
 			if (door->height >= 1.0)
 			{
 				door->height = 1.0;
