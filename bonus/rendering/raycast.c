@@ -63,10 +63,8 @@ void dda_perform(t_cub *cub, int ray)
 {
 	(void)ray;
 	cub->raycast.hit = 0;
-	int		c;
 	float	pr;
 
-	c = 0;
 	while (!cub->raycast.hit)
 	{
 		if (cub->raycast.side_dist.x < cub->raycast.side_dist.y)
@@ -83,7 +81,7 @@ void dda_perform(t_cub *cub, int ray)
 		}
 		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == '1')
 			cub->raycast.hit = 1;
-		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P' && c == 0)
+		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P' || cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'H') 
 		{
 			if (cub->raycast.side == 0)
 				pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
@@ -179,7 +177,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 	else
 		wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
 	wx -= floor(wx);
-	mlx_texture_t *t = cub->textures.door.png_texture;
+	mlx_texture_t *t = door->door;
 	long tx = (wx * t->width);
 	if (ray->side == 0 && ray->ray_dir.x > 0)
 		tx = t->width - tx - 1;
@@ -207,6 +205,62 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		y++;
 	}
 }
+
+void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
+{
+	int	y;
+
+	if (ray->prep_dist <= 0.1)
+		ray->prep_dist = 0.1;
+	// if (door->state == OPEN && ray->prep_dist <= 0.9)
+	// 	return ;
+	int line_height = (int)(HEIGHT / ray->prep_dist);
+	int draw_start = HEIGHT / 2 - line_height / 2;;
+	if (draw_start < 0)
+		draw_start = 0;
+	int draw_end = line_height / 2 + HEIGHT / 2;
+	if (draw_end >= HEIGHT)
+		draw_end = HEIGHT - 1;
+	double wx;
+	if (ray->side == 0)
+		wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
+	else
+		wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
+	wx -= floor(wx);
+	mlx_texture_t *t = door->door;
+	long tx = (wx * t->width);
+	if (ray->side == 0 && ray->ray_dir.x > 0)
+		tx = t->width - tx - 1;
+	if (ray->side == 1 && ray->ray_dir.y < 0)
+		tx = t->width - tx - 1;
+	double step = 1.0 * t->height / line_height;
+	// double tex_pos = ((draw_start - draw_end) * step);
+	double tex_pos = (draw_start - HEIGHT / 2 + line_height / 2) * step;
+	// if (door->state == OPENING || door->state == CLOSING)
+	// 	tex_pos = (draw_start - draw_end) * step;
+	y = draw_start;
+	while (y < draw_end)
+	{
+		long tex_y = (long)tex_pos % t->height;
+		if (tex_y < 0)
+			tex_y += t->height;
+
+		tex_pos += step;
+		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
+		{
+			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
+			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
+		}
+		y++;
+	}
+}
+
+
+
+
+
 
 
 t_doors *find_max(t_doors *doors)
@@ -253,12 +307,11 @@ void raycast(t_cub *cub)
 	while (current)
 	{
 		t_doors *max = find_max(cub->doors);
-		// if (!max)
-		// 	break;
-		t_doors *n = lst_new_door(max->ray, max->pos.x, max->pos.y);
+		t_doors *n = lst_new_door(max->ray, max->pos.x, max->pos.y, max->type);
 		n->distance = max->distance;
 		n->height = max->height;
 		n->state = max->state;
+		n->door = max->door;
 		n->f = max->f;
 		sorted = lst_add_door(&sorted, n);
 		current = current->next;
@@ -272,7 +325,10 @@ void raycast(t_cub *cub)
 		t_door_ray *t = current->ray;
 		while (t)
 		{
-			door_text(cub, t, current);
+			if (current->type == SLIDE_UP)
+				door_text(cub, t, current);
+			else
+				door_t(cub, t, current);
 			t = t->next;
 		}
 		current = current->next;

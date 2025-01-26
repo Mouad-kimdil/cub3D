@@ -19,7 +19,7 @@ int only_map_chars(char *str)
     i = 0;
     while (str[i])
     {
-        if (!str_include("10NSWEP \t\n", str[i])) // remove the inner loop .
+        if (!str_include("10NSWEPH \t\n", str[i])) // remove the inner loop .
             return (1);
         i++;
     }

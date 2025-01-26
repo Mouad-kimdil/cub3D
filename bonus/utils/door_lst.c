@@ -28,7 +28,7 @@ size_t lst_size(t_doors *door)
    return (i);
 }
 
-t_doors *lst_new_door(t_door_ray *ray, int x, int y)
+t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
 {
     t_doors *new;
 
@@ -41,6 +41,7 @@ t_doors *lst_new_door(t_door_ray *ray, int x, int y)
 	new->pos.x = x;
 	new->pos.y = y;
     new->state = CLOSE;
+    new->type = type;
     new->height = 1.0;
     new->next = NULL;
     return (new);

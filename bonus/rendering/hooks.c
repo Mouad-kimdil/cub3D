@@ -83,26 +83,42 @@ void	move_left_and_right(t_cub *cub, int dir)
 }
 
 
-void update_door(t_doors *door)
+void update_door(t_doors *door, t_cub *cub)
 {
 	if (!door)
 		return ;
 	float speed = 1.0;
-	if (door->state == OPENING)
+	if (door->type == SLIDE_UP)
 	{
-		door->height -= 0.02 * speed;
-		if (door->height <= 0.01)
+		if (door->state == OPENING)
 		{
-			door->height = 0.01;
-			door->state = OPEN;
+			door->height -= 0.02 * speed;
+			if (door->height <= 0.01)
+			{
+				door->height = 0.01;
+				door->state = OPEN;
+			}
+		}
+		else if (door->state == CLOSING)
+		{
+			door->height += 0.02 * speed;
+			if (door->height >= 1.0)
+			{
+				door->height = 1.0;
+				door->state = CLOSE;
+			}
 		}
 	}
-	else if (door->state == CLOSING)
+	else
 	{
-		door->height += 0.02 * speed;
-		if (door->height >= 1.0)
+		if (door->state == OPENING)
 		{
-			door->height = 1.0;
+			door->door = cub->open_hidden_png;
+			door->state = OPEN;
+		}
+		else if (door->state == CLOSING)
+		{
+			door->door = cub->close_hidden_png;
 			door->state = CLOSE;
 		}
 	}
@@ -132,7 +148,7 @@ void	hooks(void *param)
 	{
 		last->state = CLOSING;
 	}
-	update_door(last);
+	update_door(last, cub);
 	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
 	// 	cub->door.door = cub->textures.op.png_texture;	
 	// else if (mlx_is_key_down(cub->mlx, MLX_KEY_C))

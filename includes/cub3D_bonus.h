@@ -31,8 +31,8 @@
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
 
-# define WIDTH 800
-# define HEIGHT 800
+# define WIDTH 1200
+# define HEIGHT 920
 
 typedef struct s_color
 {
@@ -139,6 +139,13 @@ typedef enum e_door_state
 	CLOSING,
 } t_door_state;
 
+
+typedef enum e_door_type
+{
+	SLIDE_UP,
+	HIDDEN,
+} t_door_type;
+
 typedef struct s_door_ray
 {
 	float				prep_dist;
@@ -153,6 +160,7 @@ typedef struct s_doors
 {
 	t_vect_int		pos;
 	t_door_ray		*ray;
+	t_door_type		type;
 	float			distance;
 	int				f;
 	float			height;
@@ -165,20 +173,20 @@ typedef struct s_doors
 
 typedef struct s_cub
 {
-    mlx_t		*mlx;
-	mlx_image_t	*img;
-	t_textures	textures;
-	int			width;
-	int			height;
-    t_map		map;
-	t_doors		*doors;
-	t_vector	op;
-	t_vect_int	od;
-	char		*doors_path[6];
-	double		zbuffer[WIDTH];
-	t_player	player;
-	t_raycast	raycast;
-	t_dir		direction;
+	mlx_t			*mlx;
+	mlx_image_t		*img;
+	t_textures		textures;
+	int				width;
+	int				height;
+	t_map			map;
+	t_doors			*doors;
+	char			*doors_path[6];
+	char			*hidden_door_path[3];
+	mlx_texture_t	*open_hidden_png;
+	mlx_texture_t	*close_hidden_png;
+	t_player		player;
+	t_raycast		raycast;
+	t_dir			direction;
 } t_cub;
 
 //utils
@@ -247,7 +255,7 @@ mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 
 size_t	lst_size(t_doors *door);
-t_doors *lst_new_door(t_door_ray *ray, int x, int y);
+t_doors	*lst_new_door(t_door_ray *ray, int x, int y, t_door_type type);
 t_doors *lst_add_door(t_doors **door, t_doors *new);
 void	doors_clear(t_doors *doors);
 t_door_ray *lst_new_ray(float pre, int side, int ray);
