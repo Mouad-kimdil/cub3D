@@ -135,6 +135,7 @@ int get_rgb(t_color *color)
 {
     return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
 }
+
 void load_text(t_cub *cub)
 {
     cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
@@ -160,8 +161,8 @@ void clean_text(t_cub *cub)
 
 void set_doors_path(t_cub *cub)
 {
-	cub->hidden_door_path[0] = "assets/doors/hidden.png";
-	cub->hidden_door_path[1] = "assets/doors/hidden-open.png";
+	cub->hidden_door_path[0] = "assets/doors/door-close.png";
+	cub->hidden_door_path[1] = "assets/doors/door-open.png";
 	cub->hidden_door_path[2] = NULL;
 	// 
 	cub->doors_path[0] = "assets/doors/bigdoor2.png";
