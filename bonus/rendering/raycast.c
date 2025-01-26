@@ -250,8 +250,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
 			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
-			if (color != 255)
-				mlx_put_pixel(cub->img, ray->ray, y, color);
+			mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
 	}
