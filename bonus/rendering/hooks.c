@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/26 23:36:15 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/27 03:37:47 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,12 +151,13 @@ void	hooks(void *param)
 	t_doors *last = get_last_door(cub->doors);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
 	{
-		if (last->distance < 2)
+		if (last->distance >= 0 && last->distance < 2)
 			last->state = OPENING;
 	}
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
 	{
-		last->state = CLOSING;
+		if (last->distance >= 0 && last->distance < 2)
+			last->state = CLOSING;
 	}
 	update_door(last, cub);
 	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))

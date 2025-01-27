@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/25 16:44:40 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/27 03:18:29 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -250,7 +250,8 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
 			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
-			mlx_put_pixel(cub->img, ray->ray, y, color);
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
 	}
