@@ -6,11 +6,12 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/27 03:37:47 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/27 22:56:54 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
+#include "math.h"
 
 void	rotate(t_cub *cub, double rot_speed)
 {
@@ -134,12 +135,34 @@ void update_door(t_doors *door, t_cub *cub)
 	}
 }
 
+
+void draw_circle(t_cub *cub)
+{
+	float i = 0;
+	float 	rad;
+	t_vect_int pos;
+	t_vect_int c;
+
+	c.x = 300 / 2;
+	c.y = 300 / 2;
+
+	fprintf(stderr, "%d -- %d\n", c.x, c.y);
+	while (i < 360)
+	{
+		rad = i * (M_PI / 180);;
+		pos.x = c.x + 120 * cos(rad); 
+		pos.y = c.y + 120 * sin(rad);
+		mlx_put_pixel(cub->minimap, pos.x, pos.y, 0x000000FF);
+		i += 0.2;
+	}
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
 	cub = (t_cub *)param;
 	raycast(cub);
-
+	draw_circle(cub);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
@@ -160,10 +183,6 @@ void	hooks(void *param)
 			last->state = CLOSING;
 	}
 	update_door(last, cub);
-	// if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
-	// 	cub->door.door = cub->textures.op.png_texture;	
-	// else if (mlx_is_key_down(cub->mlx, MLX_KEY_C))
-	// 	cub->door.door = cub->textures.door.png_texture;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
 		move_player_up_down(cub, 1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))

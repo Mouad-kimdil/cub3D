@@ -175,6 +175,7 @@ typedef struct s_cub
 {
 	mlx_t			*mlx;
 	mlx_image_t		*img;
+	mlx_image_t		*minimap;
 	t_textures		textures;
 	int				width;
 	int				height;

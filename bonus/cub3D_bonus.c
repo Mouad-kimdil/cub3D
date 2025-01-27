@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/25 16:40:14 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/27 22:50:47 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -227,6 +227,9 @@ int main(int ac, char **av)
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
+	cub.minimap = mlx_new_image(cub.mlx, 300, 300);
+	if (!cub.minimap)
+		ft_error(&cub, 1);
 	// mlx_get_monitor_size(0, &cub.width, &cub.height);
 	// if (WIDTH > cub.width || HEIGHT > cub.height)
 	// 	ft_exit("WIDTH || HEIGHT", &cub, 1);
@@ -234,6 +237,7 @@ int main(int ac, char **av)
 	if (!cub.img)
 		ft_error(&cub, 1);
 	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
+	mlx_image_to_window(cub.mlx, cub.minimap, 5, 5);
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);
