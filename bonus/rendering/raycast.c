@@ -214,7 +214,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
-			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+			uint32_t color = get_color_nokia(pixel, ray->prep_dist);
 			mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
