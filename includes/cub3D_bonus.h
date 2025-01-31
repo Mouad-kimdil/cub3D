@@ -122,7 +122,7 @@ typedef struct s_map
     char        **map;
     char        **dup;
     char        *line;
-    char         *ids[8];
+    char         *ids[7];
 	int			height;
 	int			width;
     char         *north_texture;
@@ -147,8 +147,6 @@ typedef struct s_textures
 	t_texture east;
 	t_texture ceil;
 	t_texture floor;
-	t_texture door;
-	t_texture op;
 } t_textures;
 
 

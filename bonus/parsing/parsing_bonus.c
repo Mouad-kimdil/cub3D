@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:39:40 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:12:09 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 20:38:26 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,6 @@ void set_info_helper(char *value, t_cub *cub, char *key)
         cub->textures.ceil.path = value;
     else if (!ft_strncmp(key, "C", 2))
         cub->textures.floor.path = value;
-    else if (!ft_strncmp(key, "DO", 2))
-        cub->textures.door.path = value;
 }
 
 int set_info(char **key, char *line, t_cub * cub)
@@ -122,7 +120,7 @@ void read_map(t_cub *cub)
         (1) && (free_line(&cub->map.line), i++);
     }
 
-    if (i != 7)
+    if (i != 6)
     {
         free_line(&cub->map.line);
         ft_exit("Map :Not Valid (Texutre || Color) Pro\n", cub, 1);

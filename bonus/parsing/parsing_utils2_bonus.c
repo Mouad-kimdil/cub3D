@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_utils2.c                                   :+:      :+:    :+:   */
+/*   parsing_utils2_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:59:00 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/06 11:29:03 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 20:38:07 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int only_one(char *str)
     return (0);
 }
 
-void init_info(char *info[8])
+void init_info(char *info[7])
 {
     info[0] = "NO";
     info[1] = "SO";
@@ -39,8 +39,7 @@ void init_info(char *info[8])
     info[3] = "EA";
     info[4] = "F";
     info[5] = "C";
-    info[6] = "DO";
-    info[7] = NULL;
+    info[6] = NULL;
 }
 
 int     check_line(t_cub *cub, t_map *map, char *line)

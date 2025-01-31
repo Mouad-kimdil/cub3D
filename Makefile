@@ -6,7 +6,7 @@
 #    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2025/01/31 19:29:43 by mkimdil          ###   ########.fr        #
+#    Updated: 2025/01/31 20:37:03 by mkimdil          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -86,7 +86,6 @@ clean:
 
 fclean: clean
 	$(RM) $(NAME) $(NAME)_bonus
-	$(RM) $(MLX_LIB) MLX42/build
 
 re: fclean all
 

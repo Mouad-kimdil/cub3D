@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:20:28 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 20:39:53 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,10 +150,9 @@ void load_text(t_cub *cub)
     cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
-	cub->textures.door.png_texture = mlx_load_png(cub->textures.door.path);
 	cub->sprite.text = mlx_load_png(cub->sprite.path);
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->textures.door.png_texture || !cub->sprite.text)
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->sprite.text)
         	ft_error(cub, 1);
 	i = 0;
 	while (i < 3)

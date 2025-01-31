@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mem_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/06 11:28:08 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 20:40:08 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ void	clean_cub(t_cub *cub)
 	free(cub->textures.east.path);
 	free(cub->textures.ceil.path);
 	free(cub->textures.floor.path);
-	free(cub->textures.door.path);
 	arr_free(cub->map.map);
 	arr_free(cub->map.dup);
 	free_line(&cub->map.line);
