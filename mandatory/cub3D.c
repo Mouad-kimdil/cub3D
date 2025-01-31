@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 17:29:21 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 17:47:06 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,34 +86,6 @@ void    find_player(t_cub *cub)
 	}
 }
 
-
-
-void draw_line(t_cub *cub, int y, uint32_t color)
-{
-    int i = 0;
-    while (i < WIDTH)
-    {
-        mlx_put_pixel(cub->img, i, y, color);
-        i++;
-    }
-}
-
-void img_prepare(t_cub *cub)
-{
-    int y = 0;
-    
-    while (y < HEIGHT / 2)
-    {
-        draw_line(cub, y, cub->ceil_color);
-        y++;   
-    }
-    while (y < HEIGHT)
-    {
-        draw_line(cub, y, cub->floor_color);
-        y++;
-    }
-}
-
 int main(int ac, char **av)
 {
     t_cub   cub;
@@ -128,8 +100,9 @@ int main(int ac, char **av)
     if (!cub.mlx)
         ft_error(&cub, 1);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
-    if (!cub.img)
-        ft_error(&cub, 1);
+	if (!cub.img)
+    	ft_error(&cub, 1);
+	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);
