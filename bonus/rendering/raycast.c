@@ -112,6 +112,21 @@ void dda_perform(t_cub *cub, int ray)
 }
 
 
+uint32_t get_color_nokia(uint8_t *pixel, float distance)
+{
+	if (distance < 1)
+		distance = 1;
+	unsigned char red = pixel[0] / distance;
+	unsigned char green = pixel[1] / distance;
+	unsigned char blue = pixel[2] / distance;
+	unsigned char alpha = pixel[3] / distance;
+
+
+	uint32_t color = (red << 24) | (green << 16) | (blue << 8) | alpha;
+	return (color);
+}
+
+
 
 void walls_text(t_cub *cub, int ray)
 {
@@ -122,7 +137,7 @@ void walls_text(t_cub *cub, int ray)
 	cub->raycast.draw_start = HEIGHT / 2 - cub->raycast.line_height / 2;
 	if (cub->raycast.draw_start < 0)
 		cub->raycast.draw_start = 0;
-	cub->raycast.draw_end = cub->raycast.line_height / 2 + HEIGHT / 2;
+	cub->raycast.draw_end = cub->raycast.draw_start + cub->raycast.line_height;
 	if (cub->raycast.draw_end >= HEIGHT)
 		cub->raycast.draw_end = HEIGHT - 1;
 	if (cub->raycast.side == 0)
@@ -149,7 +164,7 @@ void walls_text(t_cub *cub, int ray)
 		if (tx >= 0 && tx < (long)cub->raycast.texture->width && tex_y >= 0 && tex_y < (long)cub->raycast.texture->height)
 		{
 			uint8_t *pixel = &cub->raycast.texture->pixels[(tex_y * cub->raycast.texture->width + tx) * 4];
-			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+			uint32_t color = get_color_nokia(pixel, cub->raycast.perp_wall_dist);
 			mlx_put_pixel(cub->img, ray, y, color);
 		}
 		y++;
@@ -293,9 +308,9 @@ void raycast(t_cub *cub)
     {
         raycast_calc(cub, ray);
         dda_perform(cub, ray);
+        ceil_floor_text(cub, ray, 1);
         walls_text(cub, ray);
         ceil_floor_text(cub, ray, 0);
-        ceil_floor_text(cub, ray, 1);
         ray++;
     }
 	t_doors *sorted;

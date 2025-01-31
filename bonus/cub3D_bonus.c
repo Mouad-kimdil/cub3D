@@ -223,11 +223,12 @@ int main(int ac, char **av)
     set_direction(&cub);
     find_player(&cub);
 	build_doors(&cub);
-	printf("%zu\n", lst_size(cub.doors));
+	// printf("%zu\n", lst_size(cub.doors));
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
-	cub.minimap = mlx_new_image(cub.mlx, 300, 300);
+	cub.map.height = arr_len(cub.map.dup);
+	cub.minimap = mlx_new_image(cub.mlx, 200, 200);
 	if (!cub.minimap)
 		ft_error(&cub, 1);
 	// mlx_get_monitor_size(0, &cub.width, &cub.height);

@@ -55,7 +55,7 @@ void ceil_floor_text(t_cub *cub, int ray, int f)
         if (text_cord.x >= 0 && text_cord.x < (long)text->width && text_cord.y >= 0 && (long)text_cord.y < text->height)
         {
             pixel = &text->pixels[(text_cord.y * text->width + text_cord.x) * 4];
-            color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+            color = get_color_nokia(pixel, dt);
             mlx_put_pixel(cub->img, ray, y, color); // todo protext put pixel
         }
         y++;

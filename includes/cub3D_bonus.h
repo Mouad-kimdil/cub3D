@@ -34,6 +34,12 @@
 # define WIDTH 1200
 # define HEIGHT 920
 
+# define BLACK 0x000000FF
+# define WHITE 0xFFFFFFFF
+# define BROWN 0x8B4513FF
+# define BLUE 0x6495EDFF
+# define GRAY 0x999999FF
+
 typedef struct s_color
 {
     int r;
@@ -94,6 +100,7 @@ typedef struct s_map
     char        *line;
     char         *ids[8];
 	int			height;
+	int			width;
     char         *north_texture;
     char         *south_texture;
     char         *west_texture;
@@ -170,6 +177,15 @@ typedef struct s_doors
 	struct s_doors	*next;
 } t_doors;
 
+typedef struct s_minimap
+{
+	float		radius;
+	int			tile_size;
+	int			radar_radius;
+	t_vector	center;
+	t_vector	offset;
+} t_minimap;
+
 
 typedef struct s_cub
 {
@@ -177,12 +193,14 @@ typedef struct s_cub
 	mlx_image_t		*img;
 	mlx_image_t		*minimap;
 	t_textures		textures;
-	int				width;
-	int				height;
+	t_minimap 		mmap;
+	// int				width;
+	// int				height;
 	t_map			map;
 	t_doors			*doors;
 	char			*doors_path[6];
 	char			*hidden_door_path[3];
+	mlx_texture_t	*curssor;
 	mlx_texture_t	*open_hidden_png;
 	mlx_texture_t	*close_hidden_png;
 	t_player		player;
@@ -263,6 +281,7 @@ t_door_ray *lst_new_ray(float pre, int side, int ray);
 t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray);
 void		rays_clear(t_door_ray *rays);
 t_doors		*get_last_door(t_doors *doors);
+uint32_t	get_color_nokia(uint8_t *pixel, float distance);
 
 
 
