@@ -220,7 +220,7 @@ void draw_minimap(t_cub *cub)
     
     float player_x = cub->player.pos.x;
     float player_y = cub->player.pos.y;
-    draw_filled_circle(cub->minimap, cub->mmap.center.x, cub->mmap.center.y, cub->mmap.radius, 0x22222222);
+    draw_filled_circle(cub->minimap, cub->mmap.center.x, cub->mmap.center.y, cub->mmap.radius, 0x222222B4);
     
     float offset_x = cub->mmap.center.x / cub->mmap.tile_size - player_x;
     float offset_y = cub->mmap.center.y / cub->mmap.tile_size - player_y;
