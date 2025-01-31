@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 16:41:04 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/01/31 17:28:21 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 17:46:58 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ void	hooks(void *param)
 	t_cub	*cub;
 
 	cub = (t_cub *)param;
+	raycast(cub);
 	// ft_memset(cub->img->pixels, 0, WIDTH * HEIGHT * sizeof(uint32_t));
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
@@ -89,7 +90,4 @@ void	hooks(void *param)
 		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);
-    img_prepare(cub);
-	raycast(cub);
-	mlx_image_to_window(cub->mlx, cub->img, 0, 0);
 }

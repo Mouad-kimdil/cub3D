@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 16:40:51 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/01/31 17:32:41 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 17:45:31 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,6 +145,18 @@ void texture_mapping(t_cub *cub, int ray)
 	}
 }
 
+void ceil_color(t_cub *cub, int ray)
+{
+	for (int i = 0; i < cub->raycast.draw_start; i++)
+	{
+		mlx_put_pixel(cub->img, ray, i, cub->ceil_color);
+	}
+	for (int i = cub->raycast.draw_end; i < HEIGHT; i++)
+	{
+		mlx_put_pixel(cub->img, ray, i, cub->floor_color);
+	}
+}
+
 void    raycast(t_cub *cub)
 {
 	int	ray;	
@@ -158,6 +170,7 @@ void    raycast(t_cub *cub)
 		line_calc(cub);
 		mapping_prep(cub);
 		texture_mapping(cub, ray);
+		ceil_color(cub, ray);
 		ray++;
 	}
 }

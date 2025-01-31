@@ -35,8 +35,8 @@
 
 # define HIT_VER 0
 # define HIT_HOR 1
-# define WIDTH 800
-# define HEIGHT 800
+# define WIDTH 1200
+# define HEIGHT 920
 
 typedef struct s_color
 {
@@ -172,7 +172,6 @@ void    parse_map_content(t_cub *cub);
 int     is_valid_map(t_map *map);
 int		check_rgb(char *str);
 int		big_num(char *num);
-void	img_prepare(t_cub *cub); 
 void	check_color(t_cub *cub, char **rgb);
 int		color_set(t_cub *cub, t_color *color, char *clean_line);
 int		check_colors(t_color *color);
