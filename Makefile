@@ -6,7 +6,7 @@
 #    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2025/01/31 17:19:24 by mkimdil          ###   ########.fr        #
+#    Updated: 2025/01/31 19:29:43 by mkimdil          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,8 @@ SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY
 SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
 		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c \
 		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c $(BONUS)/parsing/parsing_bonus.c \
-		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c
+		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c \
+		$(BONUS)/rendering/sprites.c $(BONUS)/utils/ft_strjoin.c
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 

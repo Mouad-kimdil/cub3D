@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/27 22:56:54 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 20:20:50 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -241,6 +241,8 @@ void draw_minimap(t_cub *cub)
                     tile_color = WHITE;
                 else if (tile == 'P' || tile == 'H')
                     tile_color = BROWN;
+				else if (tile == 'F')
+					tile_color = GREEN;
                 else
                     continue;
                 
@@ -264,6 +266,8 @@ void	hooks(void *param)
 	t_cub	*cub;
 	cub = (t_cub *)param;
 	raycast(cub);
+	render_sprites(cub);
+	draw_crosshair(cub);
 	// ft_memset(cub->minimap->pixels, 100, sizeof(uint32_t) * (200 * 200));
 	draw_minimap(cub);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
@@ -298,6 +302,18 @@ void	hooks(void *param)
 		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_1))
+	{
+		if (cub->sp != 1)
+			cub->move.tr = 1;
+		cub->sp = 1;
+	}
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_2))
+		cub->sp = 2;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_3))
+		cub->sp = 3;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
+		cub->hands[cub->sp - 1].tr = 1;
     handle_mouse(cub);
 	t_doors *current = cub->doors;
 	while (current)

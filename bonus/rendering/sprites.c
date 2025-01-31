@@ -1,0 +1,302 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sprites.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/01/31 20:27:14 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
+
+void draw_crosshair(t_cub *cub)
+{
+    int size = 5;
+    int thickness = 3;
+    int color = 0xFFFFFFFF;
+    int center_x = WIDTH / 2;
+    int center_y = HEIGHT / 2;
+
+    for (int x = -thickness / 2; x <= thickness / 2; x++)
+        for (int y = -size; y <= size; y++)
+            mlx_put_pixel(cub->img, center_x + x, center_y + y, color);
+    for (int y = -thickness / 2; y <= thickness / 2; y++)
+        for (int x = -size; x <= size; x++)
+            mlx_put_pixel(cub->img, center_x + x, center_y + y, color);
+}
+
+void	update_sprite_animation_v3(t_cub *cub, double delta_time)
+{
+	cub->weapon[cub->sp - 1].frame_timer += delta_time;
+	if (cub->weapon[cub->sp - 1].frame_timer >= FRAME_DURATION)
+	{
+		cub->weapon[cub->sp - 1].frame_timer = 0;
+		cub->weapon[cub->sp - 1].current_frame = (cub->weapon[cub->sp - 1].current_frame + 1) % cub->weapon[cub->sp - 1].num_of_frames;
+		cub->weapon[cub->sp - 1].tex = cub->weapon[cub->sp - 1].frames[cub->weapon[cub->sp - 1].current_frame];
+		if ((cub->weapon[cub->sp - 1].num_of_frames - 1) == cub->weapon[cub->sp - 1].current_frame)
+			cub->hands[cub->sp - 1].tr = 0;
+	}
+}
+
+void	render_weapon(t_cub *cub)
+{
+	double	last_time = 0;
+	double	current_time = mlx_get_time();
+	double	delta_time = current_time - last_time;
+	last_time = current_time;
+	update_sprite_animation_v3(cub, delta_time);
+	for (int x = 0; x < WIDTH; x++)
+    {
+        cub->weapon[cub->sp - 1].tex_x = (int)((float)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
+        if (x > 0 && x < WIDTH)
+        {
+            for (int y = 0; y < HEIGHT; y++)
+            {
+                cub->weapon[cub->sp - 1].tex_y = (int)((float)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
+                if (cub->weapon[cub->sp - 1].tex_y >= 0 && (uint32_t)cub->weapon[cub->sp - 1].tex_y < cub->weapon[cub->sp - 1].tex->height
+                    && cub->weapon[cub->sp - 1].tex_x >= 0 && (uint32_t)cub->weapon[cub->sp - 1].tex_x < cub->weapon[cub->sp - 1].tex->width)
+                {
+                    cub->weapon[cub->sp - 1].colors.pixel = &cub->weapon[cub->sp - 1].tex->pixels[
+                        (cub->weapon[cub->sp - 1].tex_y * cub->weapon[cub->sp - 1].tex->width + cub->weapon[cub->sp - 1].tex_x) * 4
+                    ];
+                    cub->weapon[cub->sp - 1].colors.red = cub->weapon[cub->sp - 1].colors.pixel[0];
+                    cub->weapon[cub->sp - 1].colors.green = cub->weapon[cub->sp - 1].colors.pixel[1];
+                    cub->weapon[cub->sp - 1].colors.blue = cub->weapon[cub->sp - 1].colors.pixel[2];
+                    cub->weapon[cub->sp - 1].colors.alpha = cub->weapon[cub->sp - 1].colors.pixel[3];
+					cub->weapon[cub->sp - 1].color = (cub->weapon[cub->sp - 1].colors.red << 24) |
+									(cub->weapon[cub->sp - 1].colors.green << 16) |
+									(cub->weapon[cub->sp - 1].colors.blue << 8) |
+									cub->weapon[cub->sp - 1].colors.alpha;
+                    if (!(cub->weapon[cub->sp - 1].color == 0x0) && cub->weapon[cub->sp - 1].colors.alpha > 0)
+                    {
+                        mlx_put_pixel(cub->img, x, y, cub->weapon[cub->sp - 1].color);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void	render_hands(t_cub *cub)
+{
+	for (int x = 0; x < WIDTH; x++)
+    {
+        cub->hands[cub->sp - 1].tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
+        if (x > 0 && x < WIDTH)
+        {
+            for (int y = 0; y < HEIGHT; y++)
+            {
+                cub->hands[cub->sp - 1].tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
+                if (cub->hands[cub->sp - 1].tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].tex_y < cub->hands[cub->sp - 1].tex->height
+                    && cub->hands[cub->sp - 1].tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].tex_x < cub->hands[cub->sp - 1].tex->width)
+                {
+                    cub->hands[cub->sp - 1].colors.pixel = &cub->hands[cub->sp - 1].tex->pixels[
+                        (cub->hands[cub->sp - 1].tex_y * cub->hands[cub->sp - 1].tex->width + cub->hands[cub->sp - 1].tex_x) * 4
+                    ];
+                    cub->hands[cub->sp - 1].colors.red = cub->hands[cub->sp - 1].colors.pixel[0];
+                    cub->hands[cub->sp - 1].colors.green = cub->hands[cub->sp - 1].colors.pixel[1];
+                    cub->hands[cub->sp - 1].colors.blue = cub->hands[cub->sp - 1].colors.pixel[2];
+                    cub->hands[cub->sp - 1].colors.alpha = cub->hands[cub->sp - 1].colors.pixel[3];
+                    cub->hands[cub->sp - 1].color = (cub->hands[cub->sp - 1].colors.red << 24) |
+                                   (cub->hands[cub->sp - 1].colors.green << 16) |
+                                   (cub->hands[cub->sp - 1].colors.blue << 8) |
+                                   cub->hands[cub->sp - 1].colors.alpha;
+                    if (!(cub->hands[cub->sp - 1].color == 0x0) && cub->hands[cub->sp - 1].colors.alpha > 0)
+                    {
+                        mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].color);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void	update_move_animation(t_cub *cub, double delta_time)
+{
+	cub->move.frame_timer += delta_time;
+	if (cub->move.frame_timer >= FRAME_DURATION)
+	{
+		cub->move.frame_timer = 0;
+		cub->move.current_frame = (cub->move.current_frame + 1) % cub->move.num_of_frames;
+		cub->move.tex = cub->move.frames[cub->move.current_frame];
+		if ((cub->move.num_of_frames - 1) == cub->move.current_frame)
+			cub->move.tr = 0;
+	}
+}
+
+void	render_move(t_cub *cub)
+{
+	double	last_time = 0;
+	double	current_time = mlx_get_time();
+	double	delta_time = current_time - last_time;
+	last_time = current_time;
+	update_move_animation(cub, delta_time);
+	for (int x = 0; x < WIDTH; x++)
+    {
+        cub->move.tex_x = (int)((float)x * cub->move.tex->width / WIDTH);
+        if (x > 0 && x < WIDTH)
+        {
+            for (int y = 0; y < HEIGHT; y++)
+            {
+                cub->move.tex_y = (int)((float)y * cub->move.tex->height / HEIGHT);
+                if (cub->move.tex_y >= 0 && (uint32_t)cub->move.tex_y < cub->move.tex->height
+                    && cub->move.tex_x >= 0 && (uint32_t)cub->move.tex_x < cub->move.tex->width)
+                {
+                    cub->move.colors.pixel = &cub->move.tex->pixels[
+                        (cub->move.tex_y * cub->move.tex->width + cub->move.tex_x) * 4
+                    ];
+                    cub->move.colors.red = cub->move.colors.pixel[0];
+                    cub->move.colors.green = cub->move.colors.pixel[1];
+                    cub->move.colors.blue = cub->move.colors.pixel[2];
+                    cub->move.colors.alpha = cub->move.colors.pixel[3];
+					cub->move.color = (cub->move.colors.red << 24) |
+									(cub->move.colors.green << 16) |
+									(cub->move.colors.blue << 8) |
+									cub->move.colors.alpha;
+                    if (!(cub->move.color == 0x0) && cub->move.colors.alpha > 0)
+                    {
+                        mlx_put_pixel(cub->img, x, y, cub->move.color);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void render_sprites(t_cub *cub)
+{
+	int stripe;
+	int y;
+
+	cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
+	cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
+	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
+	cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
+	cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
+	cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x / cub->vars.transform_y);
+	cub->vars.sprite_height = abs((int)((HEIGHT / cub->vars.transform_y)));
+	cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2;
+	if (cub->vars.draw_start_y < 0)
+		cub->vars.draw_start_y = 0;
+	cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2;
+	if (cub->vars.draw_end_y >= HEIGHT)
+		cub->vars.draw_end_y = HEIGHT - 1;
+	cub->vars.sprite_width = abs((int)((HEIGHT / cub->vars.transform_y)));
+	cub->vars.draw_start_x = -cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
+	if (cub->vars.draw_start_x < 0)
+		cub->vars.draw_start_x = 0;
+	cub->vars.draw_end_x = cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
+	if (cub->vars.draw_end_x >= WIDTH)
+		cub->vars.draw_end_x = WIDTH - 1;
+	stripe = cub->vars.draw_start_x;
+	while (stripe < cub->vars.draw_end_x)
+	{
+		cub->vars.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
+		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
+		{
+			y = cub->vars.draw_start_y;
+			while (y < cub->vars.draw_end_y)
+			{
+				cub->vars.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
+				cub->vars.tex_y = ((cub->vars.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
+				if (cub->vars.tex_y < 0)
+					cub->vars.tex_y += cub->sprite.text->height;
+				if (cub->vars.tex_y >= 0 && (uint32_t)cub->vars.tex_y < cub->sprite.text->height
+					&& cub->vars.tex_x >= 0 && (uint32_t)cub->vars.tex_x < cub->sprite.text->width)
+				{
+					cub->vars.p.pixel = &cub->sprite.text->pixels[(cub->vars.tex_y * cub->sprite.text->width + cub->vars.tex_x) * 4];
+					cub->vars.p.red = cub->vars.p.pixel[0];
+					cub->vars.p.green = cub->vars.p.pixel[1];
+					cub->vars.p.blue = cub->vars.p.pixel[2];
+					cub->vars.p.alpha = cub->vars.p.pixel[3];
+					if (!(cub->vars.p.green >= 200) || cub->vars.p.alpha == 0)
+					{
+                        double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
+                        cub->vars.color = get_color_fog(cub->vars.p.pixel, d);
+						mlx_put_pixel(cub->img, stripe, y, cub->vars.color);
+					}
+				}
+				y++;
+			}
+		}
+		stripe++;
+	}
+	if (cub->move.tr == 1)
+		render_move(cub);
+	else if (cub->hands[cub->sp - 1].tr == 0)
+		render_hands(cub);
+	else if (cub->hands[cub->sp - 1].tr == 1)
+		render_weapon(cub);
+}
+
+void	init_path_v2(t_cub *cub, char *path, int count)
+{
+	int		i;
+	char	*temp;
+	char	*temp2;
+
+	i = 1;
+	while (i <= count)
+	{
+		temp = ft_itoa(i);
+		temp2 = ft_strjoin_v2(temp, ".png");
+		cub->move.path[i - 1] = ft_strjoin_v2(path, temp2);
+		free(temp);
+		free(temp2);
+		i++;
+	}
+}
+
+void	init_sptite_v2(t_cub *cub)
+{
+	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
+	cub->move.tr = 0;
+	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 15);
+	cub->move.current_frame = 0;
+	cub->move.frame_timer = 0;
+	cub->move.num_of_frames = 15;
+}
+
+void	init_path_v1(t_cub *cub, char *path, int count, int j)
+{
+	int		i;
+	char	*temp;
+	char	*temp2;
+
+	i = 1;
+	while (i <= count)
+	{
+		temp = ft_itoa(i);
+		temp2 = ft_strjoin_v2(temp, ".png");
+		cub->weapon[j].path[i - 1] = ft_strjoin_v2(path, temp2);
+		free(temp);
+		free(temp2);
+		i++;
+	}
+}
+
+void	init_sprite_v1(t_cub *cub)
+{
+	init_path_v1(cub, "assets/textures/knife_move/knife_move_", 51, 0);
+	cub->weapon[0].current_frame = 0;
+	cub->weapon[0].frame_timer = 0;
+	cub->weapon[0].num_of_frames = 51;
+	cub->hands[0].path = ft_strdup("assets/textures/knife/knife.png");
+	cub->hands[0].tr = 0;
+	cub->sp = 1;
+	init_path_v1(cub, "assets/textures/pistol_move/pistol_move_", 36, 1);
+	cub->weapon[1].current_frame = 0;
+	cub->weapon[1].frame_timer = 0;
+	cub->weapon[1].num_of_frames = 36;
+	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
+	cub->hands[1].tr = 0;
+	init_path_v1(cub, "assets/textures/vandal_move/vandal_move_", 38, 2);
+	cub->weapon[2].current_frame = 0;
+	cub->weapon[2].frame_timer = 0;
+	cub->weapon[2].num_of_frames = 38;
+	cub->hands[2].path = ft_strdup("assets/textures/vandal/vandal.png");
+	cub->hands[2].tr = 0;
+}

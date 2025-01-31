@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 19:04:25 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 19:53:02 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -305,15 +305,17 @@ void raycast(t_cub *cub)
     int ray;
     ray = 0;
 
+	cub->raycast.zBuffer = malloc(sizeof(double) * WIDTH);
     while (ray < WIDTH)
     {
         raycast_calc(cub, ray);
 		dda_prep(cub);
         dda_perform(cub, ray);
+        ceil_floor_text(cub, ray, 1);
 		pre_wall_tex(cub);
         walls_tex(cub, ray);
-        ceil_floor_text(cub, ray, 1);
         ceil_floor_text(cub, ray, 0);
+		cub->raycast.zBuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }
 	t_doors *sorted;
