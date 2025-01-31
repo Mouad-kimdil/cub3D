@@ -11,6 +11,9 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
+
+
+
 # include <stdio.h>
 # include <stddef.h>
 # include <string.h>
@@ -30,7 +33,8 @@
 # define OPEN_MSG "Error :\n Can't Open File\n"
 # define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
 
-
+# define HIT_VER 0
+# define HIT_HOR 1
 # define WIDTH 800
 # define HEIGHT 800
 
@@ -56,19 +60,21 @@ typedef struct s_vect_int
 
 typedef struct s_raycast
 {
-    t_vect_int  map_pos;
-	float		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
-    t_vector    ray_dir;
-    t_vector    delta_dist;
-    t_vector    side_dist;
-	float		perp_wall_dist; // the distance to walls
-    t_vect_int  step;
-	int			hit; // variable to stop the raycast loop
-	int			side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
-	int			line_height; // the wall height
-	int			draw_start; // start position of the vertical line on the screen
-	int			draw_end; // end position of the vertical line on the screen
-	int			color;
+    t_vect_int  	map_pos;
+	float			camera_x; // normalize the value between left most ray and right most ray (-1, 1)
+    t_vector    	ray_dir;
+    t_vector    	delta_dist;
+    t_vector    	side_dist;
+	float			perp_wall_dist; // the distance to walls
+    t_vect_int  	step;
+	int				hit; // variable to stop the raycast loop
+	int				side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
+	int				line_height; // the wall height
+	int				draw_start; // start position of the vertical line on the screen
+	int				draw_end; // end position of the vertical line on the screen
+	int				color;
+	long			tx;
+	mlx_texture_t	*target_texture;
 }	t_raycast;
 
 typedef	struct s_dir
@@ -146,7 +152,6 @@ char	*ft_strrchr(char *s, int c);
 void    clean_cub(t_cub *cub);
 char    **add_arr(char **arr, char *str);
 int     str_include(char *str, char c);
-void    print_cub(t_cub *cub);
 void    *ft_memset(void *str, int c, size_t n);
 void    free_line(char  **line);
 
@@ -176,6 +181,18 @@ int		set_grid(t_map *map);
 int		check_rest(t_map *map);
 void	comp_read(t_cub *cub, t_map *map);
 void	read_map(t_cub *cub);
+void	hooks(void *param);
+int 	get_rgb(t_color *color);
+void 	load_text(t_cub *cub);
+void 	clean_text(t_cub *cub);
+void    raycast(t_cub *cub);
+void	texture_mapping(t_cub *cub, int ray);
+void	mapping_prep(t_cub *cub);
+void	mapping_prep_help(t_cub *cub, double wx);
+void	line_calc(t_cub *cub);
+void	dda_perform(t_cub *cub);
+void	raycast_calc(t_cub *cub, int ray);
+void	prep_dda(t_cub *cub);
 
 #endif
 

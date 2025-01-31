@@ -4,10 +4,10 @@ EA assets/textures/brick-wall-normal.png
 SO assets/textures/brick-wall-normal.png
 
 
-F assets/textures/natural-stone.png
-C assets/textures/text.png
+F 255,0,0
+C 0,0,0
 
-DO assets/doors/bigdoor3.png
+
 
                        111111111111
                         10000000001
@@ -42,7 +42,7 @@ DO assets/doors/bigdoor3.png
 101        10000000000000001
 101       1000000000000000001
 101111111100000000000000000001
-10P000000000000000000000000001
+100000000000000000000000000001
 111111111100000000000000000001
           1000000000000000001
            10000000000000001

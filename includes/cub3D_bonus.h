@@ -225,7 +225,6 @@ char	*ft_strrchr(char *s, int c);
 void    clean_cub(t_cub *cub);
 char    **add_arr(char **arr, char *str);
 int     str_include(char *str, char c);
-void    print_cub(t_cub *cub);
 void    *ft_memset(void *str, int c, size_t n);
 void    free_line(char  **line);
 

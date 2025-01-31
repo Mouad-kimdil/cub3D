@@ -3,35 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/27 22:50:47 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 17:20:55 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3D_bonus.h"
-
-void print_cub(t_cub *cub)
-{
-    printf("\e[0;31m");
-    printf("--------------------------------------------\n");
-    printf("no : [%s]\n", cub->textures.north.path);
-    printf("so : [%s]\n", cub->textures.south.path);
-    printf("ea : [%s]\n", cub->textures.west.path);
-    printf("we : [%s]\n", cub->textures.east.path);
-    printf("ceil : [%s]\n", cub->textures.ceil.path);
-    printf("floor : [%s]\n", cub->textures.floor.path);
-    if (cub->map.map)
-    {
-        for (int i = 0; cub->map.map[i]; i++)
-            printf("[%s]\n", cub->map.map[i]);
-    }
-    else
-        printf("map : (null)\n");
-    printf("--------------------------------------------\n");
-    printf("\e[0;37m");
-}
 
 double	*set_val(double x1, double x2, double x3, double x4)
 {
