@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:13:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/14 11:13:42 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 18:50:31 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,12 @@ void ceil_floor_text(t_cub *cub, int ray, int f)
     {
         y = 0;
         end = cub->raycast.draw_start;
-        text = cub->textures.ceil.png_texture;
+        text = cub->textures.floor.png_texture;
     }
     else
     {
         y = cub->raycast.draw_end;
-        text = cub->textures.floor.png_texture;
+        text = cub->textures.ceil.png_texture;
         end = HEIGHT - 1;
     }
     while (y < end)
@@ -55,7 +55,7 @@ void ceil_floor_text(t_cub *cub, int ray, int f)
         if (text_cord.x >= 0 && text_cord.x < (long)text->width && text_cord.y >= 0 && (long)text_cord.y < text->height)
         {
             pixel = &text->pixels[(text_cord.y * text->width + text_cord.x) * 4];
-            color = get_color_nokia(pixel, dt);
+            color = get_color_fog(pixel, dt);
             mlx_put_pixel(cub->img, ray, y, color); // todo protext put pixel
         }
         y++;

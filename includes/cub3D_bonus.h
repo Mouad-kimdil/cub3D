@@ -34,6 +34,9 @@
 # define WIDTH 1200
 # define HEIGHT 920
 
+# define HIT_HOR 1
+# define HIT_VER 0
+
 # define BLACK 0x000000FF
 # define WHITE 0xFFFFFFFF
 # define BROWN 0x8B4513FF
@@ -79,6 +82,9 @@ typedef struct s_raycast
 	uint32_t	color;
 	mlx_texture_t *texture; // selected texture for wall (NO || SO || WE || EA) 
 	double		wall_x; // where exacly the wall was hit .
+	long		tx;
+	double		offset;
+	double		tex_pos;
 }	t_raycast;
 
 typedef	struct s_dir
@@ -280,8 +286,9 @@ t_door_ray *lst_new_ray(float pre, int side, int ray);
 t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray);
 void		rays_clear(t_door_ray *rays);
 t_doors		*get_last_door(t_doors *doors);
-uint32_t	get_color_nokia(uint8_t *pixel, float distance);
+uint32_t	get_color_fog(uint8_t *pixel, float distance);
 
+void	dda_prep(t_cub *cub);
 
 
 #endif

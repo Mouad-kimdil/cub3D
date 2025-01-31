@@ -3,11 +3,10 @@ WE assets/textures/castle.png
 EA assets/textures/brick-wall-normal.png
 SO assets/textures/brick-wall-normal.png
 
+F assets/textures/natural-stone.png
+C assets/textures/pixil-frame-0.png
 
-F 255,0,0
-C 0,0,0
-
-
+DO assets/doors/bigdoor2.png
 
                        111111111111
                         10000000001
@@ -41,7 +40,7 @@ C 0,0,0
 101         110000000000001
 101        10000000000000001
 101       1000000000000000001
-101111111100000000000000000001
+1P1111111100000000000000000001
 100000000000000000000000000001
 111111111100000000000000000001
           1000000000000000001
