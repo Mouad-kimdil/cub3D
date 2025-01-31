@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 17:20:55 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 18:22:42 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,14 +92,14 @@ mlx_texture_t *chose_texture(t_cub *cub)
 	mlx_texture_t *t;
 
 	t = NULL;
-	if (!cub->raycast.side)
+	if (cub->raycast.side == HIT_VER)
 	{
 		if (cub->raycast.ray_dir.x > 0)
 			t = cub->textures.east.png_texture;
 		else
 			t = cub->textures.west.png_texture;
 	}
-	else if (cub->raycast.side)
+	else if (cub->raycast.side == HIT_HOR)
 	{
 		if (cub->raycast.ray_dir.y < 0)
 			t = cub->textures.north.png_texture;
