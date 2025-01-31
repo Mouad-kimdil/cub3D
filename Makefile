@@ -3,24 +3,35 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: shisui <shisui@student.42.fr>              +#+  +:+       +#+         #
+#    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2024/12/26 23:46:30 by shisui           ###   ########.fr        #
+#    Updated: 2025/01/31 17:19:24 by mkimdil          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 CC = cc
-CFLAGS =  -Wall -Wextra -Werror -Wunreachable-code -Ofast -fsanitize=address -g
-SRCS = cub3D.c utils/err_utils.c utils/str_utils.c get_next_line/get_next_line.c \
-	get_next_line/get_next_line_utils.c utils/ft_split.c utils/ft_splitv2.c \
-	parsing/parsing_utils.c parsing/parsing_utils2.c utils/mem_utils.c utils/arr_utils.c \
-	parsing/parse_map.c
+MANDATORY = mandatory
+BONUS = bonus
+CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -fsanitize=address -O3 -g -Iincludes
+
+SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY)/utils/str_utils.c \
+		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \
+		$(MANDATORY)/parsing/parsing_utils2.c $(MANDATORY)/utils/mem_utils.c $(MANDATORY)/utils/arr_utils.c \
+		$(MANDATORY)/parsing/parse_map.c $(MANDATORY)/parsing/parsing.c $(MANDATORY)/parsing/color_parse.c \
+		$(MANDATORY)/rendering/hooks.c ${MANDATORY}/rendering/raycast.c $(MANDATORY)/rendering/textures.c
+SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
+		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c \
+		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c $(BONUS)/parsing/parsing_bonus.c \
+		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c
+
+GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
 RM = rm -rf
 NPROC = $(shell nproc)
-HEADER = cub3D.h
+HEADER = includes/cub3D.h
+BHEADER = includes/cub3D_bonus.h
 MLX_LIB = MLX42/build/libmlx42.a
 OS = $(shell uname -s)
 
@@ -38,18 +49,34 @@ else
 	LINK = -lglfw -ldl -L/Users/$(USER)/.brew/opt/glfw/lib
 endif
 
-OBJS = $(addprefix obj/, $(SRCS:.c=.o))
+
+OBJS_MANDATORY = $(addprefix obj/, $(SRCS_MANDATORY:.c=.o))
+OBJS_BONUS = $(addprefix obj/, $(SRCS_BONUS:.c=.o))
+OBJS_GNL = $(addprefix obj/, $(GNL_SRCS:.c=.o))
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(MLX_LIB)
-	$(CC) $(CFLAGS) $(OBJS) $(MLX_LIB) $(LINK) -o $@
+bonus : $(NAME)_bonus
+
+$(NAME): $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
+
+$(NAME)_bonus: $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
 
 $(MLX_LIB):
 	@cmake -S MLX42 -B MLX42/build
 	@make -C MLX42/build -j$(NPROC)
 
-obj/%.o: %.c $(HEADER)
+obj/$(MANDATORY)/%.o: $(MANDATORY)/%.c $(HEADER)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+obj/$(BONUS)/%.o: $(BONUS)/%.c $(BHEADER)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+obj/get_next_line/%.o: get_next_line/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -57,7 +84,7 @@ clean:
 	$(RM) obj
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) $(NAME)_bonus
 	$(RM) $(MLX_LIB) MLX42/build
 
 re: fclean all

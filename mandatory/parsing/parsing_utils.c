@@ -6,11 +6,11 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 00:43:16 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 11:06:40 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/06 11:37:52 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D.h"
 
 int check_extension(char *file, char *end)
 {
@@ -25,12 +25,19 @@ int check_extension(char *file, char *end)
     return (0);
 }
 
+void    err_exit(char *str)
+{
+        ft_putstr_fd(str, STDERR_FILENO);
+        exit(EXIT_FAILURE);
+}
+
 void basic_parse(t_cub *cub, int ac, char **av)
 {
     if (ac != 2)
-        ft_exit(MSG_ERR, cub, 1);
+        err_exit(MSG_ERR);
     if (check_extension(av[1], ".cub"))
-        ft_exit(EXT_ERR, cub, 1);
+        err_exit(EXT_ERR);
+    ft_memset(cub, 0, sizeof(t_cub));
     cub->map.fd = open(av[1], O_RDONLY);
     if (cub->map.fd < 0)
         ft_exit(OPEN_MSG, cub, 0);

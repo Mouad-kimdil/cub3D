@@ -6,11 +6,11 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/11 16:55:39 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 20:35:25 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/06 11:27:33 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 int	count_words(char const *s)
 {

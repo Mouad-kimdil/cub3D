@@ -6,11 +6,11 @@
 /*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 22:56:08 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/27 22:47:36 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/06 11:28:16 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 void ft_putstr_fd(const char *str, int fd)
 {

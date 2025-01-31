@@ -6,11 +6,11 @@
 /*   By: shisui <shisui@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:12:49 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/26 23:44:07 by shisui           ###   ########.fr       */
+/*   Updated: 2025/01/06 11:27:24 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 void ft_exit(const char *msg, t_cub *cub, int flag)
 {

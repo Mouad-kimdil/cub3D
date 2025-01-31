@@ -6,11 +6,11 @@
 /*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:59:00 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 11:53:46 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/06 11:29:03 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3D.h"
+#include "../../includes/cub3D_bonus.h"
 
 int only_one(char *str)
 {
@@ -31,7 +31,7 @@ int only_one(char *str)
     return (0);
 }
 
-void init_info(char *info[7])
+void init_info(char *info[8])
 {
     info[0] = "NO";
     info[1] = "SO";
@@ -39,7 +39,8 @@ void init_info(char *info[7])
     info[3] = "EA";
     info[4] = "F";
     info[5] = "C";
-    info[6] = NULL;
+    info[6] = "DO";
+    info[7] = NULL;
 }
 
 int     check_line(t_cub *cub, t_map *map, char *line)
@@ -49,22 +50,8 @@ int     check_line(t_cub *cub, t_map *map, char *line)
     {
         if (starts_with(line, map->ids[i]))
         {
-            if (!ft_strcmp(map->ids[i], "F") || !ft_strcmp(map->ids[i], "C")) 
-            {
-                if (!set_info(&map->ids[i], line, cub, 0))
-                {
-                    free(line);
-                    ft_exit("Collooor \n", cub, 1);
-                }
-            }
-            else
-            {
-                if (!set_info(&map->ids[i], line, cub, 1))
-                {
-                    free(line);
-                    ft_exit("Collooor \n", cub, 1);
-                }
-            }
+            if (!set_info(&map->ids[i], line, cub))
+                return (1);
             return (0);
         }
         i++;
