@@ -12,6 +12,7 @@
 # define CUB3D_BONUS_H
 
 # include <stdio.h>
+# include <pthread.h>
 # include <stddef.h>
 # include <string.h>
 # include <stdlib.h>
@@ -37,6 +38,9 @@
 # define HIT_HOR 1
 # define HIT_VER 0
 
+# define FRAME_DURATION 3.0
+
+# define GREEN 0x00FF00B6
 # define BLACK 0x000000FF
 # define WHITE 0xFFFFFFFF
 # define BROWN 0x8B4513FF
@@ -62,8 +66,14 @@ typedef struct s_vect_int
         int y;
 } t_vect_int;
 
-
-
+typedef struct s_colors
+{
+	uint8_t	*pixel;
+	uint8_t	red;
+	uint8_t	green;
+	uint8_t	blue;
+	uint8_t	alpha;
+}	t_colors;
 
 typedef struct s_raycast
 {
@@ -85,6 +95,7 @@ typedef struct s_raycast
 	long		tx;
 	double		offset;
 	double		tex_pos;
+	double		*zBuffer;
 }	t_raycast;
 
 typedef	struct s_dir
@@ -96,7 +107,14 @@ typedef	struct s_dir
 	double		*plane_y;
 }	t_dir;
 
-
+typedef struct s_sprite
+{
+	char			*path;
+	double			x;
+	double			y;
+	double			distance;
+	mlx_texture_t	*text;
+}	t_sprite;
 
 typedef struct s_map
 {
@@ -192,6 +210,76 @@ typedef struct s_minimap
 	t_vector	offset;
 } t_minimap;
 
+typedef struct s_weapon
+{
+	char            *path[51];
+	mlx_texture_t	*tex;
+	mlx_texture_t   *frames[51];
+    int             current_frame;
+    double          frame_timer;
+	int				num_of_frames;
+	int				tex_x;
+	int				d;
+	int				tex_y;
+	uint32_t		color;
+	t_colors		colors;
+}	t_weapon;
+
+typedef struct s_hands
+{
+	int				tr;
+	char            *path;
+	mlx_texture_t	*tex;
+	int				tex_x;
+	int				d;
+	int				tex_y;
+	uint32_t		color;
+	t_colors		colors;
+}	t_hands;
+
+typedef	struct s_move
+{
+	int				tr;
+	char			*path[15];
+	mlx_texture_t	*tex;
+	mlx_texture_t	*frames[15];
+	int				current_frame;
+	double			frame_timer;
+	int				num_of_frames;
+	int				tex_x;
+	int				d;
+	int				tex_y;
+	uint32_t		color;
+	t_colors		colors;
+}	t_move;
+
+typedef struct s_vars
+{
+	double		sprite_x;
+	double		sprite_y;
+	double		inv_matrix;
+	double		transform_x;
+	double		transform_y;
+	int			sprite_screen_x;
+	int			sprite_height;
+	int			draw_start_y;
+	int			draw_end_y;
+	int			sprite_width;
+	int			draw_start_x;
+	int			draw_end_x;
+	int			tex_x;
+	int			d;
+	int			tex_y;
+	uint32_t	color;
+	t_colors	p;
+}	t_vars;
+
+
+typedef struct s_thread
+{
+	pthread_t	th[3];
+	int			*val;
+}	t_thread;
 
 typedef struct s_cub
 {
@@ -212,8 +300,20 @@ typedef struct s_cub
 	t_player		player;
 	t_raycast		raycast;
 	t_dir			direction;
+	t_sprite		sprite;
+	t_vars			vars;
+	t_hands			hands[3];
+	t_weapon		weapon[3];
+	t_move			move;
+	t_thread		thread;
+	int				sp;
 } t_cub;
 
+typedef	struct s_thread_data
+{
+	t_cub	*cub;
+	int		val;
+}	t_thread_data;
 //utils
 
 void    ft_putstr_fd(const char *str, int fd);
@@ -289,6 +389,19 @@ t_doors		*get_last_door(t_doors *doors);
 uint32_t	get_color_fog(uint8_t *pixel, float distance);
 
 void	dda_prep(t_cub *cub);
-
+void	init_sprite_v1(t_cub *cub);
+void	init_path_v1(t_cub *cub, char *path, int count, int j);
+void	init_sptite_v2(t_cub *cub);
+void	init_path_v2(t_cub *cub, char *path, int count);
+void	render_sprites(t_cub *cub);
+void	render_move(t_cub *cub);
+void	update_move_animation(t_cub *cub, double delta_time);
+void	render_hands(t_cub *cub);
+void	render_weapon(t_cub *cub);
+void	update_sprite_animation_v3(t_cub *cub, double delta_time);
+void	draw_crosshair(t_cub *cub);
+char	*ft_itoa(int nb);
+int		ft_len(long nb);
+char	*ft_strjoin_v2(char *s1, char *s2);
 
 #endif

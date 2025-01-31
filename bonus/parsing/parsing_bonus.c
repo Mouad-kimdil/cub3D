@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:39:40 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/10 12:33:48 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/01/31 20:12:09 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int only_map_chars(char *str)
     i = 0;
     while (str[i])
     {
-        if (!str_include("10NSWEPH \t\n", str[i])) // remove the inner loop .
+        if (!str_include("10NSWEPHF \t\n", str[i])) // remove the inner loop .
             return (1);
         i++;
     }

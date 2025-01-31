@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 18:22:42 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/01/31 20:20:28 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,15 +73,14 @@ void    find_player(t_cub *cub)
 		{
 			dir	= cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
-            {
 				set_player_dir(cub, dir, x, y);
-                f = 1;
-                break;
-            }
+            if (dir == 'F')
+			{
+				cub->sprite.x = x + 0.5;
+				cub->sprite.y = y + 0.5;
+			}
 			x++;
 		}
-        if (f)
-            break ;
 		y++;
 	}
 }
@@ -115,8 +114,36 @@ int get_rgb(t_color *color)
     return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
 }
 
+void	*routine(void *arg)
+{
+	t_thread_data	*thread;
+	t_cub			*cub;
+	int				i;
+
+	thread = (t_thread_data *)arg;
+	cub = thread->cub;
+	i = 0;
+	while (i < cub->weapon[thread->val].num_of_frames)
+	{
+		cub->weapon[thread->val].frames[i] = mlx_load_png(cub->weapon[thread->val].path[i]);
+		if (thread->val == 0 && i < 15)
+			cub->move.frames[i] = mlx_load_png(cub->move.path[i]);
+		if (!cub->weapon[thread->val].frames[i])
+		  	ft_error(cub, 1);
+		i++;
+	}
+	if (thread->val == 0)
+		cub->move.tex = cub->move.frames[0];
+	cub->weapon[thread->val].tex = cub->weapon[thread->val].frames[0];
+	cub->hands[thread->val].tex = mlx_load_png(cub->hands[thread->val].path);
+	return (arg);
+}
+
 void load_text(t_cub *cub)
 {
+	int				i;
+	t_thread_data	*thread_data;
+
     cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
     cub->textures.south.png_texture = mlx_load_png(cub->textures.south.path);
     cub->textures.east.png_texture = mlx_load_png(cub->textures.east.path);
@@ -124,9 +151,29 @@ void load_text(t_cub *cub)
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
 	cub->textures.door.png_texture = mlx_load_png(cub->textures.door.path);
+	cub->sprite.text = mlx_load_png(cub->sprite.path);
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->textures.door.png_texture)
-        ft_error(cub, 1);
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->textures.door.png_texture || !cub->sprite.text)
+        	ft_error(cub, 1);
+	i = 0;
+	while (i < 3)
+	{
+		thread_data = malloc(sizeof(t_thread_data));
+		if (!thread_data)
+			exit(EXIT_FAILURE);
+		thread_data->cub = cub;
+		thread_data->val = i;
+		if (pthread_create(&cub->thread.th[i], NULL, routine, thread_data) != 0)
+			exit (EXIT_FAILURE);
+		i++;
+	}
+	i = 0;
+	while (i < 3)
+	{
+		if (pthread_join(cub->thread.th[i], NULL) != 0)
+			exit (EXIT_FAILURE);
+		i++;
+	}
 }
 
 void clean_text(t_cub *cub)
@@ -198,11 +245,12 @@ int main(int ac, char **av)
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);
-    load_text(&cub);
     set_direction(&cub);
     find_player(&cub);
+	init_sprite_v1(&cub);
+	init_sptite_v2(&cub);
+    load_text(&cub);
 	build_doors(&cub);
-	// printf("%zu\n", lst_size(cub.doors));
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
@@ -210,9 +258,6 @@ int main(int ac, char **av)
 	cub.minimap = mlx_new_image(cub.mlx, 200, 200);
 	if (!cub.minimap)
 		ft_error(&cub, 1);
-	// mlx_get_monitor_size(0, &cub.width, &cub.height);
-	// if (WIDTH > cub.width || HEIGHT > cub.height)
-	// 	ft_exit("WIDTH || HEIGHT", &cub, 1);
     cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
 	if (!cub.img)
 		ft_error(&cub, 1);
