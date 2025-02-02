@@ -105,9 +105,7 @@ void	render_hands(t_cub *cub)
                                    (cub->hands[cub->sp - 1].colors.blue << 8) |
                                    cub->hands[cub->sp - 1].colors.alpha;
                     if (!(cub->hands[cub->sp - 1].color == 0x0) && cub->hands[cub->sp - 1].colors.alpha > 0)
-                    {
                         mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].color);
-                    }
                 }
             }
         }
@@ -116,14 +114,14 @@ void	render_hands(t_cub *cub)
 
 void	update_move_animation(t_cub *cub, double delta_time)
 {
-	cub->move.frame_timer += delta_time;
-	if (cub->move.frame_timer >= FRAME_DURATION)
+	cub->move[cub->val].frame_timer += delta_time;
+	if (cub->move[cub->val].frame_timer >= FRAME_DURATION)
 	{
-		cub->move.frame_timer = 0;
-		cub->move.current_frame = (cub->move.current_frame + 1) % cub->move.num_of_frames;
-		cub->move.tex = cub->move.frames[cub->move.current_frame];
-		if ((cub->move.num_of_frames - 1) == cub->move.current_frame)
-			cub->move.tr = 0;
+		cub->move[cub->val].frame_timer = 0;
+		cub->move[cub->val].current_frame = (cub->move[cub->val].current_frame + 1) % cub->move[cub->val].num_of_frames;
+		cub->move[cub->val].tex = cub->move[cub->val].frames[cub->move[cub->val].current_frame];
+		if ((cub->move[cub->val].num_of_frames - 1) == cub->move[cub->val].current_frame)
+			cub->move[cub->val].tr = 0;
 	}
 }
 
@@ -136,29 +134,29 @@ void	render_move(t_cub *cub)
 	update_move_animation(cub, delta_time);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->move.tex_x = (int)((float)x * cub->move.tex->width / WIDTH);
+        cub->move[cub->val].tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->move.tex_y = (int)((float)y * cub->move.tex->height / HEIGHT);
-                if (cub->move.tex_y >= 0 && (uint32_t)cub->move.tex_y < cub->move.tex->height
-                    && cub->move.tex_x >= 0 && (uint32_t)cub->move.tex_x < cub->move.tex->width)
+                cub->move[cub->val].tex_y = (int)((float)y * cub->move[cub->val].tex->height / HEIGHT);
+                if (cub->move[cub->val].tex_y >= 0 && (uint32_t)cub->move[cub->val].tex_y < cub->move[cub->val].tex->height
+                    && cub->move[cub->val].tex_x >= 0 && (uint32_t)cub->move[cub->val].tex_x < cub->move[cub->val].tex->width)
                 {
-                    cub->move.colors.pixel = &cub->move.tex->pixels[
-                        (cub->move.tex_y * cub->move.tex->width + cub->move.tex_x) * 4
+                    cub->move[cub->val].colors.pixel = &cub->move[cub->val].tex->pixels[
+                        (cub->move[cub->val].tex_y * cub->move[cub->val].tex->width + cub->move[cub->val].tex_x) * 4
                     ];
-                    cub->move.colors.red = cub->move.colors.pixel[0];
-                    cub->move.colors.green = cub->move.colors.pixel[1];
-                    cub->move.colors.blue = cub->move.colors.pixel[2];
-                    cub->move.colors.alpha = cub->move.colors.pixel[3];
-					cub->move.color = (cub->move.colors.red << 24) |
-									(cub->move.colors.green << 16) |
-									(cub->move.colors.blue << 8) |
-									cub->move.colors.alpha;
-                    if (!(cub->move.color == 0x0) && cub->move.colors.alpha > 0)
+                    cub->move[cub->val].colors.red = cub->move[cub->val].colors.pixel[0];
+                    cub->move[cub->val].colors.green = cub->move[cub->val].colors.pixel[1];
+                    cub->move[cub->val].colors.blue = cub->move[cub->val].colors.pixel[2];
+                    cub->move[cub->val].colors.alpha = cub->move[cub->val].colors.pixel[3];
+					cub->move[cub->val].color = (cub->move[cub->val].colors.red << 24) |
+									(cub->move[cub->val].colors.green << 16) |
+									(cub->move[cub->val].colors.blue << 8) |
+									cub->move[cub->val].colors.alpha;
+                    if (!(cub->move[cub->val].color == 0x0) && cub->move[cub->val].colors.alpha > 0)
                     {
-                        mlx_put_pixel(cub->img, x, y, cub->move.color);
+                        mlx_put_pixel(cub->img, x, y, cub->move[cub->val].color);
                     }
                 }
             }
@@ -224,7 +222,7 @@ void render_sprites(t_cub *cub)
 		}
 		stripe++;
 	}
-	if (cub->move.tr == 1)
+	if (cub->move[cub->val].tr == 1)
 		render_move(cub);
 	else if (cub->hands[cub->sp - 1].tr == 0)
 		render_hands(cub);
@@ -232,7 +230,7 @@ void render_sprites(t_cub *cub)
 		render_weapon(cub);
 }
 
-void	init_path_v2(t_cub *cub, char *path, int count)
+void	init_path_v2(t_cub *cub, char *path, int count, int j)
 {
 	int		i;
 	char	*temp;
@@ -243,7 +241,7 @@ void	init_path_v2(t_cub *cub, char *path, int count)
 	{
 		temp = ft_itoa(i);
 		temp2 = ft_strjoin_v2(temp, ".png");
-		cub->move.path[i - 1] = ft_strjoin_v2(path, temp2);
+		cub->move[j].path[i - 1] = ft_strjoin_v2(path, temp2);
 		free(temp);
 		free(temp2);
 		i++;
@@ -253,11 +251,23 @@ void	init_path_v2(t_cub *cub, char *path, int count)
 void	init_sptite_v2(t_cub *cub)
 {
 	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
-	cub->move.tr = 0;
-	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 15);
-	cub->move.current_frame = 0;
-	cub->move.frame_timer = 0;
-	cub->move.num_of_frames = 15;
+	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
+	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 15, 0);
+	cub->move[0].current_frame = 0;
+	cub->move[0].frame_timer = 0;
+	cub->move[0].num_of_frames = 15;
+	cub->move[0].tr = 0;
+	cub->val = -1;
+	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 11, 1);
+	cub->move[1].current_frame = 0;
+	cub->move[1].frame_timer = 0;
+	cub->move[1].num_of_frames = 11;
+	cub->move[1].tr = 0;
+	init_path_v2(cub, "assets/textures/vandal_move1/vandal_move1_", 15, 2);
+	cub->move[2].current_frame = 0;
+	cub->move[2].frame_timer = 0;
+	cub->move[2].num_of_frames = 15;
+	cub->move[2].tr = 0;
 }
 
 void	init_path_v1(t_cub *cub, char *path, int count, int j)

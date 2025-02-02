@@ -261,15 +261,46 @@ void draw_minimap(t_cub *cub)
     draw_circle_border(cub->minimap, cub->mmap.center.x, cub->mmap.center.y, cub->mmap.radius, BLACK);
 }
 
+void	loading_screen(t_cub *cub)
+{
+	for (int x = 0; x < WIDTH; x++)
+	{
+		cub->game.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
+		for (int y = 0; y < HEIGHT; y++)
+		{
+			cub->game.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
+			if (cub->game.tex_y >= 0 && (uint32_t)cub->game.tex_y < cub->game.tex->height
+				&& cub->game.tex_x >= 0 && (uint32_t)cub->game.tex_x < cub->game.tex->width)
+			{
+				cub->game.colors.pixel = &cub->game.tex->pixels[(cub->game.tex_y * cub->game.tex->width + cub->game.tex_x) * 4];
+				cub->game.colors.red = cub->game.colors.pixel[0];
+				cub->game.colors.green = cub->game.colors.pixel[1];
+				cub->game.colors.blue = cub->game.colors.pixel[2];
+				cub->game.colors.alpha = cub->game.colors.pixel[3];
+				cub->game.color = ((cub->game.colors.red << 24) | (cub->game.colors.green << 16)
+							| (cub->game.colors.blue << 8) | (cub->game.colors.alpha));
+				if (cub->game.colors.alpha > 0)
+					mlx_put_pixel(cub->img, x, y, cub->game.color);
+			}
+		}
+	}
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
 	cub = (t_cub *)param;
 	raycast(cub);
-	render_sprites(cub);
-	draw_crosshair(cub);
-	// ft_memset(cub->minimap->pixels, 100, sizeof(uint32_t) * (200 * 200));
 	draw_minimap(cub);
+	pthread_mutex_lock(&cub->game.load_mutex);
+	if (cub->game.loading_complete == STATE_LOADING)
+		loading_screen(cub);
+	else
+	{
+		render_sprites(cub);
+		draw_crosshair(cub);
+	}
+	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
@@ -290,31 +321,54 @@ void	hooks(void *param)
 			last->state = CLOSING;
 	}
 	update_door(last, cub);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-		move_player_up_down(cub, 1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-		move_player_up_down(cub, -1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-		move_left_and_right(cub, -1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-		move_left_and_right(cub, 1);
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
-		rotate(cub, cub->player.rot_speed);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
-		rotate(cub, -cub->player.rot_speed);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_1))
+	pthread_mutex_lock(&cub->game.load_mutex);
+	if (cub->game.loading_complete == STATE_RUNNING)
 	{
-		if (cub->sp != 1)
-			cub->move.tr = 1;
-		cub->sp = 1;
+
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
+			move_player_up_down(cub, 1);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
+			move_player_up_down(cub, -1);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
+			move_left_and_right(cub, -1);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
+			move_left_and_right(cub, 1);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
+			rotate(cub, cub->player.rot_speed);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
+			rotate(cub, -cub->player.rot_speed);
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_1))
+		{
+			if (cub->sp != 1)
+			{
+				cub->val = 0;
+				cub->move[0].tr = 1;
+			}
+			cub->sp = 1;
+		}
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_2))
+		{
+			if (cub->sp != 2)
+			{
+				cub->val = 1;
+				cub->move[1].tr = 1;
+			}
+			cub->sp = 2;
+		}
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_3))
+		{
+			if (cub->sp != 3)
+			{
+				cub->val = 2;
+				cub->move[2].tr = 1;
+			}
+			cub->sp = 3;
+		}
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
+			cub->hands[cub->sp - 1].tr = 1;
+		handle_mouse(cub);
 	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_2))
-		cub->sp = 2;
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_3))
-		cub->sp = 3;
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
-		cub->hands[cub->sp - 1].tr = 1;
-    handle_mouse(cub);
+	pthread_mutex_unlock(&cub->game.load_mutex);
 	t_doors *current = cub->doors;
 	while (current)
 	{

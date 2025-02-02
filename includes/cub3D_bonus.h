@@ -47,6 +47,12 @@
 # define BLUE 0x6495EDFF
 # define GRAY 0x999999FF
 
+typedef	enum e_game_state
+{
+	STATE_LOADING,
+	STATE_RUNNING,
+}	t_game_state;
+
 typedef struct s_color
 {
     int r;
@@ -272,12 +278,20 @@ typedef struct s_vars
 	t_colors	p;
 }	t_vars;
 
-
-typedef struct s_thread
+typedef	struct s_game
 {
-	pthread_t	th[3];
-	int			*val;
-}	t_thread;
+	pthread_t		thread;
+	mlx_image_t		*img;
+	char			*path;
+	mlx_texture_t	*tex;
+	pthread_mutex_t	load_mutex;
+	int				loading_complete;
+	int				tex_x;
+	int				d;
+	int				tex_y;
+	uint32_t		color;
+	t_colors		colors;
+}	t_game;
 
 typedef struct s_cub
 {
@@ -286,8 +300,6 @@ typedef struct s_cub
 	mlx_image_t		*minimap;
 	t_textures		textures;
 	t_minimap 		mmap;
-	// int				width;
-	// int				height;
 	t_map			map;
 	t_doors			*doors;
 	char			*doors_path[6];
@@ -302,16 +314,12 @@ typedef struct s_cub
 	t_vars			vars;
 	t_hands			hands[3];
 	t_weapon		weapon[3];
-	t_move			move;
-	t_thread		thread;
+	t_move			move[3];
+	t_game			game;
 	int				sp;
+	int				val;
 } t_cub;
 
-typedef	struct s_thread_data
-{
-	t_cub	*cub;
-	int		val;
-}	t_thread_data;
 //utils
 
 void    ft_putstr_fd(const char *str, int fd);
@@ -390,7 +398,7 @@ void	dda_prep(t_cub *cub);
 void	init_sprite_v1(t_cub *cub);
 void	init_path_v1(t_cub *cub, char *path, int count, int j);
 void	init_sptite_v2(t_cub *cub);
-void	init_path_v2(t_cub *cub, char *path, int count);
+void	init_path_v2(t_cub *cub, char *path, int count, int j);
 void	render_sprites(t_cub *cub);
 void	render_move(t_cub *cub);
 void	update_move_animation(t_cub *cub, double delta_time);

@@ -60,10 +60,8 @@ void    find_player(t_cub *cub)
 	int		x;
 	int		y;
 	char	dir;
-    int     f;
 
 	y = 0;
-    f = 0;
     cub->player.move_speed = 0.1;
     cub->player.rot_speed = 0.1;
 	while (cub->map.map[y])
@@ -114,82 +112,110 @@ int get_rgb(t_color *color)
     return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
 }
 
-void	*routine(void *arg)
+void	load_essential(t_cub *cub)
 {
-	t_thread_data	*thread;
-	t_cub			*cub;
-	int				i;
-
-	thread = (t_thread_data *)arg;
-	cub = thread->cub;
-	i = 0;
-	while (i < cub->weapon[thread->val].num_of_frames)
-	{
-		cub->weapon[thread->val].frames[i] = mlx_load_png(cub->weapon[thread->val].path[i]);
-		if (thread->val == 0 && i < 15)
-			cub->move.frames[i] = mlx_load_png(cub->move.path[i]);
-		if (!cub->weapon[thread->val].frames[i])
-		  	ft_error(cub, 1);
-		i++;
-	}
-	if (thread->val == 0)
-		cub->move.tex = cub->move.frames[0];
-	cub->weapon[thread->val].tex = cub->weapon[thread->val].frames[0];
-	cub->hands[thread->val].tex = mlx_load_png(cub->hands[thread->val].path);
-	return (arg);
-}
-
-void load_text(t_cub *cub)
-{
-	int				i;
-	t_thread_data	*thread_data;
-
-    cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
+	cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
     cub->textures.south.png_texture = mlx_load_png(cub->textures.south.path);
     cub->textures.east.png_texture = mlx_load_png(cub->textures.east.path);
     cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
 	cub->sprite.text = mlx_load_png(cub->sprite.path);
+	cub->game.tex = mlx_load_png(cub->game.path);
+	cub->hands[0].tex = mlx_load_png(cub->hands[0].path);
+	cub->hands[1].tex = mlx_load_png(cub->hands[1].path);
+	cub->hands[2].tex = mlx_load_png(cub->hands[2].path);
+	for (int i = 0; i < 3; i++)
+	{
+		if (!cub->hands[i].tex)
+			ft_error(cub, 1);
+	}
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->sprite.text)
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->sprite.text || !cub->game.tex)
         	ft_error(cub, 1);
-	i = 0;
-	while (i < 3)
+}
+
+void	*routine(void *arg)
+{
+	t_cub	*cub;
+	int		i;
+	int		j;
+
+	cub = (t_cub *)arg;
+	i = -1;
+	while (++i < 3)
 	{
-		thread_data = malloc(sizeof(t_thread_data));
-		if (!thread_data)
-			exit(EXIT_FAILURE);
-		thread_data->cub = cub;
-		thread_data->val = i;
-		if (pthread_create(&cub->thread.th[i], NULL, routine, thread_data) != 0)
-			exit (EXIT_FAILURE);
-		i++;
+		j = -1;
+		while (++j < cub->weapon[i].num_of_frames)
+		{
+			cub->weapon[i].frames[j] = mlx_load_png(cub->weapon[i].path[j]);
+			if (!cub->weapon[i].frames[j])
+				ft_error(cub, 1);
+		}
+		cub->weapon[i].tex = cub->weapon[i].frames[0];
+		j = 0;
+		while (j < cub->move[i].num_of_frames)
+		{
+			cub->move[i].frames[j] = mlx_load_png(cub->move[i].path[j]);
+			if (!cub->move[i].frames[j])
+				ft_error(cub, 1);
+			j++;
+		}
+		cub->move[i].tex = cub->move[i].frames[0];
 	}
-	i = 0;
-	while (i < 3)
-	{
-		if (pthread_join(cub->thread.th[i], NULL) != 0)
-			exit (EXIT_FAILURE);
-		i++;
-	}
+	pthread_mutex_lock(&cub->game.load_mutex);
+	cub->game.loading_complete = 1;
+	pthread_mutex_unlock(&cub->game.load_mutex);
+	return (NULL);
+}
+
+void	load_background(t_cub *cub)
+{
+	if (pthread_create(&cub->game.thread, NULL, routine, cub) != 0)
+		ft_error(cub, 1);
+	pthread_detach(cub->game.thread);
+}
+
+void load_text(t_cub *cub)
+{
+	pthread_mutex_init(&cub->game.load_mutex, NULL);
+	cub->game.loading_complete = 0;
+	load_essential(cub);
+	load_background(cub);
 }
 
 void clean_text(t_cub *cub)
 {
+	int	i;
+	int	j;
+
     mlx_delete_texture(cub->textures.east.png_texture);
     mlx_delete_texture(cub->textures.west.png_texture);
     mlx_delete_texture(cub->textures.north.png_texture);
     mlx_delete_texture(cub->textures.south.png_texture);
+	mlx_delete_texture(cub->sprite.text);
+	free(cub->sprite.path);
+	i = 0;
+	j = 0;
+	while (j < 3)
+	{
+		while (i < cub->weapon[j].num_of_frames)
+		{
+			mlx_delete_texture(cub->weapon[j].frames[i]);
+			free(cub->weapon[j].path[i]);
+			i++;
+		}
+		mlx_delete_texture(cub->hands[j].tex);
+		free(cub->hands[j].path);
+		j++;
+	}
 }
-
 
 void set_doors_path(t_cub *cub)
 {
 	cub->hidden_door_path[0] = "assets/doors/door-close.png";
 	cub->hidden_door_path[1] = "assets/doors/door-open.png";
 	cub->hidden_door_path[2] = NULL;
-	// 
 	cub->doors_path[0] = "assets/doors/bigdoor2.png";
 	cub->doors_path[1] = "assets/doors/bigdoor3.png";
 	cub->doors_path[2] = "assets/doors/bigdoor3.png";
