@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/01/31 20:27:14 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/03 14:03:17 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,29 +50,29 @@ void	render_weapon(t_cub *cub)
 	update_sprite_animation_v3(cub, delta_time);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->weapon[cub->sp - 1].tex_x = (int)((float)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
+        cub->weapon[cub->sp - 1].element.tex_x = (int)((float)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->weapon[cub->sp - 1].tex_y = (int)((float)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
-                if (cub->weapon[cub->sp - 1].tex_y >= 0 && (uint32_t)cub->weapon[cub->sp - 1].tex_y < cub->weapon[cub->sp - 1].tex->height
-                    && cub->weapon[cub->sp - 1].tex_x >= 0 && (uint32_t)cub->weapon[cub->sp - 1].tex_x < cub->weapon[cub->sp - 1].tex->width)
+                cub->weapon[cub->sp - 1].element.tex_y = (int)((float)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
+                if (cub->weapon[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_y < cub->weapon[cub->sp - 1].tex->height
+                    && cub->weapon[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_x < cub->weapon[cub->sp - 1].tex->width)
                 {
-                    cub->weapon[cub->sp - 1].colors.pixel = &cub->weapon[cub->sp - 1].tex->pixels[
-                        (cub->weapon[cub->sp - 1].tex_y * cub->weapon[cub->sp - 1].tex->width + cub->weapon[cub->sp - 1].tex_x) * 4
+                    cub->weapon[cub->sp - 1].element.colors.pixel = &cub->weapon[cub->sp - 1].tex->pixels[
+                        (cub->weapon[cub->sp - 1].element.tex_y * cub->weapon[cub->sp - 1].tex->width + cub->weapon[cub->sp - 1].element.tex_x) * 4
                     ];
-                    cub->weapon[cub->sp - 1].colors.red = cub->weapon[cub->sp - 1].colors.pixel[0];
-                    cub->weapon[cub->sp - 1].colors.green = cub->weapon[cub->sp - 1].colors.pixel[1];
-                    cub->weapon[cub->sp - 1].colors.blue = cub->weapon[cub->sp - 1].colors.pixel[2];
-                    cub->weapon[cub->sp - 1].colors.alpha = cub->weapon[cub->sp - 1].colors.pixel[3];
-					cub->weapon[cub->sp - 1].color = (cub->weapon[cub->sp - 1].colors.red << 24) |
-									(cub->weapon[cub->sp - 1].colors.green << 16) |
-									(cub->weapon[cub->sp - 1].colors.blue << 8) |
-									cub->weapon[cub->sp - 1].colors.alpha;
-                    if (!(cub->weapon[cub->sp - 1].color == 0x0) && cub->weapon[cub->sp - 1].colors.alpha > 0)
+                    cub->weapon[cub->sp - 1].element.colors.red = cub->weapon[cub->sp - 1].element.colors.pixel[0];
+                    cub->weapon[cub->sp - 1].element.colors.green = cub->weapon[cub->sp - 1].element.colors.pixel[1];
+                    cub->weapon[cub->sp - 1].element.colors.blue = cub->weapon[cub->sp - 1].element.colors.pixel[2];
+                    cub->weapon[cub->sp - 1].element.colors.alpha = cub->weapon[cub->sp - 1].element.colors.pixel[3];
+					cub->weapon[cub->sp - 1].element.color = (cub->weapon[cub->sp - 1].element.colors.red << 24) |
+									(cub->weapon[cub->sp - 1].element.colors.green << 16) |
+									(cub->weapon[cub->sp - 1].element.colors.blue << 8) |
+									cub->weapon[cub->sp - 1].element.colors.alpha;
+                    if (!(cub->weapon[cub->sp - 1].element.color == 0x0) && cub->weapon[cub->sp - 1].element.colors.alpha > 0)
                     {
-                        mlx_put_pixel(cub->img, x, y, cub->weapon[cub->sp - 1].color);
+                        mlx_put_pixel(cub->img, x, y, cub->weapon[cub->sp - 1].element.color);
                     }
                 }
             }
@@ -84,28 +84,28 @@ void	render_hands(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->hands[cub->sp - 1].tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
+        cub->hands[cub->sp - 1].element.tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->hands[cub->sp - 1].tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
-                if (cub->hands[cub->sp - 1].tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].tex_y < cub->hands[cub->sp - 1].tex->height
-                    && cub->hands[cub->sp - 1].tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].tex_x < cub->hands[cub->sp - 1].tex->width)
+                cub->hands[cub->sp - 1].element.tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
+                if (cub->hands[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_y < cub->hands[cub->sp - 1].tex->height
+                    && cub->hands[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_x < cub->hands[cub->sp - 1].tex->width)
                 {
-                    cub->hands[cub->sp - 1].colors.pixel = &cub->hands[cub->sp - 1].tex->pixels[
-                        (cub->hands[cub->sp - 1].tex_y * cub->hands[cub->sp - 1].tex->width + cub->hands[cub->sp - 1].tex_x) * 4
+                    cub->hands[cub->sp - 1].element.colors.pixel = &cub->hands[cub->sp - 1].tex->pixels[
+                        (cub->hands[cub->sp - 1].element.tex_y * cub->hands[cub->sp - 1].tex->width + cub->hands[cub->sp - 1].element.tex_x) * 4
                     ];
-                    cub->hands[cub->sp - 1].colors.red = cub->hands[cub->sp - 1].colors.pixel[0];
-                    cub->hands[cub->sp - 1].colors.green = cub->hands[cub->sp - 1].colors.pixel[1];
-                    cub->hands[cub->sp - 1].colors.blue = cub->hands[cub->sp - 1].colors.pixel[2];
-                    cub->hands[cub->sp - 1].colors.alpha = cub->hands[cub->sp - 1].colors.pixel[3];
-                    cub->hands[cub->sp - 1].color = (cub->hands[cub->sp - 1].colors.red << 24) |
-                                   (cub->hands[cub->sp - 1].colors.green << 16) |
-                                   (cub->hands[cub->sp - 1].colors.blue << 8) |
-                                   cub->hands[cub->sp - 1].colors.alpha;
-                    if (!(cub->hands[cub->sp - 1].color == 0x0) && cub->hands[cub->sp - 1].colors.alpha > 0)
-                        mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].color);
+                    cub->hands[cub->sp - 1].element.colors.red = cub->hands[cub->sp - 1].element.colors.pixel[0];
+                    cub->hands[cub->sp - 1].element.colors.green = cub->hands[cub->sp - 1].element.colors.pixel[1];
+                    cub->hands[cub->sp - 1].element.colors.blue = cub->hands[cub->sp - 1].element.colors.pixel[2];
+                    cub->hands[cub->sp - 1].element.colors.alpha = cub->hands[cub->sp - 1].element.colors.pixel[3];
+                    cub->hands[cub->sp - 1].element.color = (cub->hands[cub->sp - 1].element.colors.red << 24) |
+                                   (cub->hands[cub->sp - 1].element.colors.green << 16) |
+                                   (cub->hands[cub->sp - 1].element.colors.blue << 8) |
+                                   cub->hands[cub->sp - 1].element.colors.alpha;
+                    if (!(cub->hands[cub->sp - 1].element.color == 0x0) && cub->hands[cub->sp - 1].element.colors.alpha > 0)
+                        mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].element.color);
                 }
             }
         }
@@ -134,30 +134,28 @@ void	render_move(t_cub *cub)
 	update_move_animation(cub, delta_time);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->move[cub->val].tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
+        cub->move[cub->val].element.tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->move[cub->val].tex_y = (int)((float)y * cub->move[cub->val].tex->height / HEIGHT);
-                if (cub->move[cub->val].tex_y >= 0 && (uint32_t)cub->move[cub->val].tex_y < cub->move[cub->val].tex->height
-                    && cub->move[cub->val].tex_x >= 0 && (uint32_t)cub->move[cub->val].tex_x < cub->move[cub->val].tex->width)
+                cub->move[cub->val].element.tex_y = (int)((float)y * cub->move[cub->val].tex->height / HEIGHT);
+                if (cub->move[cub->val].element.tex_y >= 0 && (uint32_t)cub->move[cub->val].element.tex_y < cub->move[cub->val].tex->height
+                    && cub->move[cub->val].element.tex_x >= 0 && (uint32_t)cub->move[cub->val].element.tex_x < cub->move[cub->val].tex->width)
                 {
-                    cub->move[cub->val].colors.pixel = &cub->move[cub->val].tex->pixels[
-                        (cub->move[cub->val].tex_y * cub->move[cub->val].tex->width + cub->move[cub->val].tex_x) * 4
+                    cub->move[cub->val].element.colors.pixel = &cub->move[cub->val].tex->pixels[
+                        (cub->move[cub->val].element.tex_y * cub->move[cub->val].tex->width + cub->move[cub->val].element.tex_x) * 4
                     ];
-                    cub->move[cub->val].colors.red = cub->move[cub->val].colors.pixel[0];
-                    cub->move[cub->val].colors.green = cub->move[cub->val].colors.pixel[1];
-                    cub->move[cub->val].colors.blue = cub->move[cub->val].colors.pixel[2];
-                    cub->move[cub->val].colors.alpha = cub->move[cub->val].colors.pixel[3];
-					cub->move[cub->val].color = (cub->move[cub->val].colors.red << 24) |
-									(cub->move[cub->val].colors.green << 16) |
-									(cub->move[cub->val].colors.blue << 8) |
-									cub->move[cub->val].colors.alpha;
-                    if (!(cub->move[cub->val].color == 0x0) && cub->move[cub->val].colors.alpha > 0)
-                    {
-                        mlx_put_pixel(cub->img, x, y, cub->move[cub->val].color);
-                    }
+                    cub->move[cub->val].element.colors.red = cub->move[cub->val].element.colors.pixel[0];
+                    cub->move[cub->val].element.colors.green = cub->move[cub->val].element.colors.pixel[1];
+                    cub->move[cub->val].element.colors.blue = cub->move[cub->val].element.colors.pixel[2];
+                    cub->move[cub->val].element.colors.alpha = cub->move[cub->val].element.colors.pixel[3];
+					cub->move[cub->val].element.color = (cub->move[cub->val].element.colors.red << 24) |
+									(cub->move[cub->val].element.colors.green << 16) |
+									(cub->move[cub->val].element.colors.blue << 8) |
+									cub->move[cub->val].element.colors.alpha;
+                    if (!(cub->move[cub->val].element.color == 0x0) && cub->move[cub->val].element.colors.alpha > 0)
+                        mlx_put_pixel(cub->img, x, y, cub->move[cub->val].element.color);
                 }
             }
         }
@@ -192,29 +190,29 @@ void render_sprites(t_cub *cub)
 	stripe = cub->vars.draw_start_x;
 	while (stripe < cub->vars.draw_end_x)
 	{
-		cub->vars.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
+		cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
 		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
 		{
 			y = cub->vars.draw_start_y;
 			while (y < cub->vars.draw_end_y)
 			{
-				cub->vars.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
-				cub->vars.tex_y = ((cub->vars.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
-				if (cub->vars.tex_y < 0)
-					cub->vars.tex_y += cub->sprite.text->height;
-				if (cub->vars.tex_y >= 0 && (uint32_t)cub->vars.tex_y < cub->sprite.text->height
-					&& cub->vars.tex_x >= 0 && (uint32_t)cub->vars.tex_x < cub->sprite.text->width)
+				cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
+				cub->vars.element.tex_y = ((cub->vars.element.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
+				if (cub->vars.element.tex_y < 0)
+					cub->vars.element.tex_y += cub->sprite.text->height;
+				if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < cub->sprite.text->height
+					&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < cub->sprite.text->width)
 				{
-					cub->vars.p.pixel = &cub->sprite.text->pixels[(cub->vars.tex_y * cub->sprite.text->width + cub->vars.tex_x) * 4];
-					cub->vars.p.red = cub->vars.p.pixel[0];
-					cub->vars.p.green = cub->vars.p.pixel[1];
-					cub->vars.p.blue = cub->vars.p.pixel[2];
-					cub->vars.p.alpha = cub->vars.p.pixel[3];
-					if (!(cub->vars.p.green >= 200) || cub->vars.p.alpha == 0)
+					cub->vars.element.colors.pixel = &cub->sprite.text->pixels[(cub->vars.element.tex_y * cub->sprite.text->width + cub->vars.element.tex_x) * 4];
+					cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
+					cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
+					cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
+					cub->vars.element.colors.alpha = cub->vars.element.colors.pixel[3];
+					if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
 					{
                         double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
-                        cub->vars.color = get_color_fog(cub->vars.p.pixel, d);
-						mlx_put_pixel(cub->img, stripe, y, cub->vars.color);
+                        cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
+						mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
 					}
 				}
 				y++;

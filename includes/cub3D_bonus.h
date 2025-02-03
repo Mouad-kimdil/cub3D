@@ -214,83 +214,72 @@ typedef struct s_minimap
 	t_vector	offset;
 } t_minimap;
 
-typedef struct s_weapon
+typedef struct s_texture_element
 {
-	char            *path[51];
-	mlx_texture_t	*tex;
-	mlx_texture_t   *frames[51];
-    int             current_frame;
-    double          frame_timer;
-	int				num_of_frames;
 	int				tex_x;
 	int				d;
 	int				tex_y;
 	uint32_t		color;
 	t_colors		colors;
+}	t_texture_element;
+
+typedef struct s_weapon
+{
+	char            	*path[51];
+	mlx_texture_t		*tex;
+	mlx_texture_t   	*frames[51];
+    int             	current_frame;
+    double          	frame_timer;
+	int					num_of_frames;
+	t_texture_element	element;
 }	t_weapon;
 
 typedef struct s_hands
 {
-	int				tr;
-	char            *path;
-	mlx_texture_t	*tex;
-	int				tex_x;
-	int				d;
-	int				tex_y;
-	uint32_t		color;
-	t_colors		colors;
+	int					tr;
+	char            	*path;
+	mlx_texture_t		*tex;
+	t_texture_element	element;
 }	t_hands;
 
 typedef	struct s_move
 {
-	int				tr;
-	char			*path[15];
-	mlx_texture_t	*tex;
-	mlx_texture_t	*frames[15];
-	int				current_frame;
-	double			frame_timer;
-	int				num_of_frames;
-	int				tex_x;
-	int				d;
-	int				tex_y;
-	uint32_t		color;
-	t_colors		colors;
+	int					tr;
+	char				*path[15];
+	mlx_texture_t		*tex;
+	mlx_texture_t		*frames[15];
+	int					current_frame;
+	double				frame_timer;
+	int					num_of_frames;
+	t_texture_element	element;
 }	t_move;
 
 typedef struct s_vars
 {
-	double		sprite_x;
-	double		sprite_y;
-	double		inv_matrix;
-	double		transform_x;
-	double		transform_y;
-	int			sprite_screen_x;
-	int			sprite_height;
-	int			draw_start_y;
-	int			draw_end_y;
-	int			sprite_width;
-	int			draw_start_x;
-	int			draw_end_x;
-	int			tex_x;
-	int			d;
-	int			tex_y;
-	uint32_t	color;
-	t_colors	p;
+	double				sprite_x;
+	double				sprite_y;
+	double				inv_matrix;
+	double				transform_x;
+	double				transform_y;
+	int					sprite_screen_x;
+	int					sprite_height;
+	int					draw_start_y;
+	int					draw_end_y;
+	int					sprite_width;
+	int					draw_start_x;
+	int					draw_end_x;
+	t_texture_element	element;
 }	t_vars;
 
 typedef	struct s_game
 {
-	pthread_t		thread;
-	mlx_image_t		*img;
-	char			*path;
-	mlx_texture_t	*tex;
-	pthread_mutex_t	load_mutex;
-	int				loading_complete;
-	int				tex_x;
-	int				d;
-	int				tex_y;
-	uint32_t		color;
-	t_colors		colors;
+	pthread_t			thread;
+	mlx_image_t			*img;
+	char				*path;
+	mlx_texture_t		*tex;
+	pthread_mutex_t		load_mutex;
+	int					loading_complete;
+	t_texture_element	element;
 }	t_game;
 
 typedef struct s_cub

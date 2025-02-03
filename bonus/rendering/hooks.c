@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:20:50 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/03 14:04:02 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -265,22 +265,22 @@ void	loading_screen(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
 	{
-		cub->game.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
+		cub->game.element.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
 		for (int y = 0; y < HEIGHT; y++)
 		{
-			cub->game.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
-			if (cub->game.tex_y >= 0 && (uint32_t)cub->game.tex_y < cub->game.tex->height
-				&& cub->game.tex_x >= 0 && (uint32_t)cub->game.tex_x < cub->game.tex->width)
+			cub->game.element.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
+			if (cub->game.element.tex_y >= 0 && (uint32_t)cub->game.element.tex_y < cub->game.tex->height
+				&& cub->game.element.tex_x >= 0 && (uint32_t)cub->game.element.tex_x < cub->game.tex->width)
 			{
-				cub->game.colors.pixel = &cub->game.tex->pixels[(cub->game.tex_y * cub->game.tex->width + cub->game.tex_x) * 4];
-				cub->game.colors.red = cub->game.colors.pixel[0];
-				cub->game.colors.green = cub->game.colors.pixel[1];
-				cub->game.colors.blue = cub->game.colors.pixel[2];
-				cub->game.colors.alpha = cub->game.colors.pixel[3];
-				cub->game.color = ((cub->game.colors.red << 24) | (cub->game.colors.green << 16)
-							| (cub->game.colors.blue << 8) | (cub->game.colors.alpha));
-				if (cub->game.colors.alpha > 0)
-					mlx_put_pixel(cub->img, x, y, cub->game.color);
+				cub->game.element.colors.pixel = &cub->game.tex->pixels[(cub->game.element.tex_y * cub->game.tex->width + cub->game.element.tex_x) * 4];
+				cub->game.element.colors.red = cub->game.element.colors.pixel[0];
+				cub->game.element.colors.green = cub->game.element.colors.pixel[1];
+				cub->game.element.colors.blue = cub->game.element.colors.pixel[2];
+				cub->game.element.colors.alpha = cub->game.element.colors.pixel[3];
+				cub->game.element.color = ((cub->game.element.colors.red << 24) | (cub->game.element.colors.green << 16)
+							| (cub->game.element.colors.blue << 8) | (cub->game.element.colors.alpha));
+				if (cub->game.element.colors.alpha > 0)
+					mlx_put_pixel(cub->img, x, y, cub->game.element.color);
 			}
 		}
 	}
