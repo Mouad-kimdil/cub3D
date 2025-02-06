@@ -263,9 +263,9 @@ typedef struct s_hands
 typedef	struct s_move
 {
 	int					tr;
-	char				*path[37];
+	char				*path[35];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[37];
+	mlx_texture_t		*frames[35];
 	int					current_frame;
 	double				frame_timer;
 	int					num_of_frames;

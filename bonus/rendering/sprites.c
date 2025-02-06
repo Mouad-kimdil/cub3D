@@ -308,10 +308,10 @@ void	init_sptite_v2(t_cub *cub)
 	cub->move[0].num_of_frames = 35;
 	cub->move[0].tr = 0;
 	cub->val = -1;
-	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 37, 1);
+	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 17, 1);
 	cub->move[1].current_frame = 0;
 	cub->move[1].frame_timer = 0;
-	cub->move[1].num_of_frames = 37;
+	cub->move[1].num_of_frames = 17;
 	cub->move[1].tr = 0;
 	init_path_v2(cub, "assets/textures/vandal_move1/vandal_move1_", 15, 2);
 	cub->move[2].current_frame = 0;
