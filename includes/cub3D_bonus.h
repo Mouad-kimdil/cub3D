@@ -240,6 +240,18 @@ typedef struct s_weapon
 	t_texture_element	element;
 }	t_weapon;
 
+typedef struct s_shot
+{
+	int					check;
+	char				*path[37];
+	mlx_texture_t		*tex;
+	mlx_texture_t		*frames[37];
+	int					current_frame;
+	double				frame_timer;
+	int					num_of_frames;
+	t_texture_element	element;
+}	t_shot;
+
 typedef struct s_hands
 {
 	int					tr;
@@ -310,6 +322,7 @@ typedef struct s_cub
 	t_hands			hands[3];
 	t_weapon		weapon[3];
 	t_move			move[3];
+	t_shot			shot;
 	t_game			game;
 	int				sp;
 	int				val;
@@ -405,5 +418,8 @@ void	draw_crosshair(t_cub *cub);
 char	*ft_itoa(int nb);
 int		ft_len(long nb);
 char	*ft_strjoin_v2(char *s1, char *s2);
+
+void	init_sprite_v3(t_cub *cub);
+void	init_path_v3(t_cub *cub, char *path, int count);
 
 #endif

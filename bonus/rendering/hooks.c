@@ -382,6 +382,8 @@ void	hooks(void *param)
 				cub->check = 0;
 			}
 		}
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_SPACE))
+			cub->shot.check = 1;
 		handle_mouse(cub);
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);

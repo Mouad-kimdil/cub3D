@@ -125,6 +125,56 @@ void	update_move_animation(t_cub *cub, double delta_time)
 	}
 }
 
+void	update_move_animation_v4(t_cub *cub, double delta_time)
+{
+	cub->shot.frame_timer += delta_time;
+	if (cub->shot.frame_timer >= FRAME_DURATION)
+	{
+		cub->shot.frame_timer = 0;
+		cub->shot.current_frame = (cub->shot.current_frame + 1) % cub->shot.num_of_frames;
+		cub->shot.tex = cub->shot.frames[cub->shot.current_frame];
+		if ((cub->shot.num_of_frames - 1) == cub->shot.current_frame)
+			cub->shot.check = 0;
+	}
+}
+
+void	render_shot(t_cub *cub)
+{
+	double	last_time = 0;
+	double	current_time = mlx_get_time();
+	double	delta_time = current_time - last_time;
+	last_time = current_time;
+	update_move_animation_v4(cub, delta_time);
+	for (int x = 0; x < WIDTH; x++)
+    {
+        cub->shot.element.tex_x = (int)((float)x * cub->shot.tex->width / WIDTH);
+        if (x > 0 && x < WIDTH)
+        {
+            for (int y = 0; y < HEIGHT; y++)
+            {
+                cub->shot.element.tex_y = (int)((float)y * cub->shot.tex->height / HEIGHT);
+                if (cub->shot.element.tex_y >= 0 && (uint32_t)cub->shot.element.tex_y < cub->shot.tex->height
+                    && cub->shot.element.tex_x >= 0 && (uint32_t)cub->shot.element.tex_x < cub->shot.tex->width)
+                {
+                    cub->shot.element.colors.pixel = &cub->shot.tex->pixels[
+                        (cub->shot.element.tex_y * cub->shot.tex->width + cub->shot.element.tex_x) * 4
+                    ];
+                    cub->shot.element.colors.red = cub->shot.element.colors.pixel[0];
+                    cub->shot.element.colors.green = cub->shot.element.colors.pixel[1];
+                    cub->shot.element.colors.blue = cub->shot.element.colors.pixel[2];
+                    cub->shot.element.colors.alpha = cub->shot.element.colors.pixel[3];
+					cub->shot.element.color = (cub->shot.element.colors.red << 24) |
+									(cub->shot.element.colors.green << 16) |
+									(cub->shot.element.colors.blue << 8) |
+									cub->shot.element.colors.alpha;
+                    if (!(cub->shot.element.color == 0x0) && cub->shot.element.colors.alpha > 10)
+                        mlx_put_pixel(cub->img, x, y, cub->shot.element.color);
+                }
+            }
+        }
+    }
+}
+
 void	render_move(t_cub *cub)
 {
 	double	last_time = 0;
@@ -220,7 +270,9 @@ void render_sprites(t_cub *cub)
 		}
 		stripe++;
 	}
-	if (cub->move[cub->val].tr == 1)
+	if (cub->shot.check == 1)
+		render_shot(cub);
+	else if (cub->move[cub->val].tr == 1)
 		render_move(cub);
 	else if (cub->hands[cub->sp - 1].tr == 0)
 		render_hands(cub);
@@ -285,6 +337,33 @@ void	init_path_v1(t_cub *cub, char *path, int count, int j)
 		free(temp2);
 		i++;
 	}
+}
+
+void	init_path_v3(t_cub *cub, char *path, int count)
+{
+	int		i;
+	char	*temp;
+	char	*temp2;
+
+	i = 0;
+	while (i < count)
+	{
+		temp = ft_itoa(i + 1);
+		temp2 = ft_strjoin_v2(temp, ".png");
+		cub->shot.path[i] = ft_strjoin_v2(path, temp2);
+		free(temp);
+		free(temp2);
+		i++;
+	}
+}
+
+void	init_sprite_v3(t_cub *cub)
+{
+	init_path_v3(cub, "assets/textures/knife_shot/knife_shot", 37);
+	cub->shot.current_frame = 0;
+	cub->shot.frame_timer = 0;
+	cub->shot.num_of_frames = 37;
+	cub->shot.check = 0;
 }
 
 void	init_sprite_v1(t_cub *cub)

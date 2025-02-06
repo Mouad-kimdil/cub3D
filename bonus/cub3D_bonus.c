@@ -153,15 +153,22 @@ void	*routine(void *arg)
 				ft_error(cub, 1);
 		}
 		cub->weapon[i].tex = cub->weapon[i].frames[0];
-		j = 0;
-		while (j < cub->move[i].num_of_frames)
+		j = -1;
+		while (++j < cub->move[i].num_of_frames)
 		{
 			cub->move[i].frames[j] = mlx_load_png(cub->move[i].path[j]);
 			if (!cub->move[i].frames[j])
 				ft_error(cub, 1);
-			j++;
 		}
 		cub->move[i].tex = cub->move[i].frames[0];
+		j = -1;
+		while (++j < cub->shot.num_of_frames)
+		{
+			cub->shot.frames[j] = mlx_load_png(cub->shot.path[j]);
+			if (!cub->shot.frames[j])
+				ft_error(cub, 1);
+		}
+		cub->shot.tex = cub->shot.frames[0];
 	}
 	pthread_mutex_lock(&cub->game.load_mutex);
 	cub->game.loading_complete = 1;
@@ -274,6 +281,7 @@ int main(int ac, char **av)
     find_player(&cub);
 	init_sprite_v1(&cub);
 	init_sptite_v2(&cub);
+	init_sprite_v3(&cub);
     load_text(&cub);
 	build_doors(&cub);
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
