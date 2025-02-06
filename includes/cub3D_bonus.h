@@ -38,7 +38,7 @@
 # define HIT_HOR 1
 # define HIT_VER 0
 
-# define FRAME_DURATION 3.0
+# define FRAME_DURATION 0.1
 
 # define GREEN 0x00FF00B6
 # define BLACK 0x000000FF
@@ -52,6 +52,12 @@ typedef	enum e_game_state
 	STATE_LOADING,
 	STATE_RUNNING,
 }	t_game_state;
+
+typedef enum e_mouse_state
+{
+	IN,
+	OUT,
+}	t_mouse_state;
 
 typedef struct s_color
 {
@@ -225,9 +231,9 @@ typedef struct s_texture_element
 
 typedef struct s_weapon
 {
-	char            	*path[51];
+	char            	*path[116];
 	mlx_texture_t		*tex;
-	mlx_texture_t   	*frames[51];
+	mlx_texture_t   	*frames[116];
     int             	current_frame;
     double          	frame_timer;
 	int					num_of_frames;
@@ -245,9 +251,9 @@ typedef struct s_hands
 typedef	struct s_move
 {
 	int					tr;
-	char				*path[15];
+	char				*path[37];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[15];
+	mlx_texture_t		*frames[37];
 	int					current_frame;
 	double				frame_timer;
 	int					num_of_frames;
@@ -307,6 +313,7 @@ typedef struct s_cub
 	t_game			game;
 	int				sp;
 	int				val;
+	int				check;
 } t_cub;
 
 //utils

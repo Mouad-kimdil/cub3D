@@ -35,14 +35,16 @@ void	handle_mouse(t_cub *cub)
 	int			delta_x;
 
 	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
-	delta_x = mouse_x - old_mouse_x;
-	if (delta_x > 0)
-		rotate(cub, cub->player.rot_speed + 0.1);
-	else if (delta_x < 0)
-		rotate(cub, -cub->player.rot_speed - 0.1);
-	old_mouse_x = mouse_x;
+	if (mouse_x <= WIDTH || mouse_x >= 0)
+	{
+		delta_x = mouse_x - old_mouse_x;
+		if (delta_x > 0)
+			rotate(cub, cub->player.rot_speed + 0.1);
+		else if (delta_x < 0)
+			rotate(cub, -cub->player.rot_speed - 0.1);
+		old_mouse_x = mouse_x;
+	}
 }
-
 
 int is_valid_move(t_cub *cub , int x, int y)
 {
@@ -289,6 +291,7 @@ void	loading_screen(t_cub *cub)
 void	hooks(void *param)
 {
 	t_cub	*cub;
+
 	cub = (t_cub *)param;
 	raycast(cub);
 	draw_minimap(cub);
@@ -366,6 +369,19 @@ void	hooks(void *param)
 		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
 			cub->hands[cub->sp - 1].tr = 1;
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_TAB))
+		{
+			if (cub->check == 0)
+			{
+				mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_DISABLED);
+				cub->check = 1;
+			}
+			else if (cub->check == 1)
+			{
+				mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_NORMAL);
+				cub->check = 0;
+			}
+		}
 		handle_mouse(cub);
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);

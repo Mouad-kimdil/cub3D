@@ -70,7 +70,7 @@ void	render_weapon(t_cub *cub)
 									(cub->weapon[cub->sp - 1].element.colors.green << 16) |
 									(cub->weapon[cub->sp - 1].element.colors.blue << 8) |
 									cub->weapon[cub->sp - 1].element.colors.alpha;
-                    if (!(cub->weapon[cub->sp - 1].element.color == 0x0) && cub->weapon[cub->sp - 1].element.colors.alpha > 0)
+                    if (!(cub->weapon[cub->sp - 1].element.color == 0x0) && cub->weapon[cub->sp - 1].element.colors.alpha > 10)
                     {
                         mlx_put_pixel(cub->img, x, y, cub->weapon[cub->sp - 1].element.color);
                     }
@@ -104,7 +104,7 @@ void	render_hands(t_cub *cub)
                                    (cub->hands[cub->sp - 1].element.colors.green << 16) |
                                    (cub->hands[cub->sp - 1].element.colors.blue << 8) |
                                    cub->hands[cub->sp - 1].element.colors.alpha;
-                    if (!(cub->hands[cub->sp - 1].element.color == 0x0) && cub->hands[cub->sp - 1].element.colors.alpha > 0)
+                    if (!(cub->hands[cub->sp - 1].element.color == 0x0) && cub->hands[cub->sp - 1].element.colors.alpha > 10)
                         mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].element.color);
                 }
             }
@@ -154,7 +154,7 @@ void	render_move(t_cub *cub)
 									(cub->move[cub->val].element.colors.green << 16) |
 									(cub->move[cub->val].element.colors.blue << 8) |
 									cub->move[cub->val].element.colors.alpha;
-                    if (!(cub->move[cub->val].element.color == 0x0) && cub->move[cub->val].element.colors.alpha > 0)
+                    if (!(cub->move[cub->val].element.color == 0x0) && cub->move[cub->val].element.colors.alpha > 10)
                         mlx_put_pixel(cub->img, x, y, cub->move[cub->val].element.color);
                 }
             }
@@ -250,22 +250,23 @@ void	init_sptite_v2(t_cub *cub)
 {
 	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
-	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 15, 0);
+	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 35, 0);
 	cub->move[0].current_frame = 0;
 	cub->move[0].frame_timer = 0;
-	cub->move[0].num_of_frames = 15;
+	cub->move[0].num_of_frames = 35;
 	cub->move[0].tr = 0;
 	cub->val = -1;
-	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 11, 1);
+	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 37, 1);
 	cub->move[1].current_frame = 0;
 	cub->move[1].frame_timer = 0;
-	cub->move[1].num_of_frames = 11;
+	cub->move[1].num_of_frames = 37;
 	cub->move[1].tr = 0;
 	init_path_v2(cub, "assets/textures/vandal_move1/vandal_move1_", 15, 2);
 	cub->move[2].current_frame = 0;
 	cub->move[2].frame_timer = 0;
 	cub->move[2].num_of_frames = 15;
 	cub->move[2].tr = 0;
+	cub->check = 0;
 }
 
 void	init_path_v1(t_cub *cub, char *path, int count, int j)
@@ -288,17 +289,17 @@ void	init_path_v1(t_cub *cub, char *path, int count, int j)
 
 void	init_sprite_v1(t_cub *cub)
 {
-	init_path_v1(cub, "assets/textures/knife_move/knife_move_", 51, 0);
+	init_path_v1(cub, "assets/textures/knife_move/knife_move", 116, 0);
 	cub->weapon[0].current_frame = 0;
 	cub->weapon[0].frame_timer = 0;
-	cub->weapon[0].num_of_frames = 51;
+	cub->weapon[0].num_of_frames = 116;
 	cub->hands[0].path = ft_strdup("assets/textures/knife/knife.png");
 	cub->hands[0].tr = 0;
 	cub->sp = 1;
-	init_path_v1(cub, "assets/textures/pistol_move/pistol_move_", 36, 1);
+	init_path_v1(cub, "assets/textures/pistol_move/pistol_move_", 67, 1);
 	cub->weapon[1].current_frame = 0;
 	cub->weapon[1].frame_timer = 0;
-	cub->weapon[1].num_of_frames = 36;
+	cub->weapon[1].num_of_frames = 67;
 	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
 	cub->hands[1].tr = 0;
 	init_path_v1(cub, "assets/textures/vandal_move/vandal_move_", 38, 2);
