@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/03 14:04:02 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/06 15:36:04 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,10 @@ void	rotate(t_cub *cub, double rot_speed)
 	cub->player.plan.y = old_plane_x * sin(rot_speed) + cub->player.plan.y * cos(rot_speed);
 }
 
+bool	check_mouse(int check, int mouse_x, int mouse_y)
+{
+	return ((mouse_x < 0 || mouse_x > WIDTH || mouse_y < 0 || mouse_y > HEIGHT) && check == 0);
+}
 
 void	handle_mouse(t_cub *cub)
 {
@@ -35,7 +39,7 @@ void	handle_mouse(t_cub *cub)
 	int			delta_x;
 
 	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
-	if (mouse_x <= WIDTH || mouse_x >= 0)
+	if (!check_mouse(cub->check, mouse_x, mouse_y))
 	{
 		delta_x = mouse_x - old_mouse_x;
 		if (delta_x > 0)
