@@ -38,7 +38,7 @@
 # define HIT_HOR 1
 # define HIT_VER 0
 
-# define FRAME_DURATION 0.1
+# define FRAME_DURATION 0.05
 
 # define GREEN 0x00FF00B6
 # define BLACK 0x000000FF
@@ -231,9 +231,9 @@ typedef struct s_texture_element
 
 typedef struct s_weapon
 {
-	char            	*path[116];
+	char            	*path[79];
 	mlx_texture_t		*tex;
-	mlx_texture_t   	*frames[116];
+	mlx_texture_t   	*frames[79];
     int             	current_frame;
     double          	frame_timer;
 	int					num_of_frames;

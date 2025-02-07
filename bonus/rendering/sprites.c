@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/03 14:03:17 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/07 16:06:10 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	update_sprite_animation_v3(t_cub *cub, double delta_time)
 
 void	render_weapon(t_cub *cub)
 {
-	double	last_time = 0;
+	static double	last_time = 0;
 	double	current_time = mlx_get_time();
 	double	delta_time = current_time - last_time;
 	last_time = current_time;
@@ -368,10 +368,10 @@ void	init_sprite_v3(t_cub *cub)
 
 void	init_sprite_v1(t_cub *cub)
 {
-	init_path_v1(cub, "assets/textures/knife_move/knife_move", 116, 0);
+	init_path_v1(cub, "assets/textures/knife_move/knife_move", 79, 0);
 	cub->weapon[0].current_frame = 0;
 	cub->weapon[0].frame_timer = 0;
-	cub->weapon[0].num_of_frames = 116;
+	cub->weapon[0].num_of_frames = 79;
 	cub->hands[0].path = ft_strdup("assets/textures/knife/knife.png");
 	cub->hands[0].tr = 0;
 	cub->sp = 1;
