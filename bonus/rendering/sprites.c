@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/07 16:06:10 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/07 17:14:28 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,15 @@ void draw_crosshair(t_cub *cub)
 {
     int size = 5;
     int thickness = 3;
-    int color = 0xFFFFFFFF;
     int center_x = WIDTH / 2;
     int center_y = HEIGHT / 2;
 
     for (int x = -thickness / 2; x <= thickness / 2; x++)
         for (int y = -size; y <= size; y++)
-            mlx_put_pixel(cub->img, center_x + x, center_y + y, color);
+            mlx_put_pixel(cub->img, center_x + x, center_y + y, 0xFFFFFFFF);
     for (int y = -thickness / 2; y <= thickness / 2; y++)
         for (int x = -size; x <= size; x++)
-            mlx_put_pixel(cub->img, center_x + x, center_y + y, color);
+            mlx_put_pixel(cub->img, center_x + x, center_y + y, 0xFFFFFFFF);
 }
 
 void	update_sprite_animation_v3(t_cub *cub, double delta_time)
@@ -71,9 +70,7 @@ void	render_weapon(t_cub *cub)
 									(cub->weapon[cub->sp - 1].element.colors.blue << 8) |
 									cub->weapon[cub->sp - 1].element.colors.alpha;
                     if (!(cub->weapon[cub->sp - 1].element.color == 0x0) && cub->weapon[cub->sp - 1].element.colors.alpha > 10)
-                    {
                         mlx_put_pixel(cub->img, x, y, cub->weapon[cub->sp - 1].element.color);
-                    }
                 }
             }
         }
