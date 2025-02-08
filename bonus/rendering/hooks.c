@@ -390,10 +390,11 @@ void	hooks(void *param)
 			cub->shot[cub->sp - 1].check = 1;
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
 		{
-			if (cub->sp == 2)
+			if (cub->sp == 2 && cub->reload.reload < 18)
+			{
 				cub->reload.check = 1;
-			if (cub->reload.reload < 18)
 				cub->reload.reload = 18;
+			}
 		}
 		handle_mouse(cub);
 	}
