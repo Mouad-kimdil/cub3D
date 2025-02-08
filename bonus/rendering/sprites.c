@@ -109,63 +109,94 @@ void	render_hands(t_cub *cub)
     }
 }
 
-void	update_move_animation(t_cub *cub, double delta_time)
+void	update_move_animation(t_cub *cub)
 {
-	cub->move[cub->val].frame_timer += delta_time;
-	if (cub->move[cub->val].frame_timer >= FRAME_DURATION)
-	{
-		cub->move[cub->val].frame_timer = 0;
-		cub->move[cub->val].current_frame = (cub->move[cub->val].current_frame + 1) % cub->move[cub->val].num_of_frames;
-		cub->move[cub->val].tex = cub->move[cub->val].frames[cub->move[cub->val].current_frame];
-		if ((cub->move[cub->val].num_of_frames - 1) == cub->move[cub->val].current_frame)
-			cub->move[cub->val].tr = 0;
-	}
+	cub->move[cub->val].current_frame = (cub->move[cub->val].current_frame + 1) % cub->move[cub->val].num_of_frames;
+	cub->move[cub->val].tex = cub->move[cub->val].frames[cub->move[cub->val].current_frame];
+	if ((cub->move[cub->val].num_of_frames - 1) == cub->move[cub->val].current_frame)
+		cub->move[cub->val].tr = 0;
 }
 
-void	update_move_animation_v4(t_cub *cub, double delta_time)
+void	update_move_animation_v4(t_cub *cub)
 {
-	cub->shot.frame_timer += delta_time;
-	if (cub->shot.frame_timer >= FRAME_DURATION)
+	cub->shot[cub->sp - 1].current_frame = (cub->shot[cub->sp - 1].current_frame + 1) % cub->shot[cub->sp - 1].num_of_frames;
+	cub->shot[cub->sp - 1].tex = cub->shot[cub->sp - 1].frames[cub->shot[cub->sp - 1].current_frame];
+	if ((cub->shot[cub->sp - 1].num_of_frames - 1) == cub->shot[cub->sp - 1].current_frame)
 	{
-		cub->shot.frame_timer = 0;
-		cub->shot.current_frame = (cub->shot.current_frame + 1) % cub->shot.num_of_frames;
-		cub->shot.tex = cub->shot.frames[cub->shot.current_frame];
-		if ((cub->shot.num_of_frames - 1) == cub->shot.current_frame)
-			cub->shot.check = 0;
+		if (cub->sp == 2)
+			cub->reload.reload--;
+		cub->shot[cub->sp - 1].check = 0;
 	}
 }
 
 void	render_shot(t_cub *cub)
 {
-	double	last_time = 0;
-	double	current_time = mlx_get_time();
-	double	delta_time = current_time - last_time;
-	last_time = current_time;
-	update_move_animation_v4(cub, delta_time);
+	update_move_animation_v4(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->shot.element.tex_x = (int)((float)x * cub->shot.tex->width / WIDTH);
+        cub->shot[cub->sp - 1].element.tex_x = (int)((float)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->shot.element.tex_y = (int)((float)y * cub->shot.tex->height / HEIGHT);
-                if (cub->shot.element.tex_y >= 0 && (uint32_t)cub->shot.element.tex_y < cub->shot.tex->height
-                    && cub->shot.element.tex_x >= 0 && (uint32_t)cub->shot.element.tex_x < cub->shot.tex->width)
+                cub->shot[cub->sp - 1].element.tex_y = (int)((float)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
+                if (cub->shot[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_y < cub->shot[cub->sp - 1].tex->height
+                    && cub->shot[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_x < cub->shot[cub->sp - 1].tex->width)
                 {
-                    cub->shot.element.colors.pixel = &cub->shot.tex->pixels[
-                        (cub->shot.element.tex_y * cub->shot.tex->width + cub->shot.element.tex_x) * 4
+                    cub->shot[cub->sp - 1].element.colors.pixel = &cub->shot[cub->sp - 1].tex->pixels[
+                        (cub->shot[cub->sp - 1].element.tex_y * cub->shot[cub->sp - 1].tex->width + cub->shot[cub->sp - 1].element.tex_x) * 4
                     ];
-                    cub->shot.element.colors.red = cub->shot.element.colors.pixel[0];
-                    cub->shot.element.colors.green = cub->shot.element.colors.pixel[1];
-                    cub->shot.element.colors.blue = cub->shot.element.colors.pixel[2];
-                    cub->shot.element.colors.alpha = cub->shot.element.colors.pixel[3];
-					cub->shot.element.color = (cub->shot.element.colors.red << 24) |
-									(cub->shot.element.colors.green << 16) |
-									(cub->shot.element.colors.blue << 8) |
-									cub->shot.element.colors.alpha;
-                    if (!(cub->shot.element.color == 0x0) && cub->shot.element.colors.alpha > 10)
-                        mlx_put_pixel(cub->img, x, y, cub->shot.element.color);
+                    cub->shot[cub->sp - 1].element.colors.red = cub->shot[cub->sp - 1].element.colors.pixel[0];
+                    cub->shot[cub->sp - 1].element.colors.green = cub->shot[cub->sp - 1].element.colors.pixel[1];
+                    cub->shot[cub->sp - 1].element.colors.blue = cub->shot[cub->sp - 1].element.colors.pixel[2];
+                    cub->shot[cub->sp - 1].element.colors.alpha = cub->shot[cub->sp - 1].element.colors.pixel[3];
+					cub->shot[cub->sp - 1].element.color = (cub->shot[cub->sp - 1].element.colors.red << 24) |
+									(cub->shot[cub->sp - 1].element.colors.green << 16) |
+									(cub->shot[cub->sp - 1].element.colors.blue << 8) |
+									cub->shot[cub->sp - 1].element.colors.alpha;
+                    if (!(cub->shot[cub->sp - 1].element.color == 0x0) && cub->shot[cub->sp - 1].element.colors.alpha > 10)
+                        mlx_put_pixel(cub->img, x, y, cub->shot[cub->sp - 1].element.color);
+                }
+            }
+        }
+    }
+}
+
+void	update_move_animation_v5(t_cub *cub)
+{
+	cub->reload.current_frame = (cub->reload.current_frame + 1) % cub->reload.num_of_frames;
+	cub->reload.tex = cub->reload.frames[cub->reload.current_frame];
+	if ((cub->reload.num_of_frames - 1) == cub->reload.current_frame)
+		cub->reload.check = 0;
+}
+
+void	reload_weapon(t_cub *cub)
+{
+	update_move_animation_v5(cub);
+	for (int x = 0; x < WIDTH; x++)
+    {
+        cub->reload.element.tex_x = (int)((float)x * cub->reload.tex->width / WIDTH);
+        if (x > 0 && x < WIDTH)
+        {
+            for (int y = 0; y < HEIGHT; y++)
+            {
+                cub->reload.element.tex_y = (int)((float)y * cub->reload.tex->height / HEIGHT);
+                if (cub->reload.element.tex_y >= 0 && (uint32_t)cub->reload.element.tex_y < cub->reload.tex->height
+                    && cub->reload.element.tex_x >= 0 && (uint32_t)cub->reload.element.tex_x < cub->reload.tex->width)
+                {
+                    cub->reload.element.colors.pixel = &cub->reload.tex->pixels[
+                        (cub->reload.element.tex_y * cub->reload.tex->width + cub->reload.element.tex_x) * 4
+                    ];
+                    cub->reload.element.colors.red = cub->reload.element.colors.pixel[0];
+                    cub->reload.element.colors.green = cub->reload.element.colors.pixel[1];
+                    cub->reload.element.colors.blue = cub->reload.element.colors.pixel[2];
+                    cub->reload.element.colors.alpha = cub->reload.element.colors.pixel[3];
+					cub->reload.element.color = (cub->reload.element.colors.red << 24) |
+									(cub->reload.element.colors.green << 16) |
+									(cub->reload.element.colors.blue << 8) |
+									cub->reload.element.colors.alpha;
+                    if (!(cub->reload.element.color == 0x0) && cub->reload.element.colors.alpha > 10)
+                        mlx_put_pixel(cub->img, x, y, cub->reload.element.color);
                 }
             }
         }
@@ -174,11 +205,7 @@ void	render_shot(t_cub *cub)
 
 void	render_move(t_cub *cub)
 {
-	double	last_time = 0;
-	double	current_time = mlx_get_time();
-	double	delta_time = current_time - last_time;
-	last_time = current_time;
-	update_move_animation(cub, delta_time);
+	update_move_animation(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
         cub->move[cub->val].element.tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
@@ -267,7 +294,9 @@ void render_sprites(t_cub *cub)
 		}
 		stripe++;
 	}
-	if (cub->shot.check == 1)
+	if (cub->reload.check == 1)
+		reload_weapon(cub);
+	else if (cub->shot[cub->sp - 1].check == 1)
 		render_shot(cub);
 	else if (cub->move[cub->val].tr == 1)
 		render_move(cub);
@@ -299,20 +328,17 @@ void	init_sptite_v2(t_cub *cub)
 {
 	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
-	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 35, 0);
+	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 21, 0);
 	cub->move[0].current_frame = 0;
-	cub->move[0].frame_timer = 0;
-	cub->move[0].num_of_frames = 35;
+	cub->move[0].num_of_frames = 21;
 	cub->move[0].tr = 0;
 	cub->val = -1;
 	init_path_v2(cub, "assets/textures/pistol_move1/pistol_move1_", 17, 1);
 	cub->move[1].current_frame = 0;
-	cub->move[1].frame_timer = 0;
 	cub->move[1].num_of_frames = 17;
 	cub->move[1].tr = 0;
 	init_path_v2(cub, "assets/textures/vandal_move1/vandal_move1_", 15, 2);
 	cub->move[2].current_frame = 0;
-	cub->move[2].frame_timer = 0;
 	cub->move[2].num_of_frames = 15;
 	cub->move[2].tr = 0;
 	cub->check = 0;
@@ -336,7 +362,7 @@ void	init_path_v1(t_cub *cub, char *path, int count, int j)
 	}
 }
 
-void	init_path_v3(t_cub *cub, char *path, int count)
+void	init_path_v3(t_cub *cub, char *path, int count, int j)
 {
 	int		i;
 	char	*temp;
@@ -347,7 +373,25 @@ void	init_path_v3(t_cub *cub, char *path, int count)
 	{
 		temp = ft_itoa(i + 1);
 		temp2 = ft_strjoin_v2(temp, ".png");
-		cub->shot.path[i] = ft_strjoin_v2(path, temp2);
+		cub->shot[j].path[i] = ft_strjoin_v2(path, temp2);
+		free(temp);
+		free(temp2);
+		i++;
+	}
+}
+
+void	init_path_v4(t_cub *cub, char *path, int count)
+{
+	int		i;
+	char	*temp;
+	char	*temp2;
+
+	i = 0;
+	while (i < count)
+	{
+		temp = ft_itoa(i + 1);
+		temp2 = ft_strjoin_v2(temp, ".png");
+		cub->reload.path[i] = ft_strjoin_v2(path, temp2);
 		free(temp);
 		free(temp2);
 		i++;
@@ -356,11 +400,19 @@ void	init_path_v3(t_cub *cub, char *path, int count)
 
 void	init_sprite_v3(t_cub *cub)
 {
-	init_path_v3(cub, "assets/textures/knife_shot/knife_shot", 37);
-	cub->shot.current_frame = 0;
-	cub->shot.frame_timer = 0;
-	cub->shot.num_of_frames = 37;
-	cub->shot.check = 0;
+	init_path_v3(cub, "assets/textures/knife_shot/knife_shot", 37, 0);
+	cub->shot[0].current_frame = 0;
+	cub->shot[0].num_of_frames = 37;
+	cub->shot[0].check = 0;
+	init_path_v3(cub, "assets/textures/pistol_shot/pistol_shot_", 8, 1);
+	cub->shot[1].current_frame = 0;
+	cub->shot[1].num_of_frames = 8;
+	cub->shot[1].check = 0;
+	init_path_v4(cub, "assets/textures/pistol_reload/pistol_reload_", 37);
+	cub->reload.current_frame = 0;
+	cub->reload.num_of_frames = 37;
+	cub->reload.check = 0;
+	cub->reload.reload = 18;
 }
 
 void	init_sprite_v1(t_cub *cub)
@@ -372,16 +424,16 @@ void	init_sprite_v1(t_cub *cub)
 	cub->hands[0].path = ft_strdup("assets/textures/knife/knife.png");
 	cub->hands[0].tr = 0;
 	cub->sp = 1;
-	init_path_v1(cub, "assets/textures/pistol_move/pistol_move_", 67, 1);
+	init_path_v1(cub, "assets/textures/pistol_move/pistol_move_", 30, 1);
 	cub->weapon[1].current_frame = 0;
 	cub->weapon[1].frame_timer = 0;
-	cub->weapon[1].num_of_frames = 67;
+	cub->weapon[1].num_of_frames = 30;
 	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
 	cub->hands[1].tr = 0;
 	init_path_v1(cub, "assets/textures/vandal_move/vandal_move_", 38, 2);
 	cub->weapon[2].current_frame = 0;
-	cub->weapon[2].frame_timer = 0;
 	cub->weapon[2].num_of_frames = 38;
+	cub->weapon[2].frame_timer = 0;
 	cub->hands[2].path = ft_strdup("assets/textures/vandal/vandal.png");
 	cub->hands[2].tr = 0;
 }

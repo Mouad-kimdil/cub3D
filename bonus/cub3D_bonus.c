@@ -140,6 +140,7 @@ void	*routine(void *arg)
 	t_cub	*cub;
 	int		i;
 	int		j;
+	int		x;
 
 	cub = (t_cub *)arg;
 	i = -1;
@@ -160,15 +161,27 @@ void	*routine(void *arg)
 			if (!cub->move[i].frames[j])
 				ft_error(cub, 1);
 		}
-		cub->move[i].tex = cub->move[i].frames[0];
 		j = -1;
-		while (++j < cub->shot.num_of_frames)
+		while (++j < cub->reload.num_of_frames)
 		{
-			cub->shot.frames[j] = mlx_load_png(cub->shot.path[j]);
-			if (!cub->shot.frames[j])
+			cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
+			if (!cub->reload.frames[j])
 				ft_error(cub, 1);
 		}
-		cub->shot.tex = cub->shot.frames[0];
+		cub->move[i].tex = cub->move[i].frames[0];
+		cub->reload.tex = cub->reload.frames[0];
+	}
+	x = -1;
+	while (++x < 2)
+	{
+		j = -1;
+		while (++j < cub->shot[x].num_of_frames)
+		{
+			cub->shot[x].frames[j] = mlx_load_png(cub->shot[x].path[j]);
+			if (!cub->shot[x].frames[j])
+				ft_error(cub, 1);
+		}
+		cub->shot[x].tex = cub->shot[x].frames[0];
 	}
 	pthread_mutex_lock(&cub->game.load_mutex);
 	cub->game.loading_complete = 1;
@@ -223,11 +236,11 @@ void set_doors_path(t_cub *cub)
 	cub->hidden_door_path[0] = "assets/doors/door-close.png";
 	cub->hidden_door_path[1] = "assets/doors/door-open.png";
 	cub->hidden_door_path[2] = NULL;
-	cub->doors_path[0] = "assets/doors/bigdoor2.png";
-	cub->doors_path[1] = "assets/doors/bigdoor3.png";
-	cub->doors_path[2] = "assets/doors/bigdoor3.png";
-	cub->doors_path[3] = "assets/doors/bigdoor6.png";
-	cub->doors_path[4] = "assets/doors/bigdoor7.png";
+	cub->doors_path[0] = "assets/doors/babnaslghiwan.png";
+	cub->doors_path[1] = "assets/doors/babnaslghiwan.png";
+	cub->doors_path[2] = "assets/doors/babnaslghiwan.png";
+	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
+	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[5] = NULL;
 }
 
@@ -272,7 +285,7 @@ void build_doors(t_cub *cub)
 
 int main(int ac, char **av)
 {
-    t_cub   cub;
+    t_cub 				cub;
 
     basic_parse(&cub, ac, av);
     read_map(&cub);

@@ -387,7 +387,14 @@ void	hooks(void *param)
 			}
 		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_SPACE))
-			cub->shot.check = 1;
+			cub->shot[cub->sp - 1].check = 1;
+		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
+		{
+			if (cub->sp == 2)
+				cub->reload.check = 1;
+			if (cub->reload.reload < 18)
+				cub->reload.reload = 18;
+		}
 		handle_mouse(cub);
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);
