@@ -126,6 +126,8 @@ void	update_move_animation_v4(t_cub *cub)
 		if (cub->sp == 2)
 			cub->reload.reload--;
 		cub->shot[cub->sp - 1].check = 0;
+		if (cub->ray.check == 1 && cub->sp == 2 && cub->ray.health > 0)
+			cub->ray.health--;
 	}
 }
 
@@ -241,58 +243,62 @@ void render_sprites(t_cub *cub)
 	int stripe;
 	int y;
 
-	cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
-	cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
-	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
-	cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
-	cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
-	cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x / cub->vars.transform_y);
-	cub->vars.sprite_height = abs((int)((HEIGHT / cub->vars.transform_y)));
-	cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2;
-	if (cub->vars.draw_start_y < 0)
-		cub->vars.draw_start_y = 0;
-	cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2;
-	if (cub->vars.draw_end_y >= HEIGHT)
-		cub->vars.draw_end_y = HEIGHT - 1;
-	cub->vars.sprite_width = abs((int)((HEIGHT / cub->vars.transform_y)));
-	cub->vars.draw_start_x = -cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
-	if (cub->vars.draw_start_x < 0)
-		cub->vars.draw_start_x = 0;
-	cub->vars.draw_end_x = cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
-	if (cub->vars.draw_end_x >= WIDTH)
-		cub->vars.draw_end_x = WIDTH - 1;
-	stripe = cub->vars.draw_start_x;
-	while (stripe < cub->vars.draw_end_x)
+	if (cub->ray.health > 0)
 	{
-		cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
-		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
+
+		cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
+		cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
+		cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
+		cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
+		cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
+		cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x / cub->vars.transform_y);
+		cub->vars.sprite_height = abs((int)((HEIGHT / cub->vars.transform_y)));
+		cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2;
+		if (cub->vars.draw_start_y < 0)
+			cub->vars.draw_start_y = 0;
+		cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2;
+		if (cub->vars.draw_end_y >= HEIGHT)
+			cub->vars.draw_end_y = HEIGHT - 1;
+		cub->vars.sprite_width = abs((int)((HEIGHT / cub->vars.transform_y)));
+		cub->vars.draw_start_x = -cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
+		if (cub->vars.draw_start_x < 0)
+			cub->vars.draw_start_x = 0;
+		cub->vars.draw_end_x = cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
+		if (cub->vars.draw_end_x >= WIDTH)
+			cub->vars.draw_end_x = WIDTH - 1;
+		stripe = cub->vars.draw_start_x;
+		while (stripe < cub->vars.draw_end_x)
 		{
-			y = cub->vars.draw_start_y;
-			while (y < cub->vars.draw_end_y)
+			cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
+			if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
 			{
-				cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
-				cub->vars.element.tex_y = ((cub->vars.element.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
-				if (cub->vars.element.tex_y < 0)
-					cub->vars.element.tex_y += cub->sprite.text->height;
-				if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < cub->sprite.text->height
-					&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < cub->sprite.text->width)
+				y = cub->vars.draw_start_y;
+				while (y < cub->vars.draw_end_y)
 				{
-					cub->vars.element.colors.pixel = &cub->sprite.text->pixels[(cub->vars.element.tex_y * cub->sprite.text->width + cub->vars.element.tex_x) * 4];
-					cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
-					cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
-					cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
-					cub->vars.element.colors.alpha = cub->vars.element.colors.pixel[3];
-					if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
+					cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
+					cub->vars.element.tex_y = ((cub->vars.element.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
+					if (cub->vars.element.tex_y < 0)
+						cub->vars.element.tex_y += cub->sprite.text->height;
+					if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < cub->sprite.text->height
+						&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < cub->sprite.text->width)
 					{
-                        double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
-                        cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
-						mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
+						cub->vars.element.colors.pixel = &cub->sprite.text->pixels[(cub->vars.element.tex_y * cub->sprite.text->width + cub->vars.element.tex_x) * 4];
+						cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
+						cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
+						cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
+						cub->vars.element.colors.alpha = cub->vars.element.colors.pixel[3];
+						if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
+						{
+							double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
+							cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
+							mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
+						}
 					}
+					y++;
 				}
-				y++;
 			}
+			stripe++;
 		}
-		stripe++;
 	}
 	if (cub->reload.check == 1)
 		reload_weapon(cub);
@@ -413,6 +419,7 @@ void	init_sprite_v3(t_cub *cub)
 	cub->reload.num_of_frames = 37;
 	cub->reload.check = 0;
 	cub->reload.reload = 18;
+	cub->ray.health = 5;
 }
 
 void	init_sprite_v1(t_cub *cub)

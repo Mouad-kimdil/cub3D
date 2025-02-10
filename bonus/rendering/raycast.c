@@ -37,7 +37,7 @@ void	dda_prep(t_cub *cub)
 	cub->raycast.hit = 0;
 }
 
-void raycast_calc(t_cub *cub, int ray)
+void	raycast_calc(t_cub *cub, int ray)
 {
 	cub->raycast.camera_x = 2 * ray / (double)WIDTH - 1;
 	cub->raycast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
@@ -126,7 +126,6 @@ uint32_t get_color_fog(uint8_t *pixel, float distance)
 	unsigned char green = pixel[1] / distance;
 	unsigned char blue = pixel[2] / distance;
 	unsigned char alpha = pixel[3] / distance;
-
 
 	uint32_t color = (red << 24) | (green << 16) | (blue << 8) | alpha;
 	return (color);
@@ -306,6 +305,8 @@ void raycast(t_cub *cub)
     ray = 0;
 
 	cub->raycast.zBuffer = malloc(sizeof(double) * WIDTH);
+	if (!cub->raycast.zBuffer)
+		ft_error(cub, 1);
     while (ray < WIDTH)
     {
         raycast_calc(cub, ray);

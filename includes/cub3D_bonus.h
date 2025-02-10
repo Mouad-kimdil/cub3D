@@ -87,6 +87,21 @@ typedef struct s_colors
 	uint8_t	alpha;
 }	t_colors;
 
+typedef	struct s_ray
+{
+	float		camera_x;
+	t_vector	ray_dir;
+	t_vector	delta_dist;
+	t_vect_int	map_pos;
+	t_vect_int	step;
+    t_vector    side_dist;
+	int			hit;
+	int			side;
+	float		perp_wall_dist;
+	int			check;
+	int			health;
+}	t_ray;
+
 typedef struct s_raycast
 {
     t_vect_int  map_pos;
@@ -334,6 +349,7 @@ typedef struct s_cub
 	t_shot			shot[2];
 	t_reload		reload;
 	t_game			game;
+	t_ray			ray;
 	int				sp;
 	int				val;
 	int				check;

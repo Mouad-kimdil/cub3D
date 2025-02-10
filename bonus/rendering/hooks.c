@@ -292,6 +292,63 @@ void	loading_screen(t_cub *cub)
 	}
 }
 
+void	cast_ray(t_cub *cub)
+{
+	cub->ray.camera_x = 2 * (WIDTH / 2) / (double)WIDTH - 1;
+	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
+	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
+	cub->ray.map_pos.x = (int)cub->player.pos.x;
+	cub->ray.map_pos.y = (int)cub->player.pos.y;
+	cub->ray.delta_dist.x = fabs(1 / cub->ray.ray_dir.x);
+	cub->ray.delta_dist.y = fabs(1 / cub->ray.ray_dir.y);
+	if (cub->ray.ray_dir.x < 0)
+	{
+		cub->ray.step.x = -1;
+		cub->ray.side_dist.x = (cub->player.pos.x - cub->ray.map_pos.x) * cub->ray.delta_dist.x;
+	}
+	else
+	{
+		cub->ray.step.x = 1;
+		cub->ray.side_dist.x = (cub->ray.map_pos.x + 1.0 - cub->player.pos.x) * cub->ray.delta_dist.x;
+	}
+	if (cub->ray.ray_dir.y < 0)
+	{
+		cub->ray.step.y = -1;
+		cub->ray.side_dist.y = (cub->player.pos.y - cub->ray.map_pos.y) * cub->ray.delta_dist.y;
+	}
+	else
+	{
+		cub->ray.step.y = 1;
+		cub->ray.side_dist.y = (cub->ray.map_pos.y + 1.0 - cub->player.pos.y) * cub->ray.delta_dist.y;
+	}
+	cub->ray.hit = 0;
+	cub->ray.check = 0;
+	while (!cub->ray.hit)
+	{
+		if (cub->ray.side_dist.x < cub->ray.side_dist.y)
+		{
+			cub->ray.side_dist.x += cub->ray.delta_dist.x;
+			cub->ray.map_pos.x += cub->ray.step.x;
+			cub->ray.side = HIT_VER;
+		}
+		else
+		{
+			cub->ray.side_dist.y += cub->ray.delta_dist.y;
+			cub->ray.map_pos.y += cub->ray.step.y;
+			cub->ray.side = HIT_HOR;
+		}
+		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1')
+			cub->ray.hit = 1;
+		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
+		{
+			if (cub->ray.health == 0)
+				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
+			cub->ray.check = 1;
+			cub->ray.hit = 1;
+		}
+	}
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
@@ -387,7 +444,10 @@ void	hooks(void *param)
 			}
 		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_SPACE))
+		{
 			cub->shot[cub->sp - 1].check = 1;
+			cast_ray(cub);
+		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
 		{
 			if (cub->sp == 2 && cub->reload.reload < 18)
