@@ -12,6 +12,15 @@
 
 #include "../../includes/cub3D_bonus.h"
 
+void	ft_free(void **ptr)
+{
+	if (ptr && *ptr)
+	{
+		free(*ptr);
+		*ptr = NULL;
+	}
+}
+
 void	arr_free(char **str)
 {
 	int i = 0;
@@ -19,36 +28,93 @@ void	arr_free(char **str)
 	{
 		while (str[i])
 		{
-			free(str[i]);
+			ft_free((void **)&str[i]);
 			i++;
 		}
-		free(str);
+		ft_free((void **)&str);
 	}
 }
 
 void	clean_directions(t_cub *cub)
 {
-	free(cub->direction.dir);
-	free(cub->direction.dir_x);
-	free(cub->direction.dir_y);
-	free(cub->direction.plane_x);
-	free(cub->direction.plane_y);
+	ft_free((void **)&cub->direction.dir);
+	ft_free((void **)&cub->direction.dir_x);
+	ft_free((void **)&cub->direction.dir_y);
+	ft_free((void **)&cub->direction.plane_x);
+	ft_free((void **)&cub->direction.plane_y);
 }
 
-void	clean_cub(t_cub *cub)
+void	clean_texture(t_cub *cub)
 {
-	if (cub->map.fd >= 0)
-		close(cub->map.fd);
-	free(cub->textures.north.path);
-	free(cub->textures.south.path);
-	free(cub->textures.west.path);
-	free(cub->textures.east.path);
-	free(cub->textures.ceil.path);
-	free(cub->textures.floor.path);
-	arr_free(cub->map.map);
-	arr_free(cub->map.dup);
-	free_line(&cub->map.line);
-	clean_directions(cub);
+	ft_free((void **)&cub->textures.north.path);
+	ft_free((void **)&cub->textures.south.path);
+	ft_free((void **)&cub->textures.west.path);
+	ft_free((void **)&cub->textures.east.path);
+	ft_free((void **)&cub->textures.ceil.path);
+	ft_free((void **)&cub->textures.floor.path);
+	mlx_delete_texture(cub->textures.east.png_texture);
+    mlx_delete_texture(cub->textures.west.png_texture);
+    mlx_delete_texture(cub->textures.north.png_texture);
+    mlx_delete_texture(cub->textures.south.png_texture);
+	mlx_delete_texture(cub->textures.ceil.png_texture);
+	mlx_delete_texture(cub->textures.floor.png_texture);
+}
+
+void	clean_weapons(t_cub *cub)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < 3)
+	{
+		j = 0;
+		while (j < cub->weapon[i].num_of_frames)
+		{
+			ft_free((void **)&cub->weapon[i].path[j]);
+			mlx_delete_texture(cub->weapon[i].frames[j]);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	clean_move(t_cub *cub)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < 3)
+	{
+		j = 0;
+		while (j < cub->move[i].num_of_frames)
+		{
+			ft_free((void **)&cub->move[i].path[j]);
+			mlx_delete_texture(cub->move[i].frames[j]);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	clean_shot(t_cub *cub)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < 2)
+	{
+		j = 0;
+		while (j < cub->shot[i].num_of_frames)
+		{
+			ft_free((void **)&cub->shot[i].path[j]);
+			mlx_delete_texture(cub->shot[i].frames[j]);
+			j++;
+		}
+		i++;
+	}
 }
 
 void	free_line(char  **line)
@@ -58,6 +124,58 @@ void	free_line(char  **line)
 		free(*line);
 		*line = NULL;
 	}
+}
+
+void	clean_reload(t_cub *cub)
+{
+	int	i;
+
+	i = 0;
+	while (i < cub->reload.num_of_frames)
+	{
+		ft_free((void **)&cub->reload.path[i]);
+		mlx_delete_texture(cub->reload.frames[i]);
+		i++;
+	}
+}
+
+void	clean_game(t_cub *cub)
+{
+	pthread_mutex_destroy(&cub->game.load_mutex);
+	ft_free((void **)&cub->game.path);
+	mlx_delete_texture(cub->game.tex);
+}
+
+void	clean_sprites(t_cub *cub)
+{
+	int	i;
+
+	ft_free((void **)&cub->sprite.path);
+	mlx_delete_texture(cub->sprite.text);
+	i = 0;
+	while (i < 3)
+	{
+		ft_free((void **)&cub->hands[i]);
+		mlx_delete_texture(cub->hands[i].tex);
+		i++;
+	}
+	clean_weapons(cub);
+	clean_move(cub);
+	clean_reload(cub);
+	clean_game(cub);
+}
+
+void	clean_cub(t_cub *cub)
+{
+	if (cub->map.fd >= 0)
+		close(cub->map.fd);
+	arr_free(cub->map.map);
+	arr_free(cub->map.dup);
+	free_line(&cub->map.line);
+	clean_directions(cub);
+	clean_texture(cub);
+	doors_clear(cub->doors);
+	clean_sprites(cub);
 }
 
 void	*ft_memset(void *str, int c, size_t n)

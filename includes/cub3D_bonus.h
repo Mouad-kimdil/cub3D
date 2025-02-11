@@ -122,7 +122,7 @@ typedef struct s_raycast
 	long		tx;
 	double		offset;
 	double		tex_pos;
-	double		*zBuffer;
+	double		zBuffer[WIDTH];
 }	t_raycast;
 
 typedef	struct s_dir
@@ -316,7 +316,6 @@ typedef struct s_vars
 typedef	struct s_game
 {
 	pthread_t			thread;
-	mlx_image_t			*img;
 	char				*path;
 	mlx_texture_t		*tex;
 	pthread_mutex_t		load_mutex;
@@ -447,5 +446,8 @@ char	*ft_strjoin_v2(char *s1, char *s2);
 
 void	init_sprite_v3(t_cub *cub);
 void	init_path_v3(t_cub *cub, char *path, int count, int j);
+void	ft_free(void **ptr);
+void	clean_text(t_cub *cub);
+void	free_line(char  **line);
 
 #endif

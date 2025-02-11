@@ -204,33 +204,6 @@ void load_text(t_cub *cub)
 	load_background(cub);
 }
 
-void clean_text(t_cub *cub)
-{
-	int	i;
-	int	j;
-
-    mlx_delete_texture(cub->textures.east.png_texture);
-    mlx_delete_texture(cub->textures.west.png_texture);
-    mlx_delete_texture(cub->textures.north.png_texture);
-    mlx_delete_texture(cub->textures.south.png_texture);
-	mlx_delete_texture(cub->sprite.text);
-	free(cub->sprite.path);
-	i = 0;
-	j = 0;
-	while (j < 3)
-	{
-		while (i < cub->weapon[j].num_of_frames)
-		{
-			mlx_delete_texture(cub->weapon[j].frames[i]);
-			free(cub->weapon[j].path[i]);
-			i++;
-		}
-		mlx_delete_texture(cub->hands[j].tex);
-		free(cub->hands[j].path);
-		j++;
-	}
-}
-
 void set_doors_path(t_cub *cub)
 {
 	cub->hidden_door_path[0] = "assets/doors/door-close.png";
@@ -312,7 +285,6 @@ int main(int ac, char **av)
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);
-    clean_text(&cub);
     mlx_terminate(cub.mlx);
     clean_cub(&cub);
     return (0);

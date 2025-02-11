@@ -99,7 +99,6 @@ void	move_left_and_right(t_cub *cub, int dir)
 			cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
 }
 
-
 void update_door(t_doors *door, t_cub *cub)
 {
 	if (!door)
@@ -341,8 +340,11 @@ void	cast_ray(t_cub *cub)
 			cub->ray.hit = 1;
 		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
 		{
-			if (cub->ray.health == 0)
+			if (cub->ray.health == 1)
+			{
 				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
+				cub->ray.health--;
+			}
 			cub->ray.check = 1;
 			cub->ray.hit = 1;
 		}
@@ -443,7 +445,7 @@ void	hooks(void *param)
 				cub->check = 0;
 			}
 		}
-		if (mlx_is_key_down(cub->mlx, MLX_KEY_SPACE))
+		if (mlx_is_mouse_down(cub->mlx, MLX_MOUSE_BUTTON_LEFT))
 		{
 			cub->shot[cub->sp - 1].check = 1;
 			cast_ray(cub);

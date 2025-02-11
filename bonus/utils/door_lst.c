@@ -125,7 +125,7 @@ void doors_clear(t_doors *doors)
     {
         tmp = curr;
         curr = curr->next;
-        free(tmp);
+        ft_free((void **)&tmp);
     }
 }
 
@@ -139,6 +139,6 @@ void rays_clear(t_door_ray *rays)
     {
         tmp = curr;
         curr = curr->next;
-        free(tmp);
+        ft_free((void **)&tmp);
     }
 }

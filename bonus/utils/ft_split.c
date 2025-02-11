@@ -33,7 +33,7 @@ int	count_words(char const *s)
 	return (count);
 }
 
-char	**ft_free(char **split)
+char	**split_free(char **split)
 {
 	int	i;
 
@@ -86,7 +86,7 @@ char	**ft_split(char const *s)
 		{
 			split[i] = split_word((char *)s);
 			if (!split[i])
-				return (ft_free(split));
+				return (split_free(split));
 			i++;
 			s++;
 		}

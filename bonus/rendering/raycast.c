@@ -48,22 +48,6 @@ void	raycast_calc(t_cub *cub, int ray)
 	cub->raycast.delta_dist.y = fabs(1 / cub->raycast.ray_dir.y);
 }
 
-// int is_door_exists(t_doors *doors, int x, int y)
-// {
-// 	t_doors *tmp;
-
-// 	tmp = doors;
-// 	while (tmp)
-// 	{
-// 		if (tmp->pos.x == x && tmp->pos.y == y)
-// 		{
-// 			return (0);
-// 		}
-// 		tmp = tmp->next;
-// 	}
-// 	return (1);
-// }
-
 void	add_door_ray(t_cub *cub, int ray)
 {
 	float	pr;
@@ -117,11 +101,10 @@ void dda_perform(t_cub *cub, int ray)
 		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
 }
 
-
 uint32_t get_color_fog(uint8_t *pixel, float distance)
 {
-	if (distance < 1)
-		distance = 1;
+	if (distance < 1.0)
+		distance = 1.0;
 	unsigned char red = pixel[0] / distance;
 	unsigned char green = pixel[1] / distance;
 	unsigned char blue = pixel[2] / distance;
@@ -304,9 +287,6 @@ void raycast(t_cub *cub)
     int ray;
     ray = 0;
 
-	cub->raycast.zBuffer = malloc(sizeof(double) * WIDTH);
-	if (!cub->raycast.zBuffer)
-		ft_error(cub, 1);
     while (ray < WIDTH)
     {
         raycast_calc(cub, ray);
