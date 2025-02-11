@@ -151,7 +151,7 @@ void	*routine(void *arg)
 		{
 			cub->weapon[i].frames[j] = mlx_load_png(cub->weapon[i].path[j]);
 			if (!cub->weapon[i].frames[j])
-				ft_error(cub, 1);
+				ft_error(cub, 0);
 		}
 		cub->weapon[i].tex = cub->weapon[i].frames[0];
 		j = -1;
@@ -159,14 +159,14 @@ void	*routine(void *arg)
 		{
 			cub->move[i].frames[j] = mlx_load_png(cub->move[i].path[j]);
 			if (!cub->move[i].frames[j])
-				ft_error(cub, 1);
+				ft_error(cub, 0);
 		}
 		j = -1;
 		while (++j < cub->reload.num_of_frames)
 		{
 			cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
 			if (!cub->reload.frames[j])
-				ft_error(cub, 1);
+				ft_error(cub, 0);
 		}
 		cub->move[i].tex = cub->move[i].frames[0];
 		cub->reload.tex = cub->reload.frames[0];
