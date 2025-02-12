@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 19:53:02 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/12 17:55:31 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -238,10 +238,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 	if (ray->side == 1 && ray->ray_dir.y < 0)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
-	// double tex_pos = ((draw_start - draw_end) * step);
 	double tex_pos = (draw_start - HEIGHT / 2 + line_height / 2) * step;
-	// if (door->state == OPENING || door->state == CLOSING)
-	// 	tex_pos = (draw_start - draw_end) * step;
 	y = draw_start;
 	while (y < draw_end)
 	{

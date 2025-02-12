@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/07 16:48:43 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/12 15:05:45 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,7 +150,7 @@ char *normalise_line(char *str, size_t l)
     return (ptr);
 }
 
-void normalise_map(t_map *map)
+void    normalise_map(t_map *map)
 {
     int i = 0;
     int l = longest_len(map->dup);
@@ -160,7 +160,7 @@ void normalise_map(t_map *map)
         if (ft_strlen(map->dup[i]) != l)
         {
             tmp = normalise_line(map->dup[i], l);
-            free(map->dup[i]);
+            ft_free((void **)&map->dup[i]);
             map->dup[i] = tmp;
         }
         i++;         

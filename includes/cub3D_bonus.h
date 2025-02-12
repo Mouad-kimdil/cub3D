@@ -334,7 +334,6 @@ typedef struct s_cub
 	t_doors			*doors;
 	char			*doors_path[6];
 	char			*hidden_door_path[3];
-	mlx_texture_t	*curssor;
 	mlx_texture_t	*open_hidden_png;
 	mlx_texture_t	*close_hidden_png;
 	t_player		player;
@@ -449,5 +448,6 @@ void	init_path_v3(t_cub *cub, char *path, int count, int j);
 void	ft_free(void **ptr);
 void	clean_text(t_cub *cub);
 void	free_line(char  **line);
+void	free_arr(void **arr);
 
 #endif

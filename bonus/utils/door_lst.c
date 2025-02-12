@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/25 16:31:11 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/12 17:50:13 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,13 +107,10 @@ t_doors *lst_add_door(t_doors **door, t_doors *new)
     }
     tmp = *door;
     while (tmp->next)
-    {
         tmp = tmp->next;
-    } 
     tmp->next = new;
     return (*door);
 }
-
 
 void doors_clear(t_doors *doors)
 {

@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:40:08 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/12 17:46:23 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,22 @@ void	ft_free(void **ptr)
 	{
 		free(*ptr);
 		*ptr = NULL;
+	}
+}
+
+void	free_arr(void **arr)
+{
+	int	i;
+
+	if (arr && *arr)
+	{
+		i = 0;
+		while (arr[i])
+		{
+			ft_free((void **)&arr[i]);
+			i++;
+		}
+		ft_free((void **)&arr);
 	}
 }
 
@@ -167,7 +183,7 @@ void	clean_sprites(t_cub *cub)
 	i = 0;
 	while (i < 3)
 	{
-		ft_free((void **)&cub->hands[i]);
+		ft_free((void **)&cub->hands[i].path);
 		if (cub->hands[i].tex)
 			mlx_delete_texture(cub->hands[i].tex);
 		i++;
@@ -178,15 +194,30 @@ void	clean_sprites(t_cub *cub)
 	clean_game(cub);
 }
 
+void	clean_doors(t_cub *cub)
+{
+	if (cub->open_hidden_png)
+		mlx_delete_texture(cub->open_hidden_png);
+	if (cub->close_hidden_png)
+		mlx_delete_texture(cub->close_hidden_png);
+	while (cub->doors)
+	{
+		if (cub->doors->door)
+			mlx_delete_texture(cub->doors->door);
+		cub->doors = cub->doors->next;
+	}
+}
+
 void	clean_cub(t_cub *cub)
 {
 	if (cub->map.fd >= 0)
 		close(cub->map.fd);
-	ft_free((void **)&cub->map.map);
-	ft_free((void **)&cub->map.dup);
+	arr_free(cub->map.map);
+	arr_free(cub->map.dup);
 	free_line(&cub->map.line);
 	clean_directions(cub);
 	clean_texture(cub);
+	clean_doors(cub);
 	doors_clear(cub->doors);
 	clean_sprites(cub);
 }
