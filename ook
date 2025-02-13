@@ -1,0 +1,85 @@
+libdecor-gtk-WARNING: Failed to initialize GTK
+Failed to load plugin 'libdecor-gtk.so': failed to init
+
+=================================================================
+==13261==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 2688 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f391f8338be  (<unknown module>)
+
+Direct leak of 2560 byte(s) in 4 object(s) allocated from:
+    #0 0x7f3925edaf45 in __interceptor_realloc.part.0 (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdaf45)
+    #1 0x7f39230d7628 in FcPatternObjectInsertElt (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x25628)
+
+Direct leak of 1776 byte(s) in 74 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x41de32 in mlx_load_png (/home/hamza/cub3D/cub3D_bonus+0x41de32)
+
+Direct leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x7f39230d7589 in FcPatternObjectInsertElt (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x25589)
+
+Direct leak of 192 byte(s) in 2 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f3924ef3613 in proxy_create (/nix/store/lm734xz8svrfjys4bz6v3lbl73yf9qgp-wayland-1.23.1/lib/libwayland-client.so.0+0x6613) (BuildId: c90f0ea3778637dc8628ce80b44ca389001769e1)
+
+Direct leak of 117 byte(s) in 4 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x7f39215b290d in g_malloc (/nix/store/6qkwbcx4q47dq4scz7rk4f3nlbr5937r-glib-2.82.1/lib/libglib-2.0.so.0+0x6990d) (BuildId: d37f865a1977460f555b336b361df4a23d4a1c73)
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x415c3d in lst_new_door bonus/utils/door_lst.c:35
+
+Indirect leak of 613785600 byte(s) in 74 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x425740 in decodeGeneric.constprop.0 (/home/hamza/cub3D/cub3D_bonus+0x425740)
+
+Indirect leak of 6720 byte(s) in 210 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x7f39230c0bcf in FcConfigValues (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0xebcf)
+
+Indirect leak of 3064 byte(s) in 248 object(s) allocated from:
+    #0 0x7f3925e84208 in strdup (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0x84208)
+    #1 0x7f39230d6d37 in IA__FcValueSave (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x24d37)
+
+Indirect leak of 2304 byte(s) in 72 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f39230d7d9c in FcPatternObjectAddWithBinding (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x25d9c)
+
+Indirect leak of 1792 byte(s) in 56 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f39230d70da in FcValueListDuplicate (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x250da)
+
+Indirect leak of 384 byte(s) in 12 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f39230d6f87 in FcValueListPrepend (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x24f87)
+
+Indirect leak of 144 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f392118972d  (<unknown module>)
+    #2 0x447265646e65722e  (<unknown module>)
+
+Indirect leak of 128 byte(s) in 2 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x415c3d in lst_new_door bonus/utils/door_lst.c:35
+
+Indirect leak of 96 byte(s) in 2 object(s) allocated from:
+    #0 0x7f3925edc04f in __interceptor_malloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdc04f)
+    #1 0x7f39230d029b in FcLangSetCopy (/nix/store/237d65an1lwn51jldg7m598b2z4pna5b-fontconfig-2.15.0-lib/lib/libfontconfig.so.1+0x1e29b)
+
+Indirect leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f391f8333bd  (<unknown module>)
+    #2 0x60600001429f  (<unknown module>)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edba27 in calloc (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdba27)
+    #1 0x7f39215b2975 in g_malloc0 (/nix/store/6qkwbcx4q47dq4scz7rk4f3nlbr5937r-glib-2.82.1/lib/libglib-2.0.so.0+0x69975) (BuildId: d37f865a1977460f555b336b361df4a23d4a1c73)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3925edaf45 in __interceptor_realloc.part.0 (/nix/store/4gk773fqcsv4fh2rfkhs9bgfih86fdq8-gcc-13.3.0-lib/lib/libasan.so.8+0xdaf45)
+    #1 0x7f39215b29e5 in g_realloc (/nix/store/6qkwbcx4q47dq4scz7rk4f3nlbr5937r-glib-2.82.1/lib/libglib-2.0.so.0+0x699e5) (BuildId: d37f865a1977460f555b336b361df4a23d4a1c73)
+
+SUMMARY: AddressSanitizer: 613807989 byte(s) leaked in 767 allocation(s).

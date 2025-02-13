@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mem_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 17:46:23 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/13 13:15:58 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -218,6 +218,7 @@ void	clean_cub(t_cub *cub)
 	clean_directions(cub);
 	clean_texture(cub);
 	clean_doors(cub);
+	rays_clear(cub->doors);
 	doors_clear(cub->doors);
 	clean_sprites(cub);
 }

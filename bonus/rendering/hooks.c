@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/06 15:36:04 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/13 13:26:54 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -461,13 +461,5 @@ void	hooks(void *param)
 		handle_mouse(cub);
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);
-	t_doors *current = cub->doors;
-	while (current)
-	{
-		rays_clear(current->ray);
-		current->ray = NULL;
-		current->distance = -1;
-		current->f = 0;
-		current = current->next;
-	}
+	rays_clear(cub->doors);
 }

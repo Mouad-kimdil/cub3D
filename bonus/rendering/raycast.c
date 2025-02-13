@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 17:55:31 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/13 12:36:07 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -279,6 +279,68 @@ t_doors *find_max(t_doors *doors)
     return (max);
 }
 
+void swap_content(t_doors *tmp, t_doors *max)
+{
+    // Swap all fields between tmp and max
+    t_doors temp;
+
+    temp.distance = tmp->distance;
+    temp.f = tmp->f;
+    temp.door = tmp->door;
+    temp.pos = tmp->pos;
+    temp.prev_pr = tmp->prev_pr;
+    temp.state = tmp->state;
+    temp.ray = tmp->ray;  // Swap the ray pointer
+    temp.type = tmp->type;
+    temp.height = tmp->height;
+
+    tmp->distance = max->distance;
+    tmp->f = max->f;
+    tmp->door = max->door;
+    tmp->pos = max->pos;
+    tmp->prev_pr = max->prev_pr;
+    tmp->state = max->state;
+    tmp->ray = max->ray;  // Swap the ray pointer
+    tmp->type = max->type;
+    tmp->height = max->height;
+
+    max->distance = temp.distance;
+    max->f = temp.f;
+    max->door = temp.door;
+    max->pos = temp.pos;
+    max->prev_pr = temp.prev_pr;
+    max->state = temp.state;
+    max->ray = temp.ray;
+    max->type = temp.type;
+    max->height = temp.height;
+}
+
+void sort_doors(t_doors *doors)
+{
+	t_doors *tmp;
+	t_doors *max;
+	t_doors *cur;
+
+	tmp = doors;
+	while (tmp)
+	{
+		max = tmp;
+		cur = tmp->next;
+		while (cur)
+		{
+			if (cur->distance > tmp->distance)
+			{
+				max = cur;
+			}
+			cur = cur->next;
+		}
+
+		if (tmp != max)
+			swap_content(tmp, max);
+		tmp = tmp->next;
+	}
+}
+
 void raycast(t_cub *cub)
 {
     int ray;
@@ -296,26 +358,12 @@ void raycast(t_cub *cub)
 		cub->raycast.zBuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }
-	t_doors *sorted;
+	// t_doors *sorted;
+	// before sort
     t_doors *current;
+	sort_doors(cub->doors);
 
-	current = cub->doors;
-	sorted = NULL;
 
-	while (current)
-	{
-		t_doors *max = find_max(cub->doors);
-		t_doors *n = lst_new_door(max->ray, max->pos.x, max->pos.y, max->type);
-		n->distance = max->distance;
-		n->height = max->height;
-		n->state = max->state;
-		n->door = max->door;
-		n->f = max->f;
-		sorted = lst_add_door(&sorted, n);
-		current = current->next;
-	}
-	doors_clear(cub->doors);
-	cub->doors = sorted;
 	current = cub->doors;
 
 	while (current)

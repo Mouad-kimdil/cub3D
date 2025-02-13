@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 17:50:13 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/13 13:32:08 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,16 +126,25 @@ void doors_clear(t_doors *doors)
     }
 }
 
-void rays_clear(t_door_ray *rays)
+void rays_clear(t_doors *doors)
 {
-    t_door_ray *tmp;
-    t_door_ray *curr;
+	t_doors *tmp;
 
-    curr = rays;
-    while (curr)
+
+	tmp = doors;
+    while (tmp)
     {
-        tmp = curr;
-        curr = curr->next;
-        ft_free((void **)&tmp);
+		t_door_ray *t = tmp->ray;
+		t_door_ray *c;
+		while (t)
+		{
+			c = t;
+			t = t->next;
+			ft_free((void **)&c);
+		}
+		tmp->ray = NULL;
+		tmp->distance = -1;
+		tmp->f = 0;
+		tmp = tmp->next;
     }
 }
