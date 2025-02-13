@@ -245,7 +245,6 @@ void render_sprites(t_cub *cub)
 
 	if (cub->ray.health > 0)
 	{
-
 		cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
 		cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
 		cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
