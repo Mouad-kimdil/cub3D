@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/13 13:15:58 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/13 14:08:42 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -196,15 +196,17 @@ void	clean_sprites(t_cub *cub)
 
 void	clean_doors(t_cub *cub)
 {
+	t_doors *tmp;
 	if (cub->open_hidden_png)
 		mlx_delete_texture(cub->open_hidden_png);
 	if (cub->close_hidden_png)
 		mlx_delete_texture(cub->close_hidden_png);
-	while (cub->doors)
+	tmp = cub->doors;
+	while (tmp)
 	{
-		if (cub->doors->door)
-			mlx_delete_texture(cub->doors->door);
-		cub->doors = cub->doors->next;
+		if (tmp->door)
+			mlx_delete_texture(tmp->door);
+		tmp = tmp->next;
 	}
 }
 
