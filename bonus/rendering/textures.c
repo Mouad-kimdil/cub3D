@@ -3,21 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:13:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 18:50:31 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/14 21:44:46 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
 
-// mlx_texture_t *texture_helper(t_cub *cub, int y)
-// {
-//     mlx_texture_t *t;
-
-//     if (y )
-// }
 
 void ceil_floor_text(t_cub *cub, int ray, int f)
 {

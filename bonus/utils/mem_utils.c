@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/13 14:08:42 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/14 22:02:01 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,7 +204,7 @@ void	clean_doors(t_cub *cub)
 	tmp = cub->doors;
 	while (tmp)
 	{
-		if (tmp->door)
+		if (tmp->door && tmp->type != HIDDEN)
 			mlx_delete_texture(tmp->door);
 		tmp = tmp->next;
 	}
