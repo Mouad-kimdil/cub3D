@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/13 13:26:54 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/14 21:27:47 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,12 +213,12 @@ void draw_tile(mlx_image_t *image, float x, float y, float tile_size, uint32_t c
 
 void draw_minimap(t_cub *cub)
 {
-    cub->mmap.radius = cub->minimap->width / 2;
+    cub->mmap.radius = cub->minimap->width / 2.0;
     cub->mmap.tile_size =  8;   // Size of each tile
     cub->mmap.radar_radius = cub->mmap.radius / cub->mmap.tile_size;
     
-    cub->mmap.center.x = cub->minimap->width / 2;
-    cub->mmap.center.y = cub->minimap->height / 2;
+    cub->mmap.center.x = cub->minimap->width / 2.0;
+    cub->mmap.center.y = cub->minimap->height / 2.0;
     
     // ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
     memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
@@ -239,15 +239,15 @@ void draw_minimap(t_cub *cub)
             {
                 char tile = cub->map.map[y][x];
                 uint32_t tile_color;
-                
+
                 if (tile == '1')
-                    tile_color = BLUE;
+                  tile_color = BLUE;
                 else if (tile == '0')
-                    tile_color = WHITE;
+                  tile_color = WHITE;
                 else if (tile == 'P' || tile == 'H')
-                    tile_color = BROWN;
-				else if (tile == 'F')
-					tile_color = GREEN;
+                  tile_color = BROWN;
+                else if (tile == 'F')
+                  tile_color = GREEN;
                 else
                     continue;
                 
@@ -293,7 +293,7 @@ void	loading_screen(t_cub *cub)
 
 void	cast_ray(t_cub *cub)
 {
-	cub->ray.camera_x = 2 * (WIDTH / 2) / (double)WIDTH - 1;
+	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
 	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
 	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
 	cub->ray.map_pos.x = (int)cub->player.pos.x;

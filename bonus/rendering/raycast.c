@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/13 12:36:07 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/14 21:41:30 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ void	add_door_ray(t_cub *cub, int ray)
 	float	pr;
 
 	if (cub->raycast.side == HIT_VER)
-		pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
+		pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
 	else
-		pr = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
+		pr = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
 	t_door_ray *new = lst_new_ray(pr, cub->raycast.side, ray);
 	if (!new)
 		ft_exit(MALLOC_FAILURE, cub, 1);
@@ -96,9 +96,9 @@ void dda_perform(t_cub *cub, int ray)
 			add_door_ray(cub, ray);
 	}
 	if (cub->raycast.side == HIT_VER)
-		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2) / cub->raycast.ray_dir.x;
+		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
 	else
-		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2) / cub->raycast.ray_dir.y;
+		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
 }
 
 uint32_t get_color_fog(uint8_t *pixel, float distance)
@@ -135,7 +135,7 @@ void	pre_wall_tex(t_cub *cub)
 	if (cub->raycast.side == HIT_HOR && cub->raycast.ray_dir.y < 0)
 		cub->raycast.tx = cub->raycast.texture->width - cub->raycast.tx - 1;
 	cub->raycast.offset = 1.0 * cub->raycast.texture->height / cub->raycast.line_height;
-	cub->raycast.tex_pos = (cub->raycast.draw_start - HEIGHT / 2 + cub->raycast.line_height / 2) * cub->raycast.offset;
+	cub->raycast.tex_pos = (cub->raycast.draw_start - HEIGHT / 2.0 + cub->raycast.line_height / 2.0) * cub->raycast.offset;
 }
 
 void	walls_tex(t_cub *cub, int ray)
@@ -191,7 +191,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
 	// double tex_pos = ((draw_start - draw_end) * step);
-	double tex_pos = (draw_start - (HEIGHT / 2 -line_height / 2)) * step;
+	double tex_pos = (draw_start - (HEIGHT / 2.0 -line_height / 2.0)) * step;
 	if (door->state == OPENING || door->state == CLOSING)
 		tex_pos = (draw_start - draw_end) * step;
 	y = draw_start;
@@ -238,7 +238,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 	if (ray->side == 1 && ray->ray_dir.y < 0)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
-	double tex_pos = (draw_start - HEIGHT / 2 + line_height / 2) * step;
+	double tex_pos = (draw_start - HEIGHT / 2.0 + line_height / 2.0) * step;
 	y = draw_start;
 	while (y < draw_end)
 	{
