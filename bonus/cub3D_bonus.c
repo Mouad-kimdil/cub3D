@@ -202,8 +202,8 @@ void load_text(t_cub *cub)
 
 void set_doors_path(t_cub *cub)
 {
-	cub->hidden_door_path[0] = "assets/doors/door-close.png";
-	cub->hidden_door_path[1] = "assets/doors/door-open.png";
+	cub->hidden_door_path[0] = "assets/textures/castle.png";
+	cub->hidden_door_path[1] = "assets/doors/hidden_door.png";
 	cub->hidden_door_path[2] = NULL;
 	cub->doors_path[0] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[1] = "assets/doors/babnaslghiwan.png";

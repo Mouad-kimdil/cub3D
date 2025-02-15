@@ -124,13 +124,27 @@ void dda_perform(t_cub *cub, int ray)
 
 uint32_t get_color_fog(uint8_t *pixel, float distance)
 {
+	unsigned char red;
+	unsigned char green;
+	unsigned char blue;
+	unsigned char alpha;
+
 	if (distance < 1.0)
 		distance = 1.0;
-	unsigned char red = pixel[0] / distance;
-	unsigned char green = pixel[1] / distance;
-	unsigned char blue = pixel[2] / distance;
-	unsigned char alpha = pixel[3] / distance;
-
+	if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0 && pixel[3] == 255)
+	{
+		red = pixel[0];
+		green = pixel[1];
+		blue = pixel[2];
+		alpha = pixel[3];
+	}
+	else
+	{
+		red = pixel[0] / distance;
+		green = pixel[1] / distance;
+		blue = pixel[2] / distance;
+		alpha = pixel[3] / distance;
+	}
 	uint32_t color = (red << 24) | (green << 16) | (blue << 8) | alpha;
 	return (color);
 }
@@ -211,7 +225,6 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 	if (ray->side == 1 && ray->ray_dir.y < 0)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
-	// double tex_pos = ((draw_start - draw_end) * step);
 	double tex_pos = (draw_start - (HEIGHT / 2.0 -line_height / 2.0)) * step;
 	if (door->state == OPENING || door->state == CLOSING)
 		tex_pos = (draw_start - draw_end) * step;
@@ -221,13 +234,13 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		long tex_y = (long)tex_pos % t->height;
 		if (tex_y < 0)
 			tex_y += t->height;
-
 		tex_pos += step;
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
 			uint32_t color = get_color_fog(pixel, ray->prep_dist);
-			mlx_put_pixel(cub->img, ray->ray, y, color);
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
 	}
@@ -236,9 +249,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 {
 	int	y;
-	
-	// if (door->state == OPEN && ray->prep_dist <= 0.9)
-	// 	return ;
+
 	int line_height = (int)(HEIGHT / ray->prep_dist);
 	int draw_start = HEIGHT / 2 - line_height / 2;;
 	if (draw_start < 0)
@@ -364,19 +375,6 @@ void sort_doors(t_doors *doors)
 	}
 }
 
-void print_doors(t_cub *cub)
-{
-	t_doors *tmp = cub->doors;
-	printf("------------------\n");
-	while (tmp)
-	{
-		printf("type %s\n", tmp->type == SPRITE ? "SPRITE" : "HIDDEN");
-		printf("Distance: %f\n", tmp->distance);
-		tmp = tmp->next;
-	}
-	printf("------------------\n");
-}
-
 void raycast(t_cub *cub)
 {
     int ray;
@@ -398,8 +396,6 @@ void raycast(t_cub *cub)
 	// before sort
     t_doors *current;
 	sort_doors(cub->doors);
-	print_doors(cub);
-
 	current = cub->doors;
 
         while (current)
