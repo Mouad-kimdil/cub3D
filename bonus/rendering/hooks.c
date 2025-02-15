@@ -103,7 +103,7 @@ void update_door(t_doors *door, t_cub *cub)
 {
 	if (!door)
 		return ;
-	double speed = 1.0;
+	float speed = 1.0;
 	if (door->type == SLIDE_UP)
 	{
 		if (door->state == OPENING)
@@ -181,8 +181,8 @@ void draw_circle_border(mlx_image_t *image, int center_x, int center_y, int radi
     }
 }
 
-void draw_tile(mlx_image_t *image, double x, double y, double tile_size, uint32_t color, 
-               double center_x, double center_y, double max_radius)
+void draw_tile(mlx_image_t *image, float x, float y, float tile_size, uint32_t color, 
+               float center_x, float center_y, float max_radius)
 {
     int start_x = (int)(x * tile_size);
     int start_y = (int)(y * tile_size);
@@ -195,9 +195,9 @@ void draw_tile(mlx_image_t *image, double x, double y, double tile_size, uint32_
             int pixel_y = start_y + j;
             
             // Calculate distance from center of minimap
-            double dx = pixel_x - center_x;
-            double dy = pixel_y - center_y;
-            double distance = sqrtf(dx * dx + dy * dy);
+            float dx = pixel_x - center_x;
+            float dy = pixel_y - center_y;
+            float distance = sqrtf(dx * dx + dy * dy);
             
             if (distance <= max_radius)
             {
@@ -222,12 +222,13 @@ void draw_minimap(t_cub *cub)
     
     // ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
     memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
-    double player_x = cub->player.pos.x;
-    double player_y = cub->player.pos.y;
+    
+    float player_x = cub->player.pos.x;
+    float player_y = cub->player.pos.y;
     draw_filled_circle(cub->minimap, cub->mmap.center.x, cub->mmap.center.y, cub->mmap.radius, 0x222222B4);
     
-    double offset_x = cub->mmap.center.x / cub->mmap.tile_size - player_x;
-    double offset_y = cub->mmap.center.y / cub->mmap.tile_size - player_y;
+    float offset_x = cub->mmap.center.x / cub->mmap.tile_size - player_x;
+    float offset_y = cub->mmap.center.y / cub->mmap.tile_size - player_y;
     
     // Draw the visible tiles
     for (int y = (int)(player_y - cub->mmap.radar_radius); y <= (int)(player_y + cub->mmap.radar_radius); y++)
@@ -269,10 +270,10 @@ void	loading_screen(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
 	{
-		cub->game.element.tex_x = (int)((double)x * cub->game.tex->width / WIDTH);
+		cub->game.element.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
 		for (int y = 0; y < HEIGHT; y++)
 		{
-			cub->game.element.tex_y = (int)((double)y * cub->game.tex->height / HEIGHT);
+			cub->game.element.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
 			if (cub->game.element.tex_y >= 0 && (uint32_t)cub->game.element.tex_y < cub->game.tex->height
 				&& cub->game.element.tex_x >= 0 && (uint32_t)cub->game.element.tex_x < cub->game.tex->width)
 			{
@@ -373,7 +374,7 @@ void	hooks(void *param)
             render_hands(cub);
         else if (cub->hands[cub->sp - 1].tr == 1)
             render_weapon(cub);
-        }
+    }
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{

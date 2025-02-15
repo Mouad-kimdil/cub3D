@@ -49,12 +49,12 @@ void	render_weapon(t_cub *cub)
 	update_sprite_animation_v3(cub, delta_time);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->weapon[cub->sp - 1].element.tex_x = (int)((double)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
+        cub->weapon[cub->sp - 1].element.tex_x = (int)((float)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->weapon[cub->sp - 1].element.tex_y = (int)((double)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
+                cub->weapon[cub->sp - 1].element.tex_y = (int)((float)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->weapon[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_y < cub->weapon[cub->sp - 1].tex->height
                     && cub->weapon[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_x < cub->weapon[cub->sp - 1].tex->width)
                 {
@@ -81,12 +81,12 @@ void	render_hands(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->hands[cub->sp - 1].element.tex_x = (int)((double)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
+        cub->hands[cub->sp - 1].element.tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->hands[cub->sp - 1].element.tex_y = (int)((double)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
+                cub->hands[cub->sp - 1].element.tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->hands[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_y < cub->hands[cub->sp - 1].tex->height
                     && cub->hands[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_x < cub->hands[cub->sp - 1].tex->width)
                 {
@@ -136,12 +136,12 @@ void	render_shot(t_cub *cub)
 	update_move_animation_v4(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->shot[cub->sp - 1].element.tex_x = (int)((double)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
+        cub->shot[cub->sp - 1].element.tex_x = (int)((float)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->shot[cub->sp - 1].element.tex_y = (int)((double)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
+                cub->shot[cub->sp - 1].element.tex_y = (int)((float)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->shot[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_y < cub->shot[cub->sp - 1].tex->height
                     && cub->shot[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_x < cub->shot[cub->sp - 1].tex->width)
                 {
@@ -177,12 +177,12 @@ void	reload_weapon(t_cub *cub)
 	update_move_animation_v5(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->reload.element.tex_x = (int)((double)x * cub->reload.tex->width / WIDTH);
+        cub->reload.element.tex_x = (int)((float)x * cub->reload.tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->reload.element.tex_y = (int)((double)y * cub->reload.tex->height / HEIGHT);
+                cub->reload.element.tex_y = (int)((float)y * cub->reload.tex->height / HEIGHT);
                 if (cub->reload.element.tex_y >= 0 && (uint32_t)cub->reload.element.tex_y < cub->reload.tex->height
                     && cub->reload.element.tex_x >= 0 && (uint32_t)cub->reload.element.tex_x < cub->reload.tex->width)
                 {
@@ -210,12 +210,12 @@ void	render_move(t_cub *cub)
 	update_move_animation(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->move[cub->val].element.tex_x = (int)((double)x * cub->move[cub->val].tex->width / WIDTH);
+        cub->move[cub->val].element.tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->move[cub->val].element.tex_y = (int)((double)y * cub->move[cub->val].tex->height / HEIGHT);
+                cub->move[cub->val].element.tex_y = (int)((float)y * cub->move[cub->val].tex->height / HEIGHT);
                 if (cub->move[cub->val].element.tex_y >= 0 && (uint32_t)cub->move[cub->val].element.tex_y < cub->move[cub->val].tex->height
                     && cub->move[cub->val].element.tex_x >= 0 && (uint32_t)cub->move[cub->val].element.tex_x < cub->move[cub->val].tex->width)
                 {

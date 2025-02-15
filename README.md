@@ -54,12 +54,12 @@ struct GameMap {
     int width
     int height
     int[][] tiles    // 2D array representing the game world
-    double scale      // Conversion factor between world and minimap coordinates
+    float scale      // Conversion factor between world and minimap coordinates
 }
 
 struct Player {
-    double x, y       // World coordinates
-    double rotation   // Current facing direction
+    float x, y       // World coordinates
+    float rotation   // Current facing direction
 }
 
 struct Minimap {

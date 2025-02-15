@@ -121,12 +121,12 @@ void	load_essential(t_cub *cub)
 	cub->game.tex = mlx_load_png(cub->game.path);
 	for (int i = 0; i < 3; i++)
 	{
-		cub->hands[i].tex = mlx_load_png(cub->hands[i].path);
+		cub->hands[i].tex  = mlx_load_png(cub->hands[i].path);
 		if (!cub->hands[i].tex)
-		ft_error(cub, 1);
+			ft_error(cub, 1);
 	}
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->game.tex)
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture)
         	ft_error(cub, 1);
 }
 
@@ -202,8 +202,8 @@ void load_text(t_cub *cub)
 
 void set_doors_path(t_cub *cub)
 {
-	cub->hidden_door_path[0] = "assets/textures/castle.png";
-	cub->hidden_door_path[1] = "assets/doors/hidden_door.png";
+	cub->hidden_door_path[0] = "assets/doors/door-close.png";
+	cub->hidden_door_path[1] = "assets/doors/door-open.png";
 	cub->hidden_door_path[2] = NULL;
 	cub->doors_path[0] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[1] = "assets/doors/babnaslghiwan.png";

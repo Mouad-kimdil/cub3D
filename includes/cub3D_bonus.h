@@ -125,13 +125,13 @@ typedef struct s_dir {
   double *plane_y;
 } t_dir;
 
-typedef struct s_sprite {
-  char *path;
-  double x;
-  double y;
-  double distance;
-  mlx_texture_t *text;
-} t_sprite;
+  typedef struct s_sprite {
+    char *path;
+    double x;
+    double y;
+    double distance;
+    mlx_texture_t *text;
+  } t_sprite;
 
 typedef struct s_map {
   int fd;
@@ -369,10 +369,10 @@ void comp_read(t_cub *cub, t_map *map);
 void read_map(t_cub *cub);
 
 // raycast
-void			raycast_calc(t_cub *cub, int ray);
-void			dda_perform(t_cub *cub, int ray);
-void			walls_text(t_cub *cub, int ray);
-void			raycast(t_cub *cub);
+void raycast_calc(t_cub *cub, int ray);
+void dda_perform(t_cub *cub, int ray);
+void walls_text(t_cub *cub, int ray);
+void raycast(t_cub *cub);
 
 // hooks
 

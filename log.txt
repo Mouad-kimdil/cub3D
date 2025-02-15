@@ -1,0 +1,307 @@
+Door at (x: 4, y: 5), Type: SPRITE, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Sprite path: assets/textures/omen/omen.png, Distance: -0.00
+Sprite texture loaded successfully.
+Door at (x: 6, y: 5), Type: HIDDEN, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Door at (x: 12, y: 5), Type: HIDDEN, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Door at (x: 16, y: 5), Type: SLIDE_UP, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Door at (x: 26, y: 5), Type: SPRITE, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Sprite path: assets/textures/omen/omen.png, Distance: -0.00
+Sprite texture loaded successfully.
+Door at (x: 1, y: 7), Type: SPRITE, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Sprite path: assets/textures/omen/omen.png, Distance: -0.00
+Sprite texture loaded successfully.
+Door at (x: 2, y: 8), Type: SLIDE_UP, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Door at (x: 3, y: 20), Type: SPRITE, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Sprite path: assets/textures/omen/omen.png, Distance: -0.00
+Sprite texture loaded successfully.
+Door at (x: 1, y: 29), Type: SLIDE_UP, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Door at (x: 1, y: 31), Type: SPRITE, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+Sprite path: assets/textures/omen/omen.png, Distance: -0.00
+Sprite texture loaded successfully.
+Door at (x: 2, y: 33), Type: SLIDE_UP, State: CLOSE
+Distance: -1.00, Height: 1.00, Prev PR: -0.37
+Door texture loaded successfully.
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------
+------------------
+type SPRITE
+Distance: 5.000000
+type HIDDEN
+Distance: 2.500000
+type HIDDEN
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+type SPRITE
+Distance: -1.000000
+type HIDDEN
+Distance: -1.000000
+------------------

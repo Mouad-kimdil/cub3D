@@ -16,7 +16,7 @@
 void ceil_floor_text(t_cub *cub, int ray, int f)
 {
     int             y = 0;
-    double           dt;
+    float           dt;
     mlx_texture_t   *text;
     t_vector        fc_vect;
     t_vect_int      text_cord;

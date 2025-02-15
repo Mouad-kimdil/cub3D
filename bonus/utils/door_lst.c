@@ -12,20 +12,20 @@
 
 # include "../../includes/cub3D_bonus.h"
 
-size_t  lst_size(t_doors *door)
+size_t lst_size(t_doors *door)
 {
-    size_t i = 0;
-    t_doors *tmp;
+   size_t i = 0;
 
+    t_doors *tmp;
     if (!door)
         return (0);
     tmp = door;
-    while (tmp)
-    {
-        tmp = tmp->next;
-        i++;
-    } 
-    return (i);
+   while (tmp)
+   {
+    i++;
+    tmp = tmp->next;
+   } 
+   return (i);
 }
 
 t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
@@ -61,7 +61,7 @@ t_doors *get_last_door(t_doors *doors)
     return (tmp);
 }
 
-t_door_ray *lst_new_ray(double pre, int side, int ray)
+t_door_ray *lst_new_ray(float pre, int side, int ray)
 {
     t_door_ray *new = malloc(sizeof(t_door_ray));
     if (!new)
@@ -129,7 +129,6 @@ void doors_clear(t_doors *doors)
 void rays_clear(t_doors *doors)
 {
 	t_doors *tmp;
-
 
 	tmp = doors;
     while (tmp)

@@ -177,9 +177,6 @@ void	clean_sprites(t_cub *cub)
 {
 	int	i;
 
-	// ft_free((void **)&cub->sprite.path);
-	// if (cub->sprite.text)
-	// 	mlx_delete_texture(cub->sprite.text);
 	i = 0;
 	while (i < 3)
 	{

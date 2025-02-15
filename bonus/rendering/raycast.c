@@ -50,7 +50,7 @@ void	raycast_calc(t_cub *cub, int ray)
 
 void	add_door_ray(t_cub *cub, int ray)
 {
-	double	pr;
+	float	pr;
 
 	if (cub->raycast.side == HIT_VER)
 		pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
@@ -76,11 +76,6 @@ void	add_door_ray(t_cub *cub, int ray)
 
 void calc_sprite(t_cub *cub)
 {
-	// t_sprite sprite;
-	// sprite.distance = (cub->player.pos.x - sprite.x) * (cub->player.pos.x - sprite.x) + (cub->player.pos.y - sprite.y) * (cub->player.pos.y - sprite.y);
-	// sprite.distance = sqrt(sprite.distance);
-	// sprite.distance *= cos(cub->raycast.camera_x);
-	// cub->sprite.sprite = lst_add_sprite(&cub->sprite.sprite, sprite);
 	t_doors *tmp = cub->doors;
 	while (tmp)
 	{
@@ -127,7 +122,7 @@ void dda_perform(t_cub *cub, int ray)
 		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
 }
 
-uint32_t	get_color_fog(uint8_t *pixel, double distance)
+uint32_t get_color_fog(uint8_t *pixel, float distance)
 {
 	if (distance < 1.0)
 		distance = 1.0;
@@ -226,6 +221,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		long tex_y = (long)tex_pos % t->height;
 		if (tex_y < 0)
 			tex_y += t->height;
+
 		tex_pos += step;
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
@@ -270,6 +266,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 		long tex_y = (long)tex_pos % t->height;
 		if (tex_y < 0)
 			tex_y += t->height;
+
 		tex_pos += step;
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
@@ -403,7 +400,6 @@ void raycast(t_cub *cub)
 	sort_doors(cub->doors);
 	print_doors(cub);
 
-	sort_doors(cub->doors);
 	current = cub->doors;
 
         while (current)
