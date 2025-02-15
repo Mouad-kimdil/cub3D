@@ -418,5 +418,7 @@ void ft_free(void **ptr);
 void clean_text(t_cub *cub);
 void free_line(char **line);
 void free_arr(void **arr);
+void	render_shot(t_cub *cub);
+void	reload_weapon(t_cub *cub);
 
 #endif

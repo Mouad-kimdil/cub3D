@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 04:36:29 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 05:16:35 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -351,8 +351,7 @@ void sort_doors(t_doors *doors)
 	t_doors *cur;
 
 	tmp = doors;
-	while (tmp)
-	{
+	while (tmp) {
 		max = tmp;
 		cur = tmp->next;
 		while (cur)
@@ -368,6 +367,19 @@ void sort_doors(t_doors *doors)
 			swap_content(tmp, max);
 		tmp = tmp->next;
 	}
+}
+
+void print_doors(t_cub *cub)
+{
+	t_doors *tmp = cub->doors;
+	printf("------------------\n");
+	while (tmp)
+	{
+		printf("type %s\n", tmp->type == SPRITE ? "SPRITE" : "HIDDEN");
+		printf("Distance: %f\n", tmp->distance);
+		tmp = tmp->next;
+	}
+	printf("------------------\n");
 }
 
 void raycast(t_cub *cub)
@@ -391,28 +403,31 @@ void raycast(t_cub *cub)
 	// before sort
     t_doors *current;
 	sort_doors(cub->doors);
-
+	print_doors(cub);
 
 	current = cub->doors;
 
         while (current)
 		{
-          if (current->type == SPRITE)
-		  {
-            render_sprites(cub, current->sprite);
-		  }
-          else
-		  {
-            t_door_ray *t = current->ray;
-            while (t)
+			if (current->distance > 0)
 			{
-              if (current->type == SLIDE_UP)
-                door_text(cub, t, current);
-              else if (current->type == HIDDEN)
-                door_t(cub, t, current);
-              t = t->next;
-            }
-		  }
+     	     	if (current->type == SPRITE)
+		  		{
+            		render_sprites(cub, current->sprite);
+		  		}
+          		else
+		  		{
+     		    	t_door_ray *t = current->ray;
+     		    	while (t)
+					{
+    	    			if (current->type == SLIDE_UP)
+           		    		door_text(cub, t, current);
+              			else if (current->type == HIDDEN)
+                			door_t(cub, t, current);
+              			t = t->next;
+            		}
+		  		}
+			}
           current = current->next;
         }
 }

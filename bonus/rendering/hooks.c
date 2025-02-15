@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 04:15:34 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 05:12:21 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -363,9 +363,18 @@ void	hooks(void *param)
 		loading_screen(cub);
 	else
 	{
-		// render_sprites(cub);
 		draw_crosshair(cub);
-	}
+        if (cub->reload.check == 1)
+            reload_weapon(cub);
+        else if (cub->shot[cub->sp - 1].check == 1)
+            render_shot(cub);
+        else if (cub->move[cub->val].tr == 1)
+            render_move(cub);
+        else if (cub->hands[cub->sp - 1].tr == 0)
+            render_hands(cub);
+        else if (cub->hands[cub->sp - 1].tr == 1)
+            render_weapon(cub);
+        }
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{

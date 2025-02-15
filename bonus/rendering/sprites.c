@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/15 04:37:45 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 05:11:34 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -300,16 +300,6 @@ void render_sprites(t_cub *cub, t_sprite sprite)
 			stripe++;
 		}
 	}
-	if (cub->reload.check == 1)
-		reload_weapon(cub);
-	else if (cub->shot[cub->sp - 1].check == 1)
-		render_shot(cub);
-	else if (cub->move[cub->val].tr == 1)
-		render_move(cub);
-	else if (cub->hands[cub->sp - 1].tr == 0)
-		render_hands(cub);
-	else if (cub->hands[cub->sp - 1].tr == 1)
-		render_weapon(cub);
 }
 
 void	init_path_v2(t_cub *cub, char *path, int count, int j)
