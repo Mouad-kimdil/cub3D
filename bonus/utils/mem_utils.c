@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/14 22:02:01 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 02:40:56 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,6 +220,7 @@ void	clean_cub(t_cub *cub)
 	clean_directions(cub);
 	clean_texture(cub);
 	clean_doors(cub);
+	clean_shot(cub);
 	rays_clear(cub->doors);
 	doors_clear(cub->doors);
 	clean_sprites(cub);
