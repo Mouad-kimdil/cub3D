@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 15:01:55 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/15 04:36:50 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,15 +158,15 @@ void	*routine(void *arg)
 		}
 		cub->move[i].tex = cub->move[i].frames[0];
 	}
-	j = -1;
-	while (++j < cub->reload.num_of_frames)
-	{
-		cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
-		if (!cub->reload.frames[j])
-			ft_error(cub, 0);
-	}
-	cub->reload.tex = cub->reload.frames[0];
-	x = 0;
+    j = -1;
+    while (++j < cub->reload.num_of_frames) {
+    	cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
+    	if (!cub->reload.frames[j])
+        	ft_error(cub, 0);
+    }
+    cub->reload.tex = cub->reload.frames[0];
+
+    x = 0;
 	while (x < 2)
 	{
 		j = -1;

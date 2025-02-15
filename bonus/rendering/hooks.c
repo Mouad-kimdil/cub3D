@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/06 15:36:04 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/15 05:12:21 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -216,8 +216,11 @@ void draw_minimap(t_cub *cub)
     cub->mmap.radius = cub->minimap->width / 2.0;
     cub->mmap.tile_size =  8;   // Size of each tile
     cub->mmap.radar_radius = cub->mmap.radius / cub->mmap.tile_size;
+    
     cub->mmap.center.x = cub->minimap->width / 2.0;
     cub->mmap.center.y = cub->minimap->height / 2.0;
+    
+    // ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
     memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
     double player_x = cub->player.pos.x;
     double player_y = cub->player.pos.y;
@@ -235,15 +238,15 @@ void draw_minimap(t_cub *cub)
             {
                 char tile = cub->map.map[y][x];
                 uint32_t tile_color;
-                
+
                 if (tile == '1')
-                    tile_color = BLUE;
+                  tile_color = BLUE;
                 else if (tile == '0')
-                    tile_color = WHITE;
+                  tile_color = WHITE;
                 else if (tile == 'P' || tile == 'H')
-                    tile_color = BROWN;
-				else if (tile == 'F')
-					tile_color = GREEN;
+                  tile_color = BROWN;
+                else if (tile == 'F')
+                  tile_color = GREEN;
                 else
                     continue;
                 
@@ -289,7 +292,7 @@ void	loading_screen(t_cub *cub)
 
 void	cast_ray(t_cub *cub)
 {
-	cub->ray.camera_x = 2.0 * ((double)WIDTH / 2.0) / (double)WIDTH - 1.0;
+	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
 	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
 	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
 	cub->ray.map_pos.x = (int)cub->player.pos.x;
@@ -360,7 +363,7 @@ void	hooks(void *param)
 	else
 	{
 		draw_crosshair(cub);
-		if (cub->reload.check == 1)
+        if (cub->reload.check == 1)
             reload_weapon(cub);
         else if (cub->shot[cub->sp - 1].check == 1)
             render_shot(cub);
@@ -370,12 +373,13 @@ void	hooks(void *param)
             render_hands(cub);
         else if (cub->hands[cub->sp - 1].tr == 1)
             render_weapon(cub);
-	}
+        }
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
         mlx_delete_image(cub->mlx, cub->img);
+        mlx_delete_image(cub->mlx, cub->minimap);
 		mlx_terminate(cub->mlx);
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);

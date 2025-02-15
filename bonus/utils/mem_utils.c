@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mem_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 17:46:23 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/15 04:41:11 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -177,6 +177,9 @@ void	clean_sprites(t_cub *cub)
 {
 	int	i;
 
+	// ft_free((void **)&cub->sprite.path);
+	// if (cub->sprite.text)
+	// 	mlx_delete_texture(cub->sprite.text);
 	i = 0;
 	while (i < 3)
 	{
