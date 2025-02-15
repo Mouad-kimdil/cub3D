@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 02:40:56 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 04:41:11 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -177,9 +177,9 @@ void	clean_sprites(t_cub *cub)
 {
 	int	i;
 
-	ft_free((void **)&cub->sprite.path);
-	if (cub->sprite.text)
-		mlx_delete_texture(cub->sprite.text);
+	// ft_free((void **)&cub->sprite.path);
+	// if (cub->sprite.text)
+	// 	mlx_delete_texture(cub->sprite.text);
 	i = 0;
 	while (i < 3)
 	{
@@ -204,8 +204,14 @@ void	clean_doors(t_cub *cub)
 	tmp = cub->doors;
 	while (tmp)
 	{
-		if (tmp->door && tmp->type != HIDDEN)
+		if (tmp->door && tmp->type == SLIDE_UP)
 			mlx_delete_texture(tmp->door);
+		if (tmp->type == SPRITE)
+		{
+			ft_free((void **)&tmp->sprite.path);
+			if (tmp->sprite.text)
+				mlx_delete_texture(tmp->sprite.text);
+		}
 		tmp = tmp->next;
 	}
 }

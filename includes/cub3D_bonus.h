@@ -181,6 +181,7 @@ typedef enum e_door_state {
 typedef enum e_door_type {
   SLIDE_UP,
   HIDDEN,
+  SPRITE,
 } t_door_type;
 
 typedef struct s_door_ray {
@@ -201,6 +202,7 @@ typedef struct s_doors {
   float prev_pr;
   mlx_texture_t *door;
   t_door_state state;
+  t_sprite sprite;
   struct s_doors *next;
 } t_doors;
 
@@ -399,7 +401,7 @@ void init_sprite_v1(t_cub *cub);
 void init_path_v1(t_cub *cub, char *path, int count, int j);
 void init_sptite_v2(t_cub *cub);
 void init_path_v2(t_cub *cub, char *path, int count, int j);
-void render_sprites(t_cub *cub);
+void render_sprites(t_cub *cub, t_sprite sprite);
 void render_move(t_cub *cub);
 void update_move_animation(t_cub *cub);
 void render_hands(t_cub *cub);

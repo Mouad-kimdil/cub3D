@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 02:44:22 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 04:36:50 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,9 @@ void    find_player(t_cub *cub)
 		{
 			dir	= cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
-				set_player_dir(cub, dir, x, y);
-            if (dir == 'F')
 			{
-				cub->sprite.x = x + 0.5;
-				cub->sprite.y = y + 0.5;
+				set_player_dir(cub, dir, x, y);
+				return ;
 			}
 			x++;
 		}
@@ -120,7 +118,6 @@ void	load_essential(t_cub *cub)
     cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
-	cub->sprite.text = mlx_load_png(cub->sprite.path);
 	cub->game.tex = mlx_load_png(cub->game.path);
 	for (int i = 0; i < 3; i++)
 	{
@@ -173,7 +170,6 @@ void	*routine(void *arg)
 	while (x < 2)
 	{
 		j = -1;
-		printf("%d -- %d\n", cub->shot[x].num_of_frames, x);
 		while (++j < cub->shot[x].num_of_frames)
 		{
 			cub->shot[x].frames[j] = mlx_load_png(cub->shot[x].path[j]);
@@ -251,6 +247,17 @@ void build_doors(t_cub *cub)
 						ft_error(cub, 1);
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
+			}
+			if (map[i][j] == 'F')
+			{
+				new = lst_new_door(NULL, j, i, SPRITE);
+				if (!new->door)
+					ft_error(cub, 1);
+				new->sprite.path = ft_strdup("assets/textures/omen/omen.png");
+				new->sprite.text = mlx_load_png(new->sprite.path);
+				if (!new->sprite.text)
+					ft_error(cub, 1);
+				cub->doors = lst_add_door(&cub->doors, new);
 			}
 		}
 	}

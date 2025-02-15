@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/14 21:41:30 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 04:36:29 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,28 @@ void	add_door_ray(t_cub *cub, int ray)
 	}
 }
 
+void calc_sprite(t_cub *cub)
+{
+	// t_sprite sprite;
+	// sprite.distance = (cub->player.pos.x - sprite.x) * (cub->player.pos.x - sprite.x) + (cub->player.pos.y - sprite.y) * (cub->player.pos.y - sprite.y);
+	// sprite.distance = sqrt(sprite.distance);
+	// sprite.distance *= cos(cub->raycast.camera_x);
+	// cub->sprite.sprite = lst_add_sprite(&cub->sprite.sprite, sprite);
+	t_doors *tmp = cub->doors;
+	while (tmp)
+	{
+		if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
+		{
+			tmp->sprite.x = cub->raycast.map_pos.x + 0.5;
+			tmp->sprite.y = cub->raycast.map_pos.y + 0.5;
+			tmp->distance = (cub->player.pos.x - tmp->sprite.x) * (cub->player.pos.x - tmp->sprite.x) + (cub->player.pos.y - tmp->sprite.y) * (cub->player.pos.y - tmp->sprite.y);
+			tmp->distance = sqrt(tmp->distance);
+			break ;
+		}
+		tmp = tmp->next;
+	}
+}
+
 void dda_perform(t_cub *cub, int ray)
 {
 	while (!cub->raycast.hit)
@@ -94,6 +116,10 @@ void dda_perform(t_cub *cub, int ray)
 			cub->raycast.hit = 1;
 		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P' || cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'H') 
 			add_door_ray(cub, ray);
+		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'F')
+		{
+			calc_sprite(cub);
+		}
 	}
 	if (cub->raycast.side == HIT_VER)
 		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
@@ -293,6 +319,7 @@ void swap_content(t_doors *tmp, t_doors *max)
     temp.ray = tmp->ray;  // Swap the ray pointer
     temp.type = tmp->type;
     temp.height = tmp->height;
+	temp.sprite = tmp->sprite;
 
     tmp->distance = max->distance;
     tmp->f = max->f;
@@ -303,6 +330,7 @@ void swap_content(t_doors *tmp, t_doors *max)
     tmp->ray = max->ray;  // Swap the ray pointer
     tmp->type = max->type;
     tmp->height = max->height;
+	tmp->sprite = max->sprite;
 
     max->distance = temp.distance;
     max->f = temp.f;
@@ -313,6 +341,7 @@ void swap_content(t_doors *tmp, t_doors *max)
     max->ray = temp.ray;
     max->type = temp.type;
     max->height = temp.height;
+	max->sprite = temp.sprite;
 }
 
 void sort_doors(t_doors *doors)
@@ -366,17 +395,24 @@ void raycast(t_cub *cub)
 
 	current = cub->doors;
 
-	while (current)
-	{
-		t_door_ray *t = current->ray;
-		while (t)
+        while (current)
 		{
-			if (current->type == SLIDE_UP)
-				door_text(cub, t, current);
-			else
-				door_t(cub, t, current);
-			t = t->next;
-		}
-		current = current->next;
-	}
+          if (current->type == SPRITE)
+		  {
+            render_sprites(cub, current->sprite);
+		  }
+          else
+		  {
+            t_door_ray *t = current->ray;
+            while (t)
+			{
+              if (current->type == SLIDE_UP)
+                door_text(cub, t, current);
+              else if (current->type == HIDDEN)
+                door_t(cub, t, current);
+              t = t->next;
+            }
+		  }
+          current = current->next;
+        }
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/12 15:05:45 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/15 02:58:37 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ char **dup_map(t_map *map)
     int i = 0;
     while (map->map[i])
     {
-        dup_map[i] = strdup(map->map[i]);
+        dup_map[i] = ft_strdup(map->map[i]);
         if (!dup_map[i])
             return (NULL); // free in failure
         i++;

@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/14 21:27:47 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 04:15:34 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -363,7 +363,7 @@ void	hooks(void *param)
 		loading_screen(cub);
 	else
 	{
-		render_sprites(cub);
+		// render_sprites(cub);
 		draw_crosshair(cub);
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);
@@ -371,6 +371,7 @@ void	hooks(void *param)
 	{
 		mlx_close_window(cub->mlx);
         mlx_delete_image(cub->mlx, cub->img);
+        mlx_delete_image(cub->mlx, cub->minimap);
 		mlx_terminate(cub->mlx);
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);

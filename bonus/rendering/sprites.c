@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/15 01:36:48 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/15 04:37:45 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -238,7 +238,7 @@ void	render_move(t_cub *cub)
     }
 }
 
-void render_sprites(t_cub *cub)
+void render_sprites(t_cub *cub, t_sprite sprite)
 {
 	int stripe;
 	int y;
@@ -246,8 +246,8 @@ void render_sprites(t_cub *cub)
 	if (cub->ray.health > 0)
 	{
 
-		cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
-		cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
+		cub->vars.sprite_x = sprite.x - cub->player.pos.x;
+		cub->vars.sprite_y = sprite.y - cub->player.pos.y;
 		cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
 		cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
 		cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
@@ -269,20 +269,20 @@ void render_sprites(t_cub *cub)
 		stripe = cub->vars.draw_start_x;
 		while (stripe < cub->vars.draw_end_x)
 		{
-			cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
+			cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite.text->width / cub->vars.sprite_width) / 256);
 			if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
 			{
 				y = cub->vars.draw_start_y;
 				while (y < cub->vars.draw_end_y)
 				{
 					cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
-					cub->vars.element.tex_y = ((cub->vars.element.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
+					cub->vars.element.tex_y = ((cub->vars.element.d * sprite.text->height) / cub->vars.sprite_height) / 256;
 					if (cub->vars.element.tex_y < 0)
-						cub->vars.element.tex_y += cub->sprite.text->height;
-					if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < cub->sprite.text->height
-						&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < cub->sprite.text->width)
+						cub->vars.element.tex_y += sprite.text->height;
+					if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < sprite.text->height
+						&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < sprite.text->width)
 					{
-						cub->vars.element.colors.pixel = &cub->sprite.text->pixels[(cub->vars.element.tex_y * cub->sprite.text->width + cub->vars.element.tex_x) * 4];
+						cub->vars.element.colors.pixel = &sprite.text->pixels[(cub->vars.element.tex_y * sprite.text->width + cub->vars.element.tex_x) * 4];
 						cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
 						cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
 						cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
@@ -332,7 +332,6 @@ void	init_path_v2(t_cub *cub, char *path, int count, int j)
 
 void	init_sptite_v2(t_cub *cub)
 {
-	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
 	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 21, 0);
 	cub->move[0].current_frame = 0;
