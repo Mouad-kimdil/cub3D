@@ -61,11 +61,11 @@ typedef struct s_vect_int
 typedef struct s_raycast
 {
     t_vect_int  	map_pos;
-	float			camera_x; // normalize the value between left most ray and right most ray (-1, 1)
+	double			camera_x; // normalize the value between left most ray and right most ray (-1, 1)
     t_vector    	ray_dir;
     t_vector    	delta_dist;
     t_vector    	side_dist;
-	float			perp_wall_dist; // the distance to walls
+	double			perp_wall_dist; // the distance to walls
     t_vect_int  	step;
 	int				hit; // variable to stop the raycast loop
 	int				side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
@@ -117,8 +117,8 @@ typedef struct s_player
 	t_vector pos;
 	t_vector dir;
 	t_vector plan;
-	float	move_speed;
-	float	rot_speed;
+	double	move_speed;
+	double	rot_speed;
 } t_player;
 
 

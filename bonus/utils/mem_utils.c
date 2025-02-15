@@ -177,9 +177,6 @@ void	clean_sprites(t_cub *cub)
 {
 	int	i;
 
-	ft_free((void **)&cub->sprite.path);
-	if (cub->sprite.text)
-		mlx_delete_texture(cub->sprite.text);
 	i = 0;
 	while (i < 3)
 	{
@@ -196,15 +193,23 @@ void	clean_sprites(t_cub *cub)
 
 void	clean_doors(t_cub *cub)
 {
+	t_doors *tmp;
 	if (cub->open_hidden_png)
 		mlx_delete_texture(cub->open_hidden_png);
 	if (cub->close_hidden_png)
 		mlx_delete_texture(cub->close_hidden_png);
-	while (cub->doors)
+	tmp = cub->doors;
+	while (tmp)
 	{
-		if (cub->doors->door)
-			mlx_delete_texture(cub->doors->door);
-		cub->doors = cub->doors->next;
+		if (tmp->door && tmp->type == SLIDE_UP)
+			mlx_delete_texture(tmp->door);
+		if (tmp->type == SPRITE)
+		{
+			ft_free((void **)&tmp->sprite.path);
+			if (tmp->sprite.text)
+				mlx_delete_texture(tmp->sprite.text);
+		}
+		tmp = tmp->next;
 	}
 }
 
@@ -218,6 +223,8 @@ void	clean_cub(t_cub *cub)
 	clean_directions(cub);
 	clean_texture(cub);
 	clean_doors(cub);
+	clean_shot(cub);
+	rays_clear(cub->doors);
 	doors_clear(cub->doors);
 	clean_sprites(cub);
 }

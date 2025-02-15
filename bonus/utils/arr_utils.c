@@ -25,12 +25,12 @@ char **add_arr(char **arr, char *str)
                 return (NULL);
         while (arr && arr[i])
         {
-                new_arr[i] = strdup(arr[i]);
+                new_arr[i] = ft_strdup(arr[i]);
                 i++;
         }
         arr_free(arr);
         if (str)
-                new_arr[i++] = strdup(str);
+                new_arr[i++] = ft_strdup(str);
         new_arr[i] = NULL; 
         return (new_arr);
 }

@@ -12,10 +12,10 @@ CMakeFiles/mlx42.dir/lib/glad/glad.c.o: \
  /usr/include/bits/types/__mbstate_t.h \
  /usr/include/bits/types/__fpos64_t.h /usr/include/bits/types/__FILE.h \
  /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
- /usr/include/bits/stdio_lim.h /usr/include/bits/floatn.h \
- /usr/include/bits/floatn-common.h /usr/include/bits/stdio.h \
+ /usr/include/bits/stdio_lim.h /usr/include/bits/doublen.h \
+ /usr/include/bits/doublen-common.h /usr/include/bits/stdio.h \
  /usr/include/stdlib.h /usr/include/bits/stdlib-bsearch.h \
- /usr/include/bits/stdlib-float.h /usr/include/string.h \
+ /usr/include/bits/stdlib-double.h /usr/include/string.h \
  /home/hamza/cub3D/MLX42/include/glad/glad.h \
  /home/hamza/cub3D/MLX42/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stdint.h \

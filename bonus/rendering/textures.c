@@ -12,17 +12,10 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-// mlx_texture_t *texture_helper(t_cub *cub, int y)
-// {
-//     mlx_texture_t *t;
-
-//     if (y )
-// }
-
 void ceil_floor_text(t_cub *cub, int ray, int f)
 {
     int             y = 0;
-    float           dt;
+    double           dt;
     mlx_texture_t   *text;
     t_vector        fc_vect;
     t_vect_int      text_cord;

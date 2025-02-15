@@ -23,14 +23,11 @@ int     check_texture(t_map *map)
     texts[2] = map->west_texture;
     texts[3] = map->east_texture;
     texts[4] = NULL;
-
     while (texts[i])
     {
         fd = open(texts[i], O_RDONLY);
         if (fd == -1)
-        {
             return (1);
-        }
         close(fd);
         i++;
     }
@@ -43,13 +40,9 @@ int    check_boundries(char *line)
     char *a = line;
     char *b = line + l -1;
     while (a && *a && ft_is_space(*a))
-    {
         a++;
-    }
     while (b && *b && ft_is_space(*b))
-    {
         b--;
-    }
     if (*a == '1' && *b == '1')
         return (0);
     return (1);
@@ -65,7 +58,6 @@ int count_char(char *str)
             j++;
         i++;
     }
-
     return (j);
 }
 
@@ -105,7 +97,7 @@ char **dup_map(t_map *map)
     int i = 0;
     while (map->map[i])
     {
-        dup_map[i] = strdup(map->map[i]);
+        dup_map[i] = ft_strdup(map->map[i]);
         if (!dup_map[i])
             return (NULL); // free in failure
         i++;

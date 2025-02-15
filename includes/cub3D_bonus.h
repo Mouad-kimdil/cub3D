@@ -74,8 +74,8 @@ typedef struct s_vector
 
 typedef struct s_vect_int
 {
-        int x;
-        int y;
+	int x;
+	int y;
 } t_vect_int;
 
 typedef struct s_colors
@@ -89,7 +89,7 @@ typedef struct s_colors
 
 typedef	struct s_ray
 {
-	float		camera_x;
+	double		camera_x;
 	t_vector	ray_dir;
 	t_vector	delta_dist;
 	t_vect_int	map_pos;
@@ -97,7 +97,7 @@ typedef	struct s_ray
     t_vector    side_dist;
 	int			hit;
 	int			side;
-	float		perp_wall_dist;
+	double		perp_wall_dist;
 	int			check;
 	int			health;
 }	t_ray;
@@ -105,11 +105,11 @@ typedef	struct s_ray
 typedef struct s_raycast
 {
     t_vect_int  map_pos;
-	float		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
+	double		camera_x; // normalize the value between left most ray and right most ray (-1, 1)
     t_vector    ray_dir;
     t_vector    delta_dist;
     t_vector    side_dist;
-	float		perp_wall_dist; // the distance to walls
+	double		perp_wall_dist; // the distance to walls
     t_vect_int  step;
 	int			hit; // variable to stop the raycast loop
 	int			side; //  indicates which type of grid line the ray has just crossed (0 vertical grid 1 horizontal grid)
@@ -182,8 +182,8 @@ typedef struct s_player
 	t_vector pos;
 	t_vector dir;
 	t_vector plan;
-	float	move_speed;
-	float	rot_speed;
+	double	move_speed;
+	double	rot_speed;
 } t_player;
 
 
@@ -199,11 +199,12 @@ typedef enum e_door_type
 {
 	SLIDE_UP,
 	HIDDEN,
+	SPRITE,
 } t_door_type;
 
 typedef struct s_door_ray
 {
-	float				prep_dist;
+	double				prep_dist;
 	int					side;
 	t_vector			ray_dir;
 	int 				ray;
@@ -216,18 +217,19 @@ typedef struct s_doors
 	t_vect_int		pos;
 	t_door_ray		*ray;
 	t_door_type		type;
-	float			distance;
+	double			distance;
 	int				f;
-	float			height;
-	float			prev_pr;
+	double			height;
+	double			prev_pr;
 	mlx_texture_t	*door;
 	t_door_state	state;
+	t_sprite		sprite;
 	struct s_doors	*next;
 } t_doors;
 
 typedef struct s_minimap
 {
-	float		radius;
+	double		radius;
 	int			tile_size;
 	int			radar_radius;
 	t_vector	center;
@@ -355,99 +357,99 @@ typedef struct s_cub
 
 //utils
 
-void    ft_putstr_fd(const char *str, int fd);
-int     ft_strlen(char *str);
-void    ft_exit(const char *msg, t_cub *cub, int flag);
-void    ft_error(t_cub *cub, int flag);
-int     ft_strcmp(const char *s1, const char *s2);
-int     starts_with(char *line, char *str);
-char    **ft_split(char const *s);
-int     ft_strncmp(const char *s1, const char *s2, size_t n);
-int     ft_is_space(char c);
-int     arr_len(char **arr);
-char	**ft_splitv2(char const *s, char c);
-char	*ft_strrchr(char *s, int c);
-void    clean_cub(t_cub *cub);
-char    **add_arr(char **arr, char *str);
-int     str_include(char *str, char c);
-void    *ft_memset(void *str, int c, size_t n);
-void    free_line(char  **line);
+void			ft_putstr_fd(const char *str, int fd);
+int				ft_strlen(char *str);
+void			ft_exit(const char *msg, t_cub *cub, int flag);
+void			ft_error(t_cub *cub, int flag);
+int				ft_strcmp(const char *s1, const char *s2);
+int				starts_with(char *line, char *str);
+char			**ft_split(char const *s);
+int				ft_strncmp(const char *s1, const char *s2, size_t n);
+int				ft_is_space(char c);
+int				arr_len(char **arr);
+char			**ft_splitv2(char const *s, char c);
+char			*ft_strrchr(char *s, int c);
+void			clean_cub(t_cub *cub);
+char			**add_arr(char **arr, char *str);
+int				str_include(char *str, char c);
+void			*ft_memset(void *str, int c, size_t n);
+void			free_line(char **line);
 
-//parsing
-int     check_extension(char *file, char *end);
-void    basic_parse(t_cub *cub, int ac, char **av);
-void    arr_free(char **str);
-char    *rm_new_line(t_cub * cub, char *str);
-int     empty_line(char *line);
-int     only_one(char *str);
-int     only_digit(char *str);
-void    init_info(char *info[8]);
-int     check_line(t_cub *cub, t_map *map, char *line);
-int     set_info(char **key, char *line, t_cub * cub);
-void    set_info_helper(char *value, t_cub *cub, char *key);
-void    parse_map_content(t_cub *cub);
-int     is_valid_map(t_map *map);
-void	img_prepare(t_cub *cub); 
-void	check_color(t_cub *cub, char **rgb);
-int		color_set(t_cub *cub, t_color *color, char *clean_line);
-int		check_colors(t_color *color);
-int		only_map_chars(char *str);
-int		set_grid(t_map *map);
-int		check_rest(t_map *map);
-void	comp_read(t_cub *cub, t_map *map);
-void	read_map(t_cub *cub);
-
+// parsing
+int				check_extension(char *file, char *end);
+void			basic_parse(t_cub *cub, int ac, char **av);
+void			arr_free(char **str);
+char			*rm_new_line(t_cub *cub, char *str);
+int				empty_line(char *line);
+int				only_one(char *str);
+int				only_digit(char *str);
+void			init_info(char *info[7]);
+int				check_line(t_cub *cub, t_map *map, char *line);
+int				set_info(char **key, char *line, t_cub *cub);
+void			set_info_helper(char *value, t_cub *cub, char *key);
+void			parse_map_content(t_cub *cub);
+int				is_valid_map(t_map *map);
+void			img_prepare(t_cub *cub);
+void			check_color(t_cub *cub, char **rgb);
+int				color_set(t_cub *cub, t_color *color, char *clean_line);
+int				check_colors(t_color *color);
+int				only_map_chars(char *str);
+int				set_grid(t_map *map);
+int				check_rest(t_map *map);
+void			comp_read(t_cub *cub, t_map *map);
+void			read_map(t_cub *cub);
 
 // raycast
-void raycast_calc(t_cub *cub, int ray);
-void dda_perform(t_cub *cub, int ray);
-void walls_text(t_cub *cub, int ray);
-void raycast(t_cub *cub);
+void			raycast_calc(t_cub *cub, int ray);
+void			dda_perform(t_cub *cub, int ray);
+void			walls_text(t_cub *cub, int ray);
+void			raycast(t_cub *cub);
 
 // hooks
 
-void	rotate(t_cub *cub, double rot_speed);
-void	handle_mouse(t_cub *cub);
-void	move_player_up_down(t_cub *cub, int dir);
-void	move_left_and_right(t_cub *cub, int dir);
-void	hooks(void *param);
-
+void			rotate(t_cub *cub, double rot_speed);
+void			handle_mouse(t_cub *cub);
+void			move_player_up_down(t_cub *cub, int dir);
+void			move_left_and_right(t_cub *cub, int dir);
+void			hooks(void *param);
 
 // texture
 mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 
-size_t	lst_size(t_doors *door);
-t_doors	*lst_new_door(t_door_ray *ray, int x, int y, t_door_type type);
-t_doors *lst_add_door(t_doors **door, t_doors *new);
-void	doors_clear(t_doors *doors);
-t_door_ray *lst_new_ray(float pre, int side, int ray);
-t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray);
-void		rays_clear(t_door_ray *rays);
-t_doors		*get_last_door(t_doors *doors);
-uint32_t	get_color_fog(uint8_t *pixel, float distance);
+size_t			lst_size(t_doors *door);
+t_doors			*lst_new_door(t_door_ray *ray, int x, int y, t_door_type type);
+t_doors			*lst_add_door(t_doors **door, t_doors *new);
+void			doors_clear(t_doors *doors);
+t_door_ray		*lst_new_ray(double pre, int side, int ray);
+t_door_ray		*lst_add_ray(t_door_ray **rays, t_door_ray *ray);
+void			rays_clear(t_doors *doors);
+t_doors			*get_last_door(t_doors *doors);
+uint32_t		get_color_fog(uint8_t *pixel, double distance);
 
-void	dda_prep(t_cub *cub);
-void	init_sprite_v1(t_cub *cub);
-void	init_path_v1(t_cub *cub, char *path, int count, int j);
-void	init_sptite_v2(t_cub *cub);
-void	init_path_v2(t_cub *cub, char *path, int count, int j);
-void	render_sprites(t_cub *cub);
-void	render_move(t_cub *cub);
-void	update_move_animation(t_cub *cub);
-void	render_hands(t_cub *cub);
-void	render_weapon(t_cub *cub);
-void	update_sprite_animation_v3(t_cub *cub, double delta_time);
-void	draw_crosshair(t_cub *cub);
-char	*ft_itoa(int nb);
-int		ft_len(long nb);
-char	*ft_strjoin_v2(char *s1, char *s2);
+void			dda_prep(t_cub *cub);
+void			init_sprite_v1(t_cub *cub);
+void			init_path_v1(t_cub *cub, char *path, int count, int j);
+void			init_sptite_v2(t_cub *cub);
+void			init_path_v2(t_cub *cub, char *path, int count, int j);
+void			render_sprites(t_cub *cub, t_sprite sprite);
+void			render_move(t_cub *cub);
+void			update_move_animation(t_cub *cub);
+void			render_hands(t_cub *cub);
+void			render_weapon(t_cub *cub);
+void			update_sprite_animation_v3(t_cub *cub, double delta_time);
+void			draw_crosshair(t_cub *cub);
+char			*ft_itoa(int nb);
+int				ft_len(long nb);
+char			*ft_strjoin_v2(char *s1, char *s2);
 
-void	init_sprite_v3(t_cub *cub);
-void	init_path_v3(t_cub *cub, char *path, int count, int j);
-void	ft_free(void **ptr);
-void	clean_text(t_cub *cub);
-void	free_line(char  **line);
-void	free_arr(void **arr);
+void			init_sprite_v3(t_cub *cub);
+void			init_path_v3(t_cub *cub, char *path, int count, int j);
+void			ft_free(void **ptr);
+void			clean_text(t_cub *cub);
+void			free_line(char **line);
+void			free_arr(void **arr);
+void			render_shot(t_cub *cub);
+void			reload_weapon(t_cub *cub);
 
 #endif

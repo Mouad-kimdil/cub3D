@@ -19,8 +19,8 @@ CMakeFiles/mlx42.dir/src/utils/mlx_compare.c.o: \
  /home/hamza/cub3D/MLX42/include/glad/glad.h \
  /home/hamza/cub3D/MLX42/include/KHR/khrplatform.h \
  /usr/include/GLFW/glfw3.h /usr/include/stdlib.h \
- /usr/include/bits/floatn.h /usr/include/bits/floatn-common.h \
- /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-float.h \
+ /usr/include/bits/doublen.h /usr/include/bits/doublen-common.h \
+ /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-double.h \
  /usr/include/memory.h /usr/include/stdio.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/14.2.1/include/stdarg.h \
  /usr/include/bits/types/__fpos_t.h /usr/include/bits/types/__mbstate_t.h \

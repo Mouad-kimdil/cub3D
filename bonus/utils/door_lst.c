@@ -12,20 +12,20 @@
 
 # include "../../includes/cub3D_bonus.h"
 
-size_t lst_size(t_doors *door)
+size_t  lst_size(t_doors *door)
 {
-   size_t i = 0;
-
+    size_t i = 0;
     t_doors *tmp;
+
     if (!door)
         return (0);
     tmp = door;
-   while (tmp)
-   {
-    i++;
-    tmp = tmp->next;
-   } 
-   return (i);
+    while (tmp)
+    {
+        tmp = tmp->next;
+        i++;
+    } 
+    return (i);
 }
 
 t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
@@ -61,7 +61,7 @@ t_doors *get_last_door(t_doors *doors)
     return (tmp);
 }
 
-t_door_ray *lst_new_ray(float pre, int side, int ray)
+t_door_ray *lst_new_ray(double pre, int side, int ray)
 {
     t_door_ray *new = malloc(sizeof(t_door_ray));
     if (!new)
@@ -126,16 +126,25 @@ void doors_clear(t_doors *doors)
     }
 }
 
-void rays_clear(t_door_ray *rays)
+void rays_clear(t_doors *doors)
 {
-    t_door_ray *tmp;
-    t_door_ray *curr;
+	t_doors *tmp;
 
-    curr = rays;
-    while (curr)
+
+	tmp = doors;
+    while (tmp)
     {
-        tmp = curr;
-        curr = curr->next;
-        ft_free((void **)&tmp);
+		t_door_ray *t = tmp->ray;
+		t_door_ray *c;
+		while (t)
+		{
+			c = t;
+			t = t->next;
+			ft_free((void **)&c);
+		}
+		tmp->ray = NULL;
+		tmp->distance = -1;
+		tmp->f = 0;
+		tmp = tmp->next;
     }
 }

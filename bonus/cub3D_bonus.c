@@ -71,11 +71,9 @@ void    find_player(t_cub *cub)
 		{
 			dir	= cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
-				set_player_dir(cub, dir, x, y);
-            if (dir == 'F')
 			{
-				cub->sprite.x = x + 0.5;
-				cub->sprite.y = y + 0.5;
+				set_player_dir(cub, dir, x, y);
+				return ;
 			}
 			x++;
 		}
@@ -120,18 +118,15 @@ void	load_essential(t_cub *cub)
     cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
-	cub->sprite.text = mlx_load_png(cub->sprite.path);
 	cub->game.tex = mlx_load_png(cub->game.path);
-	cub->hands[0].tex = mlx_load_png(cub->hands[0].path);
-	cub->hands[1].tex = mlx_load_png(cub->hands[1].path);
-	cub->hands[2].tex = mlx_load_png(cub->hands[2].path);
 	for (int i = 0; i < 3; i++)
 	{
+		cub->hands[i].tex = mlx_load_png(cub->hands[i].path);
 		if (!cub->hands[i].tex)
-			ft_error(cub, 1);
+		ft_error(cub, 1);
 	}
     if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->sprite.text || !cub->game.tex)
+		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture || !cub->game.tex)
         	ft_error(cub, 1);
 }
 
@@ -161,18 +156,18 @@ void	*routine(void *arg)
 			if (!cub->move[i].frames[j])
 				ft_error(cub, 0);
 		}
-		j = -1;
-		while (++j < cub->reload.num_of_frames)
-		{
-			cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
-			if (!cub->reload.frames[j])
-				ft_error(cub, 0);
-		}
 		cub->move[i].tex = cub->move[i].frames[0];
-		cub->reload.tex = cub->reload.frames[0];
 	}
-	x = -1;
-	while (++x < 2)
+	j = -1;
+	while (++j < cub->reload.num_of_frames)
+	{
+		cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
+		if (!cub->reload.frames[j])
+			ft_error(cub, 0);
+	}
+	cub->reload.tex = cub->reload.frames[0];
+	x = 0;
+	while (x < 2)
 	{
 		j = -1;
 		while (++j < cub->shot[x].num_of_frames)
@@ -182,6 +177,7 @@ void	*routine(void *arg)
 				ft_error(cub, 1);
 		}
 		cub->shot[x].tex = cub->shot[x].frames[0];
+		x++;
 	}
 	pthread_mutex_lock(&cub->game.load_mutex);
 	cub->game.loading_complete = 1;
@@ -251,6 +247,17 @@ void build_doors(t_cub *cub)
 						ft_error(cub, 1);
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
+			}
+			if (map[i][j] == 'F')
+			{
+				new = lst_new_door(NULL, j, i, SPRITE);
+				if (!new->door)
+					ft_error(cub, 1);
+				new->sprite.path = ft_strdup("assets/textures/omen/omen.png");
+				new->sprite.text = mlx_load_png(new->sprite.path);
+				if (!new->sprite.text)
+					ft_error(cub, 1);
+				cub->doors = lst_add_door(&cub->doors, new);
 			}
 		}
 	}

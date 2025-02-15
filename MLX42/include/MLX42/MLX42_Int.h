@@ -73,11 +73,11 @@ extern int32_t mlx_settings[MLX_SETTINGS_MAX];
 // A single vertex, identical to the layout in the shader.
 typedef struct vertex
 {
-	float	x;
-	float	y;
-	float	z;
-	float	u;
-	float	v;
+	double	x;
+	double	y;
+	double	z;
+	double	u;
+	double	v;
 	int8_t	tex;
 }	vertex_t;
 

@@ -49,12 +49,12 @@ void	render_weapon(t_cub *cub)
 	update_sprite_animation_v3(cub, delta_time);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->weapon[cub->sp - 1].element.tex_x = (int)((float)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
+        cub->weapon[cub->sp - 1].element.tex_x = (int)((double)x * cub->weapon[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->weapon[cub->sp - 1].element.tex_y = (int)((float)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
+                cub->weapon[cub->sp - 1].element.tex_y = (int)((double)y * cub->weapon[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->weapon[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_y < cub->weapon[cub->sp - 1].tex->height
                     && cub->weapon[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->weapon[cub->sp - 1].element.tex_x < cub->weapon[cub->sp - 1].tex->width)
                 {
@@ -81,12 +81,12 @@ void	render_hands(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->hands[cub->sp - 1].element.tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
+        cub->hands[cub->sp - 1].element.tex_x = (int)((double)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->hands[cub->sp - 1].element.tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
+                cub->hands[cub->sp - 1].element.tex_y = (int)((double)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->hands[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_y < cub->hands[cub->sp - 1].tex->height
                     && cub->hands[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].element.tex_x < cub->hands[cub->sp - 1].tex->width)
                 {
@@ -136,12 +136,12 @@ void	render_shot(t_cub *cub)
 	update_move_animation_v4(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->shot[cub->sp - 1].element.tex_x = (int)((float)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
+        cub->shot[cub->sp - 1].element.tex_x = (int)((double)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->shot[cub->sp - 1].element.tex_y = (int)((float)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
+                cub->shot[cub->sp - 1].element.tex_y = (int)((double)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
                 if (cub->shot[cub->sp - 1].element.tex_y >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_y < cub->shot[cub->sp - 1].tex->height
                     && cub->shot[cub->sp - 1].element.tex_x >= 0 && (uint32_t)cub->shot[cub->sp - 1].element.tex_x < cub->shot[cub->sp - 1].tex->width)
                 {
@@ -177,12 +177,12 @@ void	reload_weapon(t_cub *cub)
 	update_move_animation_v5(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->reload.element.tex_x = (int)((float)x * cub->reload.tex->width / WIDTH);
+        cub->reload.element.tex_x = (int)((double)x * cub->reload.tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->reload.element.tex_y = (int)((float)y * cub->reload.tex->height / HEIGHT);
+                cub->reload.element.tex_y = (int)((double)y * cub->reload.tex->height / HEIGHT);
                 if (cub->reload.element.tex_y >= 0 && (uint32_t)cub->reload.element.tex_y < cub->reload.tex->height
                     && cub->reload.element.tex_x >= 0 && (uint32_t)cub->reload.element.tex_x < cub->reload.tex->width)
                 {
@@ -210,12 +210,12 @@ void	render_move(t_cub *cub)
 	update_move_animation(cub);
 	for (int x = 0; x < WIDTH; x++)
     {
-        cub->move[cub->val].element.tex_x = (int)((float)x * cub->move[cub->val].tex->width / WIDTH);
+        cub->move[cub->val].element.tex_x = (int)((double)x * cub->move[cub->val].tex->width / WIDTH);
         if (x > 0 && x < WIDTH)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
-                cub->move[cub->val].element.tex_y = (int)((float)y * cub->move[cub->val].tex->height / HEIGHT);
+                cub->move[cub->val].element.tex_y = (int)((double)y * cub->move[cub->val].tex->height / HEIGHT);
                 if (cub->move[cub->val].element.tex_y >= 0 && (uint32_t)cub->move[cub->val].element.tex_y < cub->move[cub->val].tex->height
                     && cub->move[cub->val].element.tex_x >= 0 && (uint32_t)cub->move[cub->val].element.tex_x < cub->move[cub->val].tex->width)
                 {
@@ -238,15 +238,16 @@ void	render_move(t_cub *cub)
     }
 }
 
-void render_sprites(t_cub *cub)
+void render_sprites(t_cub *cub, t_sprite sprite)
 {
 	int stripe;
 	int y;
 
 	if (cub->ray.health > 0)
 	{
-		cub->vars.sprite_x = cub->sprite.x - cub->player.pos.x;
-		cub->vars.sprite_y = cub->sprite.y - cub->player.pos.y;
+
+		cub->vars.sprite_x = sprite.x - cub->player.pos.x;
+		cub->vars.sprite_y = sprite.y - cub->player.pos.y;
 		cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
 		cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
 		cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
@@ -268,20 +269,20 @@ void render_sprites(t_cub *cub)
 		stripe = cub->vars.draw_start_x;
 		while (stripe < cub->vars.draw_end_x)
 		{
-			cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * cub->sprite.text->width / cub->vars.sprite_width) / 256);
+			cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite.text->width / cub->vars.sprite_width) / 256);
 			if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
 			{
 				y = cub->vars.draw_start_y;
 				while (y < cub->vars.draw_end_y)
 				{
 					cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
-					cub->vars.element.tex_y = ((cub->vars.element.d * cub->sprite.text->height) / cub->vars.sprite_height) / 256;
+					cub->vars.element.tex_y = ((cub->vars.element.d * sprite.text->height) / cub->vars.sprite_height) / 256;
 					if (cub->vars.element.tex_y < 0)
-						cub->vars.element.tex_y += cub->sprite.text->height;
-					if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < cub->sprite.text->height
-						&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < cub->sprite.text->width)
+						cub->vars.element.tex_y += sprite.text->height;
+					if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < sprite.text->height
+						&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < sprite.text->width)
 					{
-						cub->vars.element.colors.pixel = &cub->sprite.text->pixels[(cub->vars.element.tex_y * cub->sprite.text->width + cub->vars.element.tex_x) * 4];
+						cub->vars.element.colors.pixel = &sprite.text->pixels[(cub->vars.element.tex_y * sprite.text->width + cub->vars.element.tex_x) * 4];
 						cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
 						cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
 						cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
@@ -299,16 +300,6 @@ void render_sprites(t_cub *cub)
 			stripe++;
 		}
 	}
-	if (cub->reload.check == 1)
-		reload_weapon(cub);
-	else if (cub->shot[cub->sp - 1].check == 1)
-		render_shot(cub);
-	else if (cub->move[cub->val].tr == 1)
-		render_move(cub);
-	else if (cub->hands[cub->sp - 1].tr == 0)
-		render_hands(cub);
-	else if (cub->hands[cub->sp - 1].tr == 1)
-		render_weapon(cub);
 }
 
 void	init_path_v2(t_cub *cub, char *path, int count, int j)
@@ -331,7 +322,6 @@ void	init_path_v2(t_cub *cub, char *path, int count, int j)
 
 void	init_sptite_v2(t_cub *cub)
 {
-	cub->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
 	init_path_v2(cub, "assets/textures/knife_move1/knife_move1_", 21, 0);
 	cub->move[0].current_frame = 0;
