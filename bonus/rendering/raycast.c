@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 05:16:35 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/16 16:33:55 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -377,9 +377,11 @@ void sort_doors(t_doors *doors)
 
 void raycast(t_cub *cub)
 {
-    int ray;
-    ray = 0;
+    int			ray;
+    t_doors		*current;
+	t_door_ray	*t;
 
+    ray = 0;
     while (ray < WIDTH)
     {
         raycast_calc(cub, ray);
@@ -389,36 +391,30 @@ void raycast(t_cub *cub)
 		pre_wall_tex(cub);
         walls_tex(cub, ray);
         ceil_floor_text(cub, ray, 0);
-		cub->raycast.zBuffer[ray] = cub->raycast.perp_wall_dist;
+		cub->raycast.zbuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }
-	// t_doors *sorted;
-	// before sort
-    t_doors *current;
 	sort_doors(cub->doors);
 	current = cub->doors;
-
-        while (current)
+	while (current)
+	{
+		if (current->distance > 0)
 		{
-			if (current->distance > 0)
+			if (current->type == SPRITE)
+				render_sprites(cub, current->sprite);
+			else
 			{
-     	     	if (current->type == SPRITE)
-		  		{
-            		render_sprites(cub, current->sprite);
-		  		}
-          		else
-		  		{
-     		    	t_door_ray *t = current->ray;
-     		    	while (t)
-					{
-    	    			if (current->type == SLIDE_UP)
-           		    		door_text(cub, t, current);
-              			else if (current->type == HIDDEN)
-                			door_t(cub, t, current);
-              			t = t->next;
-            		}
-		  		}
+				t = current->ray;
+				while (t)
+				{
+					if (current->type == SLIDE_UP)
+						door_text(cub, t, current);
+					else if (current->type == HIDDEN)
+						door_t(cub, t, current);
+					t = t->next;
+				}
 			}
-          current = current->next;
-        }
+		}
+		current = current->next;
+	}
 }

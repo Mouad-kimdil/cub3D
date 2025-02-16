@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/13 13:32:08 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/16 16:54:22 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
     new->state = CLOSE;
     new->type = type;
     new->height = 1.0;
+    new->sprite.ray_cast.check = 0;
+    new->sprite.ray_cast.health = 5;
     new->next = NULL;
     return (new);
 }

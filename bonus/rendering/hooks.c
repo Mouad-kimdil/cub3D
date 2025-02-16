@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 05:12:21 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/16 17:05:37 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,9 +152,7 @@ void draw_filled_circle(mlx_image_t *image, int center_x, int center_y, int radi
                 int draw_y = center_y + y;
                 if (draw_x >= 0 && draw_x < (int)image->width && 
                     draw_y >= 0 && draw_y < (int)image->height)
-                {
                     mlx_put_pixel(image, draw_x, draw_y, color);
-                }
             }
         }
     }
@@ -221,7 +219,7 @@ void draw_minimap(t_cub *cub)
     cub->mmap.center.y = cub->minimap->height / 2.0;
     
     // ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
-    memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
+    ft_memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
     
     float player_x = cub->player.pos.x;
     float player_y = cub->player.pos.y;
@@ -291,62 +289,62 @@ void	loading_screen(t_cub *cub)
 	}
 }
 
-void	cast_ray(t_cub *cub)
+void	cast_ray(t_cub *cub, t_sprite sprite)
 {
-	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
-	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
-	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
-	cub->ray.map_pos.x = (int)cub->player.pos.x;
-	cub->ray.map_pos.y = (int)cub->player.pos.y;
-	cub->ray.delta_dist.x = fabs(1 / cub->ray.ray_dir.x);
-	cub->ray.delta_dist.y = fabs(1 / cub->ray.ray_dir.y);
-	if (cub->ray.ray_dir.x < 0)
+	sprite.ray_cast.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
+	sprite.ray_cast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * sprite.ray_cast.camera_x;
+	sprite.ray_cast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * sprite.ray_cast.camera_x;
+	sprite.ray_cast.map_pos.x = (int)cub->player.pos.x;
+	sprite.ray_cast.map_pos.y = (int)cub->player.pos.y;
+	sprite.ray_cast.delta_dist.x = fabs(1 / sprite.ray_cast.ray_dir.x);
+	sprite.ray_cast.delta_dist.y = fabs(1 / sprite.ray_cast.ray_dir.y);
+	if (sprite.ray_cast.ray_dir.x < 0)
 	{
-		cub->ray.step.x = -1;
-		cub->ray.side_dist.x = (cub->player.pos.x - cub->ray.map_pos.x) * cub->ray.delta_dist.x;
+		sprite.ray_cast.step.x = -1;
+		sprite.ray_cast.side_dist.x = (cub->player.pos.x - sprite.ray_cast.map_pos.x) * sprite.ray_cast.delta_dist.x;
 	}
 	else
 	{
-		cub->ray.step.x = 1;
-		cub->ray.side_dist.x = (cub->ray.map_pos.x + 1.0 - cub->player.pos.x) * cub->ray.delta_dist.x;
+		sprite.ray_cast.step.x = 1;
+		sprite.ray_cast.side_dist.x = (sprite.ray_cast.map_pos.x + 1.0 - cub->player.pos.x) * sprite.ray_cast.delta_dist.x;
 	}
-	if (cub->ray.ray_dir.y < 0)
+	if (sprite.ray_cast.ray_dir.y < 0)
 	{
-		cub->ray.step.y = -1;
-		cub->ray.side_dist.y = (cub->player.pos.y - cub->ray.map_pos.y) * cub->ray.delta_dist.y;
+		sprite.ray_cast.step.y = -1;
+		sprite.ray_cast.side_dist.y = (cub->player.pos.y - sprite.ray_cast.map_pos.y) * sprite.ray_cast.delta_dist.y;
 	}
 	else
 	{
-		cub->ray.step.y = 1;
-		cub->ray.side_dist.y = (cub->ray.map_pos.y + 1.0 - cub->player.pos.y) * cub->ray.delta_dist.y;
+		sprite.ray_cast.step.y = 1;
+		sprite.ray_cast.side_dist.y = (sprite.ray_cast.map_pos.y + 1.0 - cub->player.pos.y) * sprite.ray_cast.delta_dist.y;
 	}
-	cub->ray.hit = 0;
-	cub->ray.check = 0;
-	while (!cub->ray.hit)
+	sprite.ray_cast.hit = 0;
+	sprite.ray_cast.check = 0;
+	while (!sprite.ray_cast.hit)
 	{
-		if (cub->ray.side_dist.x < cub->ray.side_dist.y)
+		if (sprite.ray_cast.side_dist.x < sprite.ray_cast.side_dist.y)
 		{
-			cub->ray.side_dist.x += cub->ray.delta_dist.x;
-			cub->ray.map_pos.x += cub->ray.step.x;
-			cub->ray.side = HIT_VER;
+			sprite.ray_cast.side_dist.x += sprite.ray_cast.delta_dist.x;
+			sprite.ray_cast.map_pos.x += sprite.ray_cast.step.x;
+			sprite.ray_cast.side = HIT_VER;
 		}
 		else
 		{
-			cub->ray.side_dist.y += cub->ray.delta_dist.y;
-			cub->ray.map_pos.y += cub->ray.step.y;
-			cub->ray.side = HIT_HOR;
+			sprite.ray_cast.side_dist.y += sprite.ray_cast.delta_dist.y;
+			sprite.ray_cast.map_pos.y += sprite.ray_cast.step.y;
+			sprite.ray_cast.side = HIT_HOR;
 		}
-		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1')
-			cub->ray.hit = 1;
-		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
+		if (cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] == '1')
+			sprite.ray_cast.hit = 1;
+		if (cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] == 'F')
 		{
-			if (cub->ray.health == 1)
+			if (sprite.ray_cast.health == 1)
 			{
-				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
-				cub->ray.health--;
+				cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] = '0';
+				sprite.ray_cast.health--;
 			}
-			cub->ray.check = 1;
-			cub->ray.hit = 1;
+			sprite.ray_cast.check = 1;
+			sprite.ray_cast.hit = 1;
 		}
 	}
 }
@@ -456,16 +454,13 @@ void	hooks(void *param)
 			}
 		}
 		if (mlx_is_mouse_down(cub->mlx, MLX_MOUSE_BUTTON_LEFT))
-		{
 			cub->shot[cub->sp - 1].check = 1;
-			cast_ray(cub);
-		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
 		{
-			if (cub->sp == 2 && cub->reload.reload < 18)
+			if (cub->sp == 2 && cub->reload.reload < 12)
 			{
 				cub->reload.check = 1;
-				cub->reload.reload = 18;
+				cub->reload.reload = 12;
 			}
 		}
 		handle_mouse(cub);

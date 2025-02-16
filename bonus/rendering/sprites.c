@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sprites.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/15 05:11:34 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/16 17:01:00 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,8 +126,7 @@ void	update_move_animation_v4(t_cub *cub)
 		if (cub->sp == 2)
 			cub->reload.reload--;
 		cub->shot[cub->sp - 1].check = 0;
-		if (cub->ray.check == 1 && cub->sp == 2 && cub->ray.health > 0)
-			cub->ray.health--;
+		cub->tr = 1;
 	}
 }
 
@@ -238,11 +237,16 @@ void	render_move(t_cub *cub)
     }
 }
 
-void render_sprites(t_cub *cub, t_sprite sprite)
+void	render_sprites(t_cub *cub, t_sprite sprite)
 {
 	int stripe;
 	int y;
 
+	printf("cub->shot[cub->sp - 1].check: %d\ncub->tr: %d\ncub->sp: %d\nsprite.ray_cast.health: %d\n", cub->shot[cub->sp - 1].check, cub->tr, cub->sp, sprite.ray_cast.health);
+	if (cub->shot[cub->sp - 1].check == 1)
+		cast_ray(cub, sprite);
+	if (cub->tr == 1 && cub->sp == 2 && sprite.ray_cast.health > 0)
+		sprite.ray_cast.health--;
 	cub->vars.sprite_x = sprite.x - cub->player.pos.x;
 	cub->vars.sprite_y = sprite.y - cub->player.pos.y;
 	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
@@ -267,7 +271,7 @@ void render_sprites(t_cub *cub, t_sprite sprite)
 	while (stripe < cub->vars.draw_end_x)
 	{
 		cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite.text->width / cub->vars.sprite_width) / 256);
-		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zBuffer[stripe])
+		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zbuffer[stripe])
 		{
 			y = cub->vars.draw_start_y;
 			while (y < cub->vars.draw_end_y)
@@ -332,6 +336,7 @@ void	init_sptite_v2(t_cub *cub)
 	cub->move[2].current_frame = 0;
 	cub->move[2].num_of_frames = 15;
 	cub->move[2].tr = 0;
+	cub->tr = 0;
 	cub->check = 0;
 }
 
@@ -404,7 +409,6 @@ void	init_sprite_v3(t_cub *cub)
 	cub->reload.num_of_frames = 37;
 	cub->reload.check = 0;
 	cub->reload.reload = 18;
-	cub->ray.health = 5;
 }
 
 void	init_sprite_v1(t_cub *cub)
