@@ -43,8 +43,6 @@ t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
     new->state = CLOSE;
     new->type = type;
     new->height = 1.0;
-    new->sprite.ray_cast.check = 0;
-    new->sprite.ray_cast.health = 5;
     new->next = NULL;
     return (new);
 }

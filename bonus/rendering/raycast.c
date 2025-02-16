@@ -143,7 +143,7 @@ uint32_t get_color_fog(uint8_t *pixel, float distance)
 		red = pixel[0] / distance;
 		green = pixel[1] / distance;
 		blue = pixel[2] / distance;
-		alpha = pixel[3] / distance;
+		alpha = pixel[3];
 	}
 	uint32_t color = (red << 24) | (green << 16) | (blue << 8) | alpha;
 	return (color);
@@ -282,7 +282,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
-			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+			uint32_t color = get_color_fog(pixel, door->distance);
 			if (color != 255)
 				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
@@ -401,7 +401,7 @@ void raycast(t_cub *cub)
 		if (current->distance > 0)
 		{
 			if (current->type == SPRITE)
-				render_sprites(cub, current->sprite);
+				render_sprites(cub, &current->sprite);
 			else
 			{
 				t = current->ray;

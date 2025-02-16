@@ -289,63 +289,68 @@ void	loading_screen(t_cub *cub)
 	}
 }
 
-void	cast_ray(t_cub *cub, t_sprite sprite)
+void	cast_ray(t_cub *cub, t_sprite *sprite)
 {
-	sprite.ray_cast.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
-	sprite.ray_cast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * sprite.ray_cast.camera_x;
-	sprite.ray_cast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * sprite.ray_cast.camera_x;
-	sprite.ray_cast.map_pos.x = (int)cub->player.pos.x;
-	sprite.ray_cast.map_pos.y = (int)cub->player.pos.y;
-	sprite.ray_cast.delta_dist.x = fabs(1 / sprite.ray_cast.ray_dir.x);
-	sprite.ray_cast.delta_dist.y = fabs(1 / sprite.ray_cast.ray_dir.y);
-	if (sprite.ray_cast.ray_dir.x < 0)
+	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
+	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
+	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
+	cub->ray.map_pos.x = (int)cub->player.pos.x;
+	cub->ray.map_pos.y = (int)cub->player.pos.y;
+	cub->ray.delta_dist.x = fabs(1 / cub->ray.ray_dir.x);
+	cub->ray.delta_dist.y = fabs(1 / cub->ray.ray_dir.y);
+	if (cub->ray.ray_dir.x < 0)
 	{
-		sprite.ray_cast.step.x = -1;
-		sprite.ray_cast.side_dist.x = (cub->player.pos.x - sprite.ray_cast.map_pos.x) * sprite.ray_cast.delta_dist.x;
+		cub->ray.step.x = -1;
+		cub->ray.side_dist.x = (cub->player.pos.x - cub->ray.map_pos.x) * cub->ray.delta_dist.x;
 	}
 	else
 	{
-		sprite.ray_cast.step.x = 1;
-		sprite.ray_cast.side_dist.x = (sprite.ray_cast.map_pos.x + 1.0 - cub->player.pos.x) * sprite.ray_cast.delta_dist.x;
+		cub->ray.step.x = 1;
+		cub->ray.side_dist.x = (cub->ray.map_pos.x + 1.0 - cub->player.pos.x) * cub->ray.delta_dist.x;
 	}
-	if (sprite.ray_cast.ray_dir.y < 0)
+	if (cub->ray.ray_dir.y < 0)
 	{
-		sprite.ray_cast.step.y = -1;
-		sprite.ray_cast.side_dist.y = (cub->player.pos.y - sprite.ray_cast.map_pos.y) * sprite.ray_cast.delta_dist.y;
+		cub->ray.step.y = -1;
+		cub->ray.side_dist.y = (cub->player.pos.y - cub->ray.map_pos.y) * cub->ray.delta_dist.y;
 	}
 	else
 	{
-		sprite.ray_cast.step.y = 1;
-		sprite.ray_cast.side_dist.y = (sprite.ray_cast.map_pos.y + 1.0 - cub->player.pos.y) * sprite.ray_cast.delta_dist.y;
+		cub->ray.step.y = 1;
+		cub->ray.side_dist.y = (cub->ray.map_pos.y + 1.0 - cub->player.pos.y) * cub->ray.delta_dist.y;
 	}
-	sprite.ray_cast.hit = 0;
-	sprite.ray_cast.check = 0;
-	while (!sprite.ray_cast.hit)
+	cub->ray.hit = 0;
+	sprite->check = 0;
+	while (!cub->ray.hit)
 	{
-		if (sprite.ray_cast.side_dist.x < sprite.ray_cast.side_dist.y)
+		if (cub->ray.side_dist.x < cub->ray.side_dist.y)
 		{
-			sprite.ray_cast.side_dist.x += sprite.ray_cast.delta_dist.x;
-			sprite.ray_cast.map_pos.x += sprite.ray_cast.step.x;
-			sprite.ray_cast.side = HIT_VER;
+			cub->ray.side_dist.x += cub->ray.delta_dist.x;
+			cub->ray.map_pos.x += cub->ray.step.x;
+			cub->ray.side = HIT_VER;
 		}
 		else
 		{
-			sprite.ray_cast.side_dist.y += sprite.ray_cast.delta_dist.y;
-			sprite.ray_cast.map_pos.y += sprite.ray_cast.step.y;
-			sprite.ray_cast.side = HIT_HOR;
+			cub->ray.side_dist.y += cub->ray.delta_dist.y;
+			cub->ray.map_pos.y += cub->ray.step.y;
+			cub->ray.side = HIT_HOR;
 		}
-		if (cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] == '1')
-			sprite.ray_cast.hit = 1;
-		if (cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] == 'F')
+		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1')
+			cub->ray.hit = 1;
+		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
 		{
-			if (sprite.ray_cast.health == 1)
+			if (sprite->health == 1)
 			{
-				cub->map.map[sprite.ray_cast.map_pos.y][sprite.ray_cast.map_pos.x] = '0';
-				sprite.ray_cast.health--;
+				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
+				sprite->health--;
 			}
-			sprite.ray_cast.check = 1;
-			sprite.ray_cast.hit = 1;
-		}
+			cub->ray.hit = 1;
+			sprite->check = 1;
+		}			
+	}
+	if (sprite->check == 1 && cub->sp == 2 && sprite->health > 0 && cub->hit == 1)
+	{
+		cub->hit = 0;
+		sprite->health--;
 	}
 }
 
@@ -362,17 +367,17 @@ void	hooks(void *param)
 	else
 	{
 		draw_crosshair(cub);
-        if (cub->reload.check == 1)
-            reload_weapon(cub);
-        else if (cub->shot[cub->sp - 1].check == 1)
-            render_shot(cub);
-        else if (cub->move[cub->val].tr == 1)
-            render_move(cub);
-        else if (cub->hands[cub->sp - 1].tr == 0)
-            render_hands(cub);
-        else if (cub->hands[cub->sp - 1].tr == 1)
-            render_weapon(cub);
-    }
+		if (cub->reload.check == 1)
+			reload_weapon(cub);
+		else if (cub->shot[cub->sp - 1].check == 1)
+			render_shot(cub);
+		else if (cub->move[cub->val].tr == 1)
+			render_move(cub);
+		else if (cub->hands[cub->sp - 1].tr == 0)
+			render_hands(cub);
+		else if (cub->hands[cub->sp - 1].tr == 1)
+			render_weapon(cub);
+	}
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
@@ -439,7 +444,10 @@ void	hooks(void *param)
 			cub->sp = 3;
 		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
+		{
+			
 			cub->hands[cub->sp - 1].tr = 1;
+		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_TAB))
 		{
 			if (cub->check == 0)

@@ -126,7 +126,7 @@ void	update_move_animation_v4(t_cub *cub)
 		if (cub->sp == 2)
 			cub->reload.reload--;
 		cub->shot[cub->sp - 1].check = 0;
-		cub->tr = 1;
+		cub->hit = 1;
 	}
 }
 
@@ -237,18 +237,15 @@ void	render_move(t_cub *cub)
     }
 }
 
-void	render_sprites(t_cub *cub, t_sprite sprite)
+void render_sprites(t_cub *cub, t_sprite *sprite)
 {
 	int stripe;
 	int y;
 
-	printf("cub->shot[cub->sp - 1].check: %d\ncub->tr: %d\ncub->sp: %d\nsprite.ray_cast.health: %d\n", cub->shot[cub->sp - 1].check, cub->tr, cub->sp, sprite.ray_cast.health);
 	if (cub->shot[cub->sp - 1].check == 1)
 		cast_ray(cub, sprite);
-	if (cub->tr == 1 && cub->sp == 2 && sprite.ray_cast.health > 0)
-		sprite.ray_cast.health--;
-	cub->vars.sprite_x = sprite.x - cub->player.pos.x;
-	cub->vars.sprite_y = sprite.y - cub->player.pos.y;
+	cub->vars.sprite_x = sprite->x - cub->player.pos.x;
+	cub->vars.sprite_y = sprite->y - cub->player.pos.y;
 	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
 	cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
 	cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
@@ -270,20 +267,20 @@ void	render_sprites(t_cub *cub, t_sprite sprite)
 	stripe = cub->vars.draw_start_x;
 	while (stripe < cub->vars.draw_end_x)
 	{
-		cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite.text->width / cub->vars.sprite_width) / 256);
+		cub->vars.element.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite->text->width / cub->vars.sprite_width) / 256);
 		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zbuffer[stripe])
 		{
 			y = cub->vars.draw_start_y;
 			while (y < cub->vars.draw_end_y)
 			{
 				cub->vars.element.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
-				cub->vars.element.tex_y = ((cub->vars.element.d * sprite.text->height) / cub->vars.sprite_height) / 256;
+				cub->vars.element.tex_y = ((cub->vars.element.d * sprite->text->height) / cub->vars.sprite_height) / 256;
 				if (cub->vars.element.tex_y < 0)
-					cub->vars.element.tex_y += sprite.text->height;
-				if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < sprite.text->height
-					&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < sprite.text->width)
+					cub->vars.element.tex_y += sprite->text->height;
+				if (cub->vars.element.tex_y >= 0 && (uint32_t)cub->vars.element.tex_y < sprite->text->height
+					&& cub->vars.element.tex_x >= 0 && (uint32_t)cub->vars.element.tex_x < sprite->text->width)
 				{
-					cub->vars.element.colors.pixel = &sprite.text->pixels[(cub->vars.element.tex_y * sprite.text->width + cub->vars.element.tex_x) * 4];
+					cub->vars.element.colors.pixel = &sprite->text->pixels[(cub->vars.element.tex_y * sprite->text->width + cub->vars.element.tex_x) * 4];
 					cub->vars.element.colors.red = cub->vars.element.colors.pixel[0];
 					cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
 					cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
@@ -336,7 +333,6 @@ void	init_sptite_v2(t_cub *cub)
 	cub->move[2].current_frame = 0;
 	cub->move[2].num_of_frames = 15;
 	cub->move[2].tr = 0;
-	cub->tr = 0;
 	cub->check = 0;
 }
 
@@ -408,7 +404,7 @@ void	init_sprite_v3(t_cub *cub)
 	cub->reload.current_frame = 0;
 	cub->reload.num_of_frames = 37;
 	cub->reload.check = 0;
-	cub->reload.reload = 18;
+	cub->reload.reload = 12;
 }
 
 void	init_sprite_v1(t_cub *cub)

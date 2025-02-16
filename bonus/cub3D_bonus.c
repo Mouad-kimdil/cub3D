@@ -255,6 +255,8 @@ void build_doors(t_cub *cub)
 					ft_error(cub, 1);
 				new->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 				new->sprite.text = mlx_load_png(new->sprite.path);
+				new->sprite.health = 5;
+				new->sprite.check = 0;
 				if (!new->sprite.text)
 					ft_error(cub, 1);
 				cub->doors = lst_add_door(&cub->doors, new);

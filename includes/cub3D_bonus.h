@@ -111,8 +111,6 @@ typedef struct s_ray {
 	int			hit;
 	int			side;
 	float		perp_wall_dist;
-	int			check;
-	int			health;
 }	t_ray;
 
 typedef struct s_sprite {
@@ -121,7 +119,9 @@ typedef struct s_sprite {
 	double			y;
 	double			distance;
 	mlx_texture_t	*text;
-	t_ray			ray_cast;
+	int				health;
+	int				check;
+	int				hit;
 }	t_sprite;
 
 
@@ -309,10 +309,12 @@ typedef struct s_cub {
 	t_shot			shot[2];
 	t_reload		reload;
 	t_game			game;
+	t_ray			ray;
 	int				sp;
 	int				val;
 	int				check;
 	int				tr;
+	int				hit;
 }	t_cub;
 
 // utils
@@ -392,7 +394,7 @@ void			init_sprite_v1(t_cub *cub);
 void			init_path_v1(t_cub *cub, char *path, int count, int j);
 void			init_sptite_v2(t_cub *cub);
 void			init_path_v2(t_cub *cub, char *path, int count, int j);
-void			render_sprites(t_cub *cub, t_sprite sprite);
+void			render_sprites(t_cub *cub, t_sprite *sprite);
 void			render_move(t_cub *cub);
 void			update_move_animation(t_cub *cub);
 void			render_hands(t_cub *cub);
@@ -410,7 +412,7 @@ void			clean_text(t_cub *cub);
 void			free_line(char **line);
 void			free_arr(void **arr);
 void			render_shot(t_cub *cub);
-void			cast_ray(t_cub *cub, t_sprite sprite);
+void			cast_ray(t_cub *cub, t_sprite *sprite);
 void			reload_weapon(t_cub *cub);
 
 #endif
