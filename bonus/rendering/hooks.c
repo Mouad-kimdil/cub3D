@@ -434,15 +434,6 @@ void	hooks(void *param)
 			}
 			cub->sp = 2;
 		}
-		if (mlx_is_key_down(cub->mlx, MLX_KEY_3))
-		{
-			if (cub->sp != 3)
-			{
-				cub->val = 2;
-				cub->move[2].tr = 1;
-			}
-			cub->sp = 3;
-		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
 		{
 			

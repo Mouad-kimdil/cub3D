@@ -303,9 +303,9 @@ typedef struct s_cub {
 	t_raycast		raycast;
 	t_dir			direction;
 	t_vars			vars;
-	t_hands			hands[3];
-	t_weapon		weapon[3];
-	t_move			move[3];
+	t_hands			hands[2];
+	t_weapon		weapon[2];
+	t_move			move[2];
 	t_shot			shot[2];
 	t_reload		reload;
 	t_game			game;

@@ -88,7 +88,7 @@ void	clean_weapons(t_cub *cub)
 	int	j;
 
 	i = 0;
-	while (i < 3)
+	while (i < 2)
 	{
 		j = 0;
 		while (j < cub->weapon[i].num_of_frames)
@@ -108,7 +108,7 @@ void	clean_move(t_cub *cub)
 	int	j;
 
 	i = 0;
-	while (i < 3)
+	while (i < 2)
 	{
 		j = 0;
 		while (j < cub->move[i].num_of_frames)
@@ -178,7 +178,7 @@ void	clean_sprites(t_cub *cub)
 	int	i;
 
 	i = 0;
-	while (i < 3)
+	while (i < 2)
 	{
 		ft_free((void **)&cub->hands[i].path);
 		if (cub->hands[i].tex)

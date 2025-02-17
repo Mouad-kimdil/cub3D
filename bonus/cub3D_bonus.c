@@ -119,7 +119,7 @@ void	load_essential(t_cub *cub)
 	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
 	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
 	cub->game.tex = mlx_load_png(cub->game.path);
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 2; i++)
 	{
 		cub->hands[i].tex  = mlx_load_png(cub->hands[i].path);
 		if (!cub->hands[i].tex)
@@ -139,7 +139,7 @@ void	*routine(void *arg)
 
 	cub = (t_cub *)arg;
 	i = -1;
-	while (++i < 3)
+	while (++i < 2)
 	{
 		j = -1;
 		while (++j < cub->weapon[i].num_of_frames)
@@ -165,7 +165,6 @@ void	*routine(void *arg)
         	ft_error(cub, 0);
     }
     cub->reload.tex = cub->reload.frames[0];
-
     x = 0;
 	while (x < 2)
 	{

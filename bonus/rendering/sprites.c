@@ -329,10 +329,6 @@ void	init_sptite_v2(t_cub *cub)
 	cub->move[1].current_frame = 0;
 	cub->move[1].num_of_frames = 17;
 	cub->move[1].tr = 0;
-	init_path_v2(cub, "assets/textures/vandal_move1/vandal_move1_", 15, 2);
-	cub->move[2].current_frame = 0;
-	cub->move[2].num_of_frames = 15;
-	cub->move[2].tr = 0;
 	cub->check = 0;
 }
 
@@ -422,10 +418,4 @@ void	init_sprite_v1(t_cub *cub)
 	cub->weapon[1].num_of_frames = 30;
 	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
 	cub->hands[1].tr = 0;
-	init_path_v1(cub, "assets/textures/vandal_move/vandal_move_", 38, 2);
-	cub->weapon[2].current_frame = 0;
-	cub->weapon[2].num_of_frames = 38;
-	cub->weapon[2].frame_timer = 0;
-	cub->hands[2].path = ft_strdup("assets/textures/vandal/vandal.png");
-	cub->hands[2].tr = 0;
 }
