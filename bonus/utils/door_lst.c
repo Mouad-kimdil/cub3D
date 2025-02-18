@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/18 18:01:09 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 22:27:50 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,6 +146,8 @@ void rays_clear(t_doors *doors)
 			t = t->next;
 			ft_free((void **)&c);
 		}
+		// if (tmp->state == OPEN || tmp->state == CLOSE)
+		// 	tmp->s = 0;
 		tmp->ray = NULL;
 		tmp->distance = -1;
 		tmp->f = 0;

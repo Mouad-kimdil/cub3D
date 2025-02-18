@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/18 17:37:48 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 22:29:02 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -234,6 +234,7 @@ void build_doors(t_cub *cub)
 					new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
 					if (!new->door)
 						ft_error(cub, 1);
+					new->s = 0;
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
 				else if (map[i][j] == 'H' && cub->map.dup[i][j] == 'D')
@@ -242,6 +243,7 @@ void build_doors(t_cub *cub)
 					new->door = cub->close_hidden_png;
 					if (!new->door)
 						ft_error(cub, 1);
+					new->s = 0;
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
 			if (map[i][j] == 'F' && cub->map.dup[i][j] == 'V')
@@ -249,6 +251,7 @@ void build_doors(t_cub *cub)
 				new = lst_new_door(NULL, j, i, SPRITE);
 				if (!new->door)
 					ft_error(cub, 1);
+				new->s = 0;
 				new->sprite.path = ft_strdup("assets/textures/omen/omen.png");
 				new->sprite.text = mlx_load_png(new->sprite.path);
 				new->sprite.health = 5;

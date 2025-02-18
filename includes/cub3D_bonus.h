@@ -191,6 +191,7 @@ typedef struct s_doors {
 	float			distance;
 	int				t;
 	int				f;
+	int				s;
 	float			height;
 	float			prev_pr;
 	mlx_texture_t	*door;
