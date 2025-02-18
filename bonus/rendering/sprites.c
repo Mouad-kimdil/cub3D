@@ -126,7 +126,7 @@ void	update_move_animation_v4(t_cub *cub)
 		if (cub->sp == 2)
 			cub->reload.reload--;
 		cub->shot[cub->sp - 1].check = 0;
-		cub->hit = 1;
+		cub->animation = 1;
 	}
 }
 
@@ -242,8 +242,6 @@ void render_sprites(t_cub *cub, t_sprite *sprite)
 	int stripe;
 	int y;
 
-	if (cub->shot[cub->sp - 1].check == 1)
-		cast_ray(cub, sprite);
 	cub->vars.sprite_x = sprite->x - cub->player.pos.x;
 	cub->vars.sprite_y = sprite->y - cub->player.pos.y;
 	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
@@ -418,4 +416,6 @@ void	init_sprite_v1(t_cub *cub)
 	cub->weapon[1].num_of_frames = 30;
 	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
 	cub->hands[1].tr = 0;
+	cub->tr = 0;
+	cub->animation = 0;
 }

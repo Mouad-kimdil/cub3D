@@ -316,7 +316,8 @@ typedef struct s_cub {
 	int				val;
 	int				check;
 	int				tr;
-	int				hit;
+	int				num;
+	int				animation;
 }	t_cub;
 
 // utils
@@ -414,7 +415,7 @@ void			clean_text(t_cub *cub);
 void			free_line(char **line);
 void			free_arr(void **arr);
 void			render_shot(t_cub *cub);
-void			cast_ray(t_cub *cub, t_sprite *sprite);
+void			cast_ray(t_cub *cub);
 void			reload_weapon(t_cub *cub);
 
 #endif

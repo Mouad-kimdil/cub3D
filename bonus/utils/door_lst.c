@@ -143,6 +143,7 @@ void rays_clear(t_doors *doors)
 		}
 		tmp->ray = NULL;
 		tmp->distance = -1;
+        tmp->sprite.distance = -1;
 		tmp->f = 0;
 		tmp = tmp->next;
     }

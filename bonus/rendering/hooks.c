@@ -289,7 +289,7 @@ void	loading_screen(t_cub *cub)
 	}
 }
 
-void	cast_ray(t_cub *cub, t_sprite *sprite)
+void	cast_ray(t_cub *cub)
 {
 	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
 	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
@@ -319,7 +319,6 @@ void	cast_ray(t_cub *cub, t_sprite *sprite)
 		cub->ray.side_dist.y = (cub->ray.map_pos.y + 1.0 - cub->player.pos.y) * cub->ray.delta_dist.y;
 	}
 	cub->ray.hit = 0;
-	sprite->check = 0;
 	while (!cub->ray.hit)
 	{
 		if (cub->ray.side_dist.x < cub->ray.side_dist.y)
@@ -334,26 +333,53 @@ void	cast_ray(t_cub *cub, t_sprite *sprite)
 			cub->ray.map_pos.y += cub->ray.step.y;
 			cub->ray.side = HIT_HOR;
 		}
-		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1')
+		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1' || cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'P' || cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'H')
 			cub->ray.hit = 1;
 		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
 		{
-			printf("num: %d\n", sprite->num);
-			if (sprite->health == 0)
-			{
-				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
-				sprite->health--;
-			}
 			cub->ray.hit = 1;
-			sprite->check = 1;
+			cub->tr = 1;
 		}			
 	}
-	printf("check: %d\tsprite->health: %d\tcub->hit: %d\n", sprite->check, sprite->health, cub->hit);
-	if (sprite->check == 1 && cub->sp == 2 && sprite->health > 0 && cub->hit == 1)
+}
+
+int	get_num(t_doors *door)
+{
+	t_doors	*tmp = door;
+	double	ds = INT32_MAX;
+	int		num = -1;
+
+	while (tmp)
 	{
-		sprite->health--;
-		printf("sprite num = %d\thealth: %d\n", sprite->num, sprite->health);
-		cub->hit = 0;
+		if (tmp->type == SPRITE)
+		{
+			if (tmp->sprite.distance < ds && tmp->sprite.distance >= 0.0)
+			{
+				ds = tmp->sprite.distance;
+				num = tmp->sprite.num;
+			}
+		}
+		tmp = tmp->next;
+	}
+	return (num);
+}
+
+void	reduce_health(t_cub *cub, int num)
+{
+	t_doors	*tmp = cub->doors;
+
+	while (tmp)
+	{
+		if (tmp->type == SPRITE && tmp->sprite.num == num && tmp->sprite.health >= 0)
+		{
+			tmp->sprite.health--;
+			if (tmp->sprite.health == 0)
+			{
+				cub->map.map[(int)tmp->sprite.y][(int)tmp->sprite.x] = '0';
+				tmp->sprite.health--;
+			}
+		}
+		tmp = tmp->next;
 	}
 }
 
@@ -456,7 +482,17 @@ void	hooks(void *param)
 			}
 		}
 		if (mlx_is_mouse_down(cub->mlx, MLX_MOUSE_BUTTON_LEFT))
+		{
+			cub->shot[cub->sp - 1].check = 1;
+			cub->num = get_num(cub->doors);
 			cast_ray(cub);
+			if (cub->tr == 1 && cub->animation == 1)
+			{
+				reduce_health(cub, cub->num);
+				cub->tr = 0;
+				cub->animation = 0;
+			}
+		}
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
 		{
 			if (cub->sp == 2 && cub->reload.reload < 12)
