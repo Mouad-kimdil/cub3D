@@ -298,6 +298,7 @@ typedef struct s_cub {
 	t_map			map;
 	t_doors			*doors;
 	char			*doors_path[6];
+	char			*sprite_path[13];
 	char			*hidden_door_path[3];
 	mlx_texture_t	*open_hidden_png;
 	mlx_texture_t	*close_hidden_png;

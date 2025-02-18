@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 04:36:50 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 22:58:08 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -210,6 +210,11 @@ void set_doors_path(t_cub *cub)
 	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[5] = NULL;
+
+	// set sprites
+	
+
+	cub->sprite_path
 }
 
 void build_doors(t_cub *cub)
@@ -221,6 +226,8 @@ void build_doors(t_cub *cub)
 	map = cub->map.map;	
 	new = NULL;
 	set_doors_path(cub);
+
+	// set sprites path
 	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);
 	cub->open_hidden_png = mlx_load_png(cub->hidden_door_path[1]);
 	if (!cub->close_hidden_png || !cub->open_hidden_png)

@@ -6,7 +6,7 @@
 #    By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2025/01/31 20:37:03 by mkimdil          ###   ########.fr        #
+#    Updated: 2025/02/18 23:21:54 by mkimdil          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = cub3D
 CC = cc
 MANDATORY = mandatory
 BONUS = bonus
-CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -fsanitize=address -g -O3 -Iincludes
+CFLAGS = -Wall -Wextra -Werror -Wunreachable-code -O3 #-fsanitize=address -g -Iincludes
 
 SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY)/utils/str_utils.c \
 		$(MANDATORY)/utils/ft_split.c $(MANDATORY)/utils/ft_splitv2.c $(MANDATORY)/parsing/parsing_utils.c \
