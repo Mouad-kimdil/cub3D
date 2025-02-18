@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/18 17:43:03 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 21:48:00 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -354,6 +354,20 @@ void	cast_ray(t_cub *cub, t_sprite *sprite)
 	}
 }
 
+t_doors *target_door(t_doors *doors)
+{
+	t_doors *tmp;
+
+	tmp = doors;
+	while (tmp)
+	{
+		if (tmp->next && tmp->next->distance < 0)
+			break ;
+		tmp = tmp->next;
+	}
+	return (tmp);
+}
+
 void	hooks(void *param)
 {
 	t_cub	*cub;
@@ -388,22 +402,21 @@ void	hooks(void *param)
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
 	}
-	t_doors *last = get_last_door(cub->doors);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
+	t_doors *last = target_door(cub->doors);
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_O))
 	{
-		if ((last->distance >= 0 && last->distance < 2) || last->state == OPENING)
+		if (last->distance >= 0 && last->distance < 2)
 			last->state = OPENING;
 	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_C))
 	{
-		if ((last->distance >= 0 && last->distance < 2) || last->state == OPENING)
+		if (last->distance >= 0 && last->distance < 2)
 			last->state = CLOSING;
 	}
 	update_door(last, cub);
 	pthread_mutex_lock(&cub->game.load_mutex);
 	if (cub->game.loading_complete == STATE_RUNNING)
 	{
-
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
 			move_player_up_down(cub, 1);
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_S))

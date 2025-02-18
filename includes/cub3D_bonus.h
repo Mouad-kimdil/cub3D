@@ -189,6 +189,7 @@ typedef struct s_doors {
 	t_door_ray		*ray;
 	t_door_type		type;
 	float			distance;
+	int				t;
 	int				f;
 	float			height;
 	float			prev_pr;
