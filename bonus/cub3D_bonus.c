@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 04:36:50 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 17:37:48 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -217,7 +217,7 @@ void build_doors(t_cub *cub)
 	char **map;
 	t_doors *new;
 
-	map = cub->map.dup;	
+	map = cub->map.map;	
 	new = NULL;
 	set_doors_path(cub);
 	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);
@@ -228,9 +228,7 @@ void build_doors(t_cub *cub)
 	{
 		for (int j = 0; map[i][j]; j++)
 		{
-			if (map[i][j] == 'D')
-			{
-				if (cub->map.map[i][j] == 'P')
+				if (map[i][j] == 'P' && cub->map.dup[i][j] == 'D')
 				{
 					new = lst_new_door(NULL, j, i, SLIDE_UP);
 					new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
@@ -238,7 +236,7 @@ void build_doors(t_cub *cub)
 						ft_error(cub, 1);
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
-				else
+				else if (map[i][j] == 'H' && cub->map.dup[i][j] == 'D')
 				{
 					new =  lst_new_door(NULL, j, i, HIDDEN);
 					new->door = cub->close_hidden_png;
@@ -246,8 +244,7 @@ void build_doors(t_cub *cub)
 						ft_error(cub, 1);
 					cub->doors = lst_add_door(&cub->doors, new);
 				}
-			}
-			if (map[i][j] == 'F')
+			if (map[i][j] == 'F' && cub->map.dup[i][j] == 'V')
 			{
 				new = lst_new_door(NULL, j, i, SPRITE);
 				if (!new->door)

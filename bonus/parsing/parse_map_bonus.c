@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/15 02:58:37 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/18 17:35:16 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -269,7 +269,7 @@ void flood_fill_recursive(t_map *map, int x, int y)
         return;
     if (map->dup[x][y] == '1' || map->dup[x][y] == 'V' || map->dup[x][y] == 'B' || map->dup[x][y] == 'D')
         return;
-    if (map->dup[x][y] == '0')
+    if (map->dup[x][y] == '0' || map->dup[x][y] == 'F')
         map->dup[x][y] = 'V';
     if (map->dup[x][y] == 32 || map->dup[x][y] == '\t')
         map->dup[x][y] = 'B';

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/16 16:54:22 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/18 18:01:09 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,15 +50,20 @@ t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
 t_doors *get_last_door(t_doors *doors)
 {
     t_doors *tmp;
+	t_doors *target;
 
     tmp = doors;
+	target = NULL;
     while (tmp && tmp->next)
     {
         if (tmp->next->distance < 0)
-            break ;
+            break;
+		if (tmp->state == OPENING || tmp->state == CLOSING)
+			return (tmp);
         tmp = tmp->next;
+		target = tmp;
     }
-    return (tmp);
+    return (target);
 }
 
 t_door_ray *lst_new_ray(float pre, int side, int ray)
