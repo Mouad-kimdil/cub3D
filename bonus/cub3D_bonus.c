@@ -214,10 +214,11 @@ void set_doors_path(t_cub *cub)
 
 void build_doors(t_cub *cub)
 {
+	int	num = 0;
 	char **map;
 	t_doors *new;
 
-	map = cub->map.dup;	
+	map = cub->map.map;	
 	new = NULL;
 	set_doors_path(cub);
 	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);
@@ -228,24 +229,21 @@ void build_doors(t_cub *cub)
 	{
 		for (int j = 0; map[i][j]; j++)
 		{
-			if (map[i][j] == 'D')
+			if (map[i][j] == 'P')
 			{
-				if (cub->map.map[i][j] == 'P')
-				{
-					new = lst_new_door(NULL, j, i, SLIDE_UP);
-					new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
-					if (!new->door)
-						ft_error(cub, 1);
-					cub->doors = lst_add_door(&cub->doors, new);
-				}
-				else
-				{
-					new =  lst_new_door(NULL, j, i, HIDDEN);
-					new->door = cub->close_hidden_png;
-					if (!new->door)
-						ft_error(cub, 1);
-					cub->doors = lst_add_door(&cub->doors, new);
-				}
+				new = lst_new_door(NULL, j, i, SLIDE_UP);
+				new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
+				if (!new->door)
+					ft_error(cub, 1);
+				cub->doors = lst_add_door(&cub->doors, new);
+			}
+			else if (map[i][j] == 'H')
+			{
+				new =  lst_new_door(NULL, j, i, HIDDEN);
+				new->door = cub->close_hidden_png;
+				if (!new->door)
+					ft_error(cub, 1);
+				cub->doors = lst_add_door(&cub->doors, new);
 			}
 			if (map[i][j] == 'F')
 			{
@@ -256,9 +254,11 @@ void build_doors(t_cub *cub)
 				new->sprite.text = mlx_load_png(new->sprite.path);
 				new->sprite.health = 5;
 				new->sprite.check = 0;
+				new->sprite.num = num;
 				if (!new->sprite.text)
 					ft_error(cub, 1);
 				cub->doors = lst_add_door(&cub->doors, new);
+				num++;
 			}
 		}
 	}

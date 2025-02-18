@@ -83,8 +83,11 @@ void calc_sprite(t_cub *cub)
 		{
 			tmp->sprite.x = cub->raycast.map_pos.x + 0.5;
 			tmp->sprite.y = cub->raycast.map_pos.y + 0.5;
+			tmp->sprite.pos.x = cub->raycast.map_pos.x;
+			tmp->sprite.pos.y = cub->raycast.map_pos.y;
 			tmp->distance = (cub->player.pos.x - tmp->sprite.x) * (cub->player.pos.x - tmp->sprite.x) + (cub->player.pos.y - tmp->sprite.y) * (cub->player.pos.y - tmp->sprite.y);
 			tmp->distance = sqrt(tmp->distance);
+			tmp->sprite.distance = tmp->distance;
 			break ;
 		}
 		tmp = tmp->next;

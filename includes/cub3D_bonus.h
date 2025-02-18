@@ -117,11 +117,13 @@ typedef struct s_sprite {
 	char			*path;
 	double			x;
 	double			y;
+	t_vect_int		pos;
 	double			distance;
 	mlx_texture_t	*text;
 	int				health;
 	int				check;
 	int				hit;
+	int				num;
 }	t_sprite;
 
 

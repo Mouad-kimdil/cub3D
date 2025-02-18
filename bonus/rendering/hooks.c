@@ -219,7 +219,7 @@ void draw_minimap(t_cub *cub)
     cub->mmap.center.y = cub->minimap->height / 2.0;
     
     // ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
-    ft_memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
+    // ft_memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
     
     float player_x = cub->player.pos.x;
     float player_y = cub->player.pos.y;
@@ -338,7 +338,8 @@ void	cast_ray(t_cub *cub, t_sprite *sprite)
 			cub->ray.hit = 1;
 		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
 		{
-			if (sprite->health == 1)
+			printf("num: %d\n", sprite->num);
+			if (sprite->health == 0)
 			{
 				cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] = '0';
 				sprite->health--;
@@ -347,10 +348,12 @@ void	cast_ray(t_cub *cub, t_sprite *sprite)
 			sprite->check = 1;
 		}			
 	}
+	printf("check: %d\tsprite->health: %d\tcub->hit: %d\n", sprite->check, sprite->health, cub->hit);
 	if (sprite->check == 1 && cub->sp == 2 && sprite->health > 0 && cub->hit == 1)
 	{
-		cub->hit = 0;
 		sprite->health--;
+		printf("sprite num = %d\thealth: %d\n", sprite->num, sprite->health);
+		cub->hit = 0;
 	}
 }
 
@@ -453,7 +456,7 @@ void	hooks(void *param)
 			}
 		}
 		if (mlx_is_mouse_down(cub->mlx, MLX_MOUSE_BUTTON_LEFT))
-			cub->shot[cub->sp - 1].check = 1;
+			cast_ray(cub);
 		if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
 		{
 			if (cub->sp == 2 && cub->reload.reload < 12)
