@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/18 22:58:08 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/19 16:50:43 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,7 +228,7 @@ void set_doors_path(t_cub *cub)
 	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[5] = NULL;
-	set_path(cub, "assets/textures/enemies/enemie_", 1);
+	set_path(cub, "assets/textures/enemies/enemie_", 13);
 }
 
 int	get_random_value()
@@ -274,7 +274,7 @@ void build_doors(t_cub *cub)
 				new = lst_new_door(NULL, j, i, SPRITE);
 				if (!new->door)
 					ft_error(cub, 1);
-				new->sprite.text = mlx_load_png(cub->sprite_path[0]);
+				new->sprite.text = mlx_load_png(cub->sprite_path[get_random_value()]);
 				new->sprite.health = 5;
 				new->sprite.check = 0;
 				new->sprite.num = num;
