@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 19:08:53 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/16 17:01:00 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/19 18:24:58 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -241,21 +241,23 @@ void render_sprites(t_cub *cub, t_sprite *sprite)
 {
 	int stripe;
 	int y;
+	int	vmovescreen;
 
 	cub->vars.sprite_x = sprite->x - cub->player.pos.x;
 	cub->vars.sprite_y = sprite->y - cub->player.pos.y;
 	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - (cub->player.dir.x * cub->player.plan.y));
 	cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
 	cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
+	vmovescreen = (int)(VMOVE / cub->vars.transform_y);
 	cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x / cub->vars.transform_y);
-	cub->vars.sprite_height = abs((int)((HEIGHT / cub->vars.transform_y)));
-	cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2;
+	cub->vars.sprite_height = abs((int)(HEIGHT / (cub->vars.transform_y))) / VDIV;
+	cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2 + vmovescreen;
 	if (cub->vars.draw_start_y < 0)
 		cub->vars.draw_start_y = 0;
-	cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2;
+	cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2 + vmovescreen;
 	if (cub->vars.draw_end_y >= HEIGHT)
 		cub->vars.draw_end_y = HEIGHT - 1;
-	cub->vars.sprite_width = abs((int)((HEIGHT / cub->vars.transform_y)));
+	cub->vars.sprite_width = abs((int)(HEIGHT / (cub->vars.transform_y))) / UDIV;
 	cub->vars.draw_start_x = -cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
 	if (cub->vars.draw_start_x < 0)
 		cub->vars.draw_start_x = 0;
@@ -283,15 +285,10 @@ void render_sprites(t_cub *cub, t_sprite *sprite)
 					cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
 					cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
 					cub->vars.element.colors.alpha = cub->vars.element.colors.pixel[3];
-					//if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
-					//{
-						double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
-						cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
-						//if (cub->vars.element.colors.alpha > 0 && cub->vars.element.colors.alpha < 255)
-						//	printf("alpha: %d\n", cub->vars.element.colors.alpha);
-						if (cub->vars.element.colors.pixel[3] > 0)
-							mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
-					//}
+					double	d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
+					cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
+					if (cub->vars.element.colors.pixel[3] > 0)
+						mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
 				}
 				y++;
 			}
