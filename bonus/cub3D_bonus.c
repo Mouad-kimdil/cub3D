@@ -81,7 +81,6 @@ void    find_player(t_cub *cub)
 	}
 }
 
-
 mlx_texture_t *chose_texture(t_cub *cub)
 {
 	mlx_texture_t *t;
@@ -199,6 +198,25 @@ void load_text(t_cub *cub)
 	load_background(cub);
 }
 
+void	set_path(t_cub *cub, char *path, int count)
+{
+	int	i;
+	char	*temp;
+	char	*temp1;
+
+	i = 0;
+	while (i < count)
+	{
+		temp = ft_itoa(i + 1);
+		temp1 = ft_strjoin_v2(temp, ".png");
+		cub->sprite_path[i] = ft_strjoin_v2(path, temp1);
+		free(temp);
+		free(temp1);
+		i++;
+	}
+	cub->sprite_path[i] = NULL;
+}
+
 void set_doors_path(t_cub *cub)
 {
 	cub->hidden_door_path[0] = "assets/textures/castle.png";
@@ -210,11 +228,12 @@ void set_doors_path(t_cub *cub)
 	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
 	cub->doors_path[5] = NULL;
+	set_path(cub, "assets/textures/enemies/enemie_", 1);
+}
 
-	// set sprites
-	
-
-	cub->sprite_path
+int	get_random_value()
+{
+	return ((rand() % 12) + 1);
 }
 
 void build_doors(t_cub *cub)
@@ -226,8 +245,6 @@ void build_doors(t_cub *cub)
 	map = cub->map.map;	
 	new = NULL;
 	set_doors_path(cub);
-
-	// set sprites path
 	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);
 	cub->open_hidden_png = mlx_load_png(cub->hidden_door_path[1]);
 	if (!cub->close_hidden_png || !cub->open_hidden_png)
@@ -257,8 +274,7 @@ void build_doors(t_cub *cub)
 				new = lst_new_door(NULL, j, i, SPRITE);
 				if (!new->door)
 					ft_error(cub, 1);
-				new->sprite.path = ft_strdup("assets/textures/omen/omen.png");
-				new->sprite.text = mlx_load_png(new->sprite.path);
+				new->sprite.text = mlx_load_png(cub->sprite_path[0]);
 				new->sprite.health = 5;
 				new->sprite.check = 0;
 				new->sprite.num = num;
@@ -275,6 +291,7 @@ int main(int ac, char **av)
 {
     t_cub 				cub;
 
+	srand(time(NULL));
     basic_parse(&cub, ac, av);
     read_map(&cub);
     parse_map_content(&cub);

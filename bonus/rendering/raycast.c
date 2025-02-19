@@ -368,9 +368,7 @@ void sort_doors(t_doors *doors)
 		while (cur)
 		{
 			if (cur->distance > tmp->distance)
-			{
 				max = cur;
-			}
 			cur = cur->next;
 		}
 

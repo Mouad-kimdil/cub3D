@@ -283,12 +283,15 @@ void render_sprites(t_cub *cub, t_sprite *sprite)
 					cub->vars.element.colors.green = cub->vars.element.colors.pixel[1];
 					cub->vars.element.colors.blue = cub->vars.element.colors.pixel[2];
 					cub->vars.element.colors.alpha = cub->vars.element.colors.pixel[3];
-					if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
-					{
+					//if (!(cub->vars.element.colors.green >= 200) || cub->vars.element.colors.alpha == 0)
+					//{
 						double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
 						cub->vars.element.color = get_color_fog(cub->vars.element.colors.pixel, d);
-						mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
-					}
+						//if (cub->vars.element.colors.alpha > 0 && cub->vars.element.colors.alpha < 255)
+						//	printf("alpha: %d\n", cub->vars.element.colors.alpha);
+						if (cub->vars.element.colors.pixel[3] > 0)
+							mlx_put_pixel(cub->img, stripe, y, cub->vars.element.color);
+					//}
 				}
 				y++;
 			}

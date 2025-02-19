@@ -45,9 +45,11 @@ void	arr_free(char **str)
 		while (str[i])
 		{
 			free(str[i]);
+			str[i] = NULL;
 			i++;
 		}
 		free(str);
+		str = NULL;
 	}
 }
 
@@ -203,13 +205,21 @@ void	clean_doors(t_cub *cub)
 	{
 		if (tmp->door && tmp->type == SLIDE_UP)
 			mlx_delete_texture(tmp->door);
-		if (tmp->type == SPRITE)
-		{
-			ft_free((void **)&tmp->sprite.path);
-			if (tmp->sprite.text)
-				mlx_delete_texture(tmp->sprite.text);
-		}
+		if (tmp->door && tmp->type == SPRITE)
+			mlx_delete_texture(tmp->sprite.text);
 		tmp = tmp->next;
+	}
+}
+
+void	clean_path(t_cub *cub)
+{
+	int	i;
+
+	i = 0;
+	while (cub->sprite_path[i])
+	{
+		ft_free((void **)&cub->sprite_path[i]);
+		i++;
 	}
 }
 
@@ -227,6 +237,7 @@ void	clean_cub(t_cub *cub)
 	rays_clear(cub->doors);
 	doors_clear(cub->doors);
 	clean_sprites(cub);
+	clean_path(cub);
 }
 
 void	*ft_memset(void *str, int c, size_t n)
