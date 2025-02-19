@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/16 16:33:55 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/19 10:55:01 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -374,6 +374,21 @@ void sort_doors(t_doors *doors)
 		tmp = tmp->next;
 	}
 }
+int in_fov(t_doors *doors)
+{
+	int i = 0;
+	t_doors *tmp;
+
+	tmp = doors;
+	while (tmp)
+	{
+		if (tmp->distance >= 0)
+			i++;
+		tmp = tmp->next;
+	}
+
+	return (i);
+}
 
 void raycast(t_cub *cub)
 {
@@ -382,6 +397,7 @@ void raycast(t_cub *cub)
 	t_door_ray	*t;
 
     ray = 0;
+
     while (ray < WIDTH)
     {
         raycast_calc(cub, ray);
@@ -394,27 +410,34 @@ void raycast(t_cub *cub)
 		cub->raycast.zbuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }
-	sort_doors(cub->doors);
-	current = cub->doors;
-	while (current)
+	
+	// render doors & sprites if in Fov at least one 
+
+
+	if (in_fov(cub->doors))
 	{
-		if (current->distance > 0)
+		sort_doors(cub->doors);
+		current = cub->doors;
+		while (current)
 		{
-			if (current->type == SPRITE)
-				render_sprites(cub, &current->sprite);
-			else
+			if (current->distance > 0)
 			{
-				t = current->ray;
-				while (t)
+				if (current->type == SPRITE)
+					render_sprites(cub, &current->sprite);
+				else
 				{
-					if (current->type == SLIDE_UP)
-						door_text(cub, t, current);
-					else if (current->type == HIDDEN)
-						door_t(cub, t, current);
-					t = t->next;
+					t = current->ray;
+					while (t)
+					{
+						if (current->type == SLIDE_UP)
+							door_text(cub, t, current);
+						else if (current->type == HIDDEN)
+							door_t(cub, t, current);
+						t = t->next;
+					}
 				}
 			}
+			current = current->next;
 		}
-		current = current->next;
 	}
 }
