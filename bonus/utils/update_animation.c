@@ -53,7 +53,7 @@ void	update_reload(t_cub *cub, int *x)
 	(*x) = -1;
 }
 
-void	update_move(t_cub *cub)
+void	update_move(t_cub *cub, int *x)
 {
 	cub->move[cub->val].current_frame = (cub->move[cub->val].current_frame + 1)
 		% cub->move[cub->val].num_of_frames;
@@ -62,4 +62,5 @@ void	update_move(t_cub *cub)
 	if ((cub->move[cub->val].num_of_frames - 1) == cub->move[
 			cub->val].current_frame)
 		cub->move[cub->val].tr = 0;
+	*x = -1;
 }
