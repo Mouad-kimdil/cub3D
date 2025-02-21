@@ -405,6 +405,14 @@ void			put_reload_pixel(t_cub *cub, int x, int y);
 void			put_move_pixel(t_cub *cub, int x, int y);
 void			draw_crosshair(t_cub *cub);
 
+void			compute_sprite_transform(t_cub *cub, t_sprite *sprite);
+void			clamp_sprite_dimensions(t_cub *cub, t_sprite *sprite, int *stripe);
+void			put_sprite_pixel(t_cub *cub, t_sprite *sprite, int stripe, int y);
+
+void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
+int				is_valid_pixel(t_cub *cub, t_sprite *sprite);
+void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
+
 // parsing
 int				check_extension(char *file, char *end);
 void			basic_parse(t_cub *cub, int ac, char **av);

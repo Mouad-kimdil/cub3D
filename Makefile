@@ -26,9 +26,9 @@ SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/st
 		${BONUS}/utils/clean_sprites.c ${BONUS}/utils/clean_texture.c ${BONUS}/parsing/parse_map_utils.c ${BONUS}/parsing/flood_fill.c \
 		${BONUS}/parsing/flood_fill_utils.c ${BONUS}/utils/settings.c ${BONUS}/utils/update_animation.c ${BONUS}/utils/sprites_utils.c \
 		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c ${BONUS}/parsing/map_parser_bonus.c $(BONUS)/parsing/parsing_bonus.c \
-		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c \
+		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c ${BONUS}/utils/sprite_utils2.c \
 		$(BONUS)/rendering/sprites.c $(BONUS)/utils/ft_strjoin.c ${BONUS}/utils/generate_path.c ${BONUS}/utils/initialize_sprites.c \
-		${BONUS}/utils/load_textures.c ${BONUS}/utils/utils.c ${BONUS}/utils/load_door.c ${BONUS}/utils/load_sprites.c
+		${BONUS}/utils/load_textures.c ${BONUS}/utils/utils.c ${BONUS}/utils/load_door.c ${BONUS}/utils/load_sprites.c ${BONUS}/utils/sprite_utils3.c 
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 

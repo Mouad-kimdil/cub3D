@@ -1,26 +1,5 @@
 # include "../../includes/cub3D_bonus.h"
 
-void	draw_crosshair(t_cub *cub)
-{
-	int	size;
-	int	i;
-	int	j;
-
-	i = -1;
-	size = 5;
-	while (i <= 1)
-	{
-		j = -size;
-		while (j <= size)
-		{
-			mlx_put_pixel(cub->img, WIDTH / 2 + i, HEIGHT / 2 + j, 0xFFFFFFFF);
-			mlx_put_pixel(cub->img, WIDTH / 2 + j, HEIGHT / 2 + i, 0xFFFFFFFF);
-			j++;
-		}
-		i++;
-	}
-}
-
 void	put_weapon_pixel(t_cub *cub, int x, int y)
 {
 	cub->weapon[cub->sp - 1].elem.colors.pixel = &cub->weapon[
@@ -137,37 +116,4 @@ void	put_move_pixel(t_cub *cub, int x, int y)
 	if (!(cub->move[cub->val].elem.color == 0x0)
 		&& cub->move[cub->val].elem.colors.alpha > 10)
 		mlx_put_pixel(cub->img, x, y, cub->move[cub->val].elem.color);
-}
-
-void	compute_sprite_transform(t_cub *cub, t_sprite *sprite)
-{
-	cub->vars.sprite_x = sprite->x - cub->player.pos.x;
-	cub->vars.sprite_y = sprite->y - cub->player.pos.y;
-	cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x
-				* cub->player.dir.y) - (cub->player.dir.x
-				* cub->player.plan.y));
-	cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y
-			* cub->vars.sprite_x - cub->player.dir.x * cub->vars.sprite_y);
-	cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y
-			* cub->vars.sprite_x + cub->player.plan.x * cub->vars.sprite_y);
-	cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x
-		/ cub->vars.transform_y);
-	cub->vars.sprite_height = abs((int)((HEIGHT / cub->vars.transform_y)));
-	cub->vars.draw_start_y = -cub->vars.sprite_height / 2 + HEIGHT / 2;
-}
-
-void	compute_sprite_projection(t_cub *cub, t_sprite *sprite)
-{
-	if (cub->vars.draw_start_y < 0)
-		cub->vars.draw_start_y = 0;
-	cub->vars.draw_end_y = cub->vars.sprite_height / 2 + HEIGHT / 2;
-	if (cub->vars.draw_end_y >= HEIGHT)
-		cub->vars.draw_end_y = HEIGHT - 1;
-	cub->vars.sprite_width = abs((int)((HEIGHT / cub->vars.transform_y)));
-	cub->vars.draw_start_x = -cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
-	if (cub->vars.draw_start_x < 0)
-		cub->vars.draw_start_x = 0;
-	cub->vars.draw_end_x = cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x;
-	if (cub->vars.draw_end_x >= WIDTH)
-		cub->vars.draw_end_x = WIDTH - 1;
 }
