@@ -1,87 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3D_bonus.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/19 16:50:43 by mkimdil          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../includes/cub3D_bonus.h"
 
-double	*set_val(double x1, double x2, double x3, double x4)
-{
-	double	*arr;
-
-	arr = malloc(sizeof(double) * 4);
-	arr[0] = x1;
-	arr[1] = x2;
-	arr[2] = x3;
-	arr[3] = x4;
-	return (arr);
-}
-
-void	set_direction(t_cub *cub)
-{
-	cub->direction.dir = ft_strdup("NSEW");
-	cub->direction.dir_x = set_val(0, 0, 1, -1);
-	cub->direction.dir_y = set_val(-1, 1, 0, 0);
-	cub->direction.plane_x = set_val(0.70, -0.70, 0, 0);
-	cub->direction.plane_y = set_val(0, 0, 0.70, -0.70);
-}
-
-void	set_player_dir(t_cub *cub, char dir, int x, int y)
-{
-	int	i;
-
-	cub->player.pos.x = x + 0.5;
-	cub->player.pos.y = y + 0.5;
-	cub->map.map[y][x] = '0';
-	i = 0;
-	while (i < 4)
-	{
-		if (dir == cub->direction.dir[i])
-		{
-			cub->player.dir.x = cub->direction.dir_x[i];
-			cub->player.dir.y = cub->direction.dir_y[i];
-			cub->player.plan.x = cub->direction.plane_x[i];
-			cub->player.plan.y = cub->direction.plane_y[i];
-			break ;
-		}
-		i++;
-	}
-}
-
-void    find_player(t_cub *cub)
-{
-	int		x;
-	int		y;
-	char	dir;
-
-	y = 0;
-    cub->player.move_speed = 0.1;
-    cub->player.rot_speed = 0.1;
-	while (cub->map.map[y])
-	{
-		x = 0;
-		while (cub->map.map[y][x])
-		{
-			dir	= cub->map.map[y][x];
-			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
-			{
-				set_player_dir(cub, dir, x, y);
-				return ;
-			}
-			x++;
-		}
-		y++;
-	}
-}
-
-mlx_texture_t *chose_texture(t_cub *cub)
+mlx_texture_t	*chose_texture(t_cub *cub)
 {
 	mlx_texture_t *t;
 
@@ -103,205 +22,17 @@ mlx_texture_t *chose_texture(t_cub *cub)
 	return (t);
 }
 
-
-int get_rgb(t_color *color)
+int	main(int ac, char **av)
 {
-    return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
-}
-
-void	load_essential(t_cub *cub)
-{
-	cub->textures.north.png_texture = mlx_load_png(cub->textures.north.path);
-    cub->textures.south.png_texture = mlx_load_png(cub->textures.south.path);
-    cub->textures.east.png_texture = mlx_load_png(cub->textures.east.path);
-    cub->textures.west.png_texture = mlx_load_png(cub->textures.west.path);
-	cub->textures.ceil.png_texture = mlx_load_png(cub->textures.ceil.path);
-	cub->textures.floor.png_texture = mlx_load_png(cub->textures.floor.path);
-	cub->game.tex = mlx_load_png(cub->game.path);
-	for (int i = 0; i < 2; i++)
-	{
-		cub->hands[i].tex  = mlx_load_png(cub->hands[i].path);
-		if (!cub->hands[i].tex)
-			ft_error(cub, 1);
-	}
-    if (!cub->textures.north.png_texture || !cub->textures.south.png_texture || !cub->textures.east.png_texture || !cub->textures.west.png_texture ||
-		!cub->textures.ceil.png_texture || !cub->textures.floor.png_texture)
-        	ft_error(cub, 1);
-}
-
-void	*routine(void *arg)
-{
-	t_cub	*cub;
-	int		i;
-	int		j;
-	int		x;
-
-	cub = (t_cub *)arg;
-	i = -1;
-	while (++i < 2)
-	{
-		j = -1;
-		while (++j < cub->weapon[i].num_of_frames)
-		{
-			cub->weapon[i].frames[j] = mlx_load_png(cub->weapon[i].path[j]);
-			if (!cub->weapon[i].frames[j])
-				ft_error(cub, 0);
-		}
-		cub->weapon[i].tex = cub->weapon[i].frames[0];
-		j = -1;
-		while (++j < cub->move[i].num_of_frames)
-		{
-			cub->move[i].frames[j] = mlx_load_png(cub->move[i].path[j]);
-			if (!cub->move[i].frames[j])
-				ft_error(cub, 0);
-		}
-		cub->move[i].tex = cub->move[i].frames[0];
-	}
-    j = -1;
-    while (++j < cub->reload.num_of_frames) {
-    	cub->reload.frames[j] = mlx_load_png(cub->reload.path[j]);
-    	if (!cub->reload.frames[j])
-        	ft_error(cub, 0);
-    }
-    cub->reload.tex = cub->reload.frames[0];
-    x = 0;
-	while (x < 2)
-	{
-		j = -1;
-		while (++j < cub->shot[x].num_of_frames)
-		{
-			cub->shot[x].frames[j] = mlx_load_png(cub->shot[x].path[j]);
-			if (!cub->shot[x].frames[j])
-				ft_error(cub, 1);
-		}
-		cub->shot[x].tex = cub->shot[x].frames[0];
-		x++;
-	}
-	pthread_mutex_lock(&cub->game.load_mutex);
-	cub->game.loading_complete = 1;
-	pthread_mutex_unlock(&cub->game.load_mutex);
-	return (NULL);
-}
-
-void	load_background(t_cub *cub)
-{
-	if (pthread_create(&cub->game.thread, NULL, routine, cub) != 0)
-		ft_error(cub, 1);
-	pthread_detach(cub->game.thread);
-}
-
-void load_text(t_cub *cub)
-{
-	pthread_mutex_init(&cub->game.load_mutex, NULL);
-	cub->game.loading_complete = 0;
-	load_essential(cub);
-	load_background(cub);
-}
-
-void	set_path(t_cub *cub, char *path, int count)
-{
-	int	i;
-	char	*temp;
-	char	*temp1;
-
-	i = 0;
-	while (i < count)
-	{
-		temp = ft_itoa(i + 1);
-		temp1 = ft_strjoin_v2(temp, ".png");
-		cub->sprite_path[i] = ft_strjoin_v2(path, temp1);
-		free(temp);
-		free(temp1);
-		i++;
-	}
-	cub->sprite_path[i] = NULL;
-}
-
-void set_doors_path(t_cub *cub)
-{
-	cub->hidden_door_path[0] = "assets/textures/castle.png";
-	cub->hidden_door_path[1] = "assets/doors/hidden_door.png";
-	cub->hidden_door_path[2] = NULL;
-	cub->doors_path[0] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[1] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[2] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[5] = NULL;
-	set_path(cub, "assets/textures/enemies/enemie_", 13);
-}
-
-int	get_random_value()
-{
-	return ((rand() % 12) + 1);
-}
-
-void build_doors(t_cub *cub)
-{
-	int	num = 0;
-	char **map;
-	t_doors *new;
-
-	map = cub->map.map;	
-	new = NULL;
-	set_doors_path(cub);
-	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);
-	cub->open_hidden_png = mlx_load_png(cub->hidden_door_path[1]);
-	if (!cub->close_hidden_png || !cub->open_hidden_png)
-		ft_error(cub, 1);
-	for (int i = 0; map[i]; i++)
-	{
-		for (int j = 0; map[i][j]; j++)
-		{
-			if (map[i][j] == 'P')
-			{
-				new = lst_new_door(NULL, j, i, SLIDE_UP);
-				new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
-				if (!new->door)
-					ft_error(cub, 1);
-				cub->doors = lst_add_door(&cub->doors, new);
-			}
-			else if (map[i][j] == 'H')
-			{
-				new =  lst_new_door(NULL, j, i, HIDDEN);
-				new->door = cub->close_hidden_png;
-				if (!new->door)
-					ft_error(cub, 1);
-				cub->doors = lst_add_door(&cub->doors, new);
-			}
-			if (map[i][j] == 'F')
-			{
-				new = lst_new_door(NULL, j, i, SPRITE);
-				if (!new->door)
-					ft_error(cub, 1);
-				new->sprite.text = mlx_load_png(cub->sprite_path[get_random_value()]);
-				new->sprite.health = 5;
-				new->sprite.check = 0;
-				new->sprite.num = num;
-				if (!new->sprite.text)
-					ft_error(cub, 1);
-				cub->doors = lst_add_door(&cub->doors, new);
-				num++;
-			}
-		}
-	}
-}
-
-int main(int ac, char **av)
-{
-    t_cub 				cub;
+	t_cub	cub;
 
 	srand(time(NULL));
-    basic_parse(&cub, ac, av);
-    read_map(&cub);
-    parse_map_content(&cub);
-    set_direction(&cub);
-    find_player(&cub);
-	init_sprite_v1(&cub);
-	init_sptite_v2(&cub);
-	init_sprite_v3(&cub);
-    load_text(&cub);
-	build_doors(&cub);
+	basic_parse(&cub, ac, av);
+	read_map(&cub);
+	parse_map_content(&cub);
+	set_direction(&cub);
+	find_player(&cub);
+	initialize_sprites(&cub);
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
@@ -309,15 +40,12 @@ int main(int ac, char **av)
 	cub.minimap = mlx_new_image(cub.mlx, 200, 200);
 	if (!cub.minimap)
 		ft_error(&cub, 1);
-    cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
+	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
 	if (!cub.img)
 		ft_error(&cub, 1);
 	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
 	mlx_image_to_window(cub.mlx, cub.minimap, 5, 5);
-    mlx_loop_hook(cub.mlx, hooks, &cub);
-    mlx_loop(cub.mlx);
-    mlx_delete_image(cub.mlx, cub.img);
-    mlx_terminate(cub.mlx);
-    clean_cub(&cub);
-    return (0);
+	mlx_loop_hook(cub.mlx, hooks, &cub);
+	mlx_loop(cub.mlx);
+	cleanup(&cub);
 }

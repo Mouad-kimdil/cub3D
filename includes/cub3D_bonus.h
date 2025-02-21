@@ -1,5 +1,3 @@
-
-
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
@@ -14,6 +12,9 @@
 # include <string.h>
 # include <unistd.h>
 
+# define INV_TEXTURE_COLOR "Map :Not Valid (Texture || Color) Pro\n"
+# define INV_CHAR "Error :\n InValid Char In Map\n"
+# define INV_CON "Error :\n InValid Map Content expec (TEXT ->  CL -> MAP)\n"
 # define MSG_ERR "Error : \n expected : ./cub3D <map.cub>\n"
 # define EXT_ERR "Error :\n map format must be <*.cup>\n"
 # define MALLOC_FAILURE "Error :\n Malloc Failure\n"
@@ -212,13 +213,13 @@ typedef struct s_minimap {
 	t_vector	offset;
 }	t_minimap;
 
-typedef struct s_texture_element {
+typedef struct s_texture_elem {
 	int			tex_x;
 	int			d;
 	int			tex_y;
 	uint32_t	color;
 	t_colors	colors;
-}	t_texture_element;
+}	t_texture_elem;
 
 typedef struct s_reload {
 	char				*path[79];
@@ -228,7 +229,7 @@ typedef struct s_reload {
 	int					num_of_frames;
 	int					check;
 	int					reload;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_reload;
 
 typedef struct s_weapon {
@@ -238,7 +239,7 @@ typedef struct s_weapon {
 	int					current_frame;
 	double				frame_timer;
 	int					num_of_frames;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_weapon;
 
 typedef struct s_shot {
@@ -248,14 +249,14 @@ typedef struct s_shot {
 	mlx_texture_t		*frames[37];
 	int					current_frame;
 	int					num_of_frames;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_shot;
 
 typedef struct s_hands {
 	int					tr;
 	char				*path;
 	mlx_texture_t		*tex;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_hands;
 
 typedef struct s_move {
@@ -265,7 +266,7 @@ typedef struct s_move {
 	mlx_texture_t		*frames[21];
 	int					current_frame;
 	int					num_of_frames;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_move;
 
 typedef struct s_vars {
@@ -281,7 +282,7 @@ typedef struct s_vars {
 	int					sprite_width;
 	int					draw_start_x;
 	int					draw_end_x;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_vars;
 
 typedef struct s_game {
@@ -290,7 +291,7 @@ typedef struct s_game {
 	mlx_texture_t		*tex;
 	pthread_mutex_t		load_mutex;
 	int					loading_complete;
-	t_texture_element	element;
+	t_texture_elem	elem;
 }	t_game;
 
 typedef struct s_cub {
@@ -327,28 +328,90 @@ typedef struct s_cub {
 
 // utils
 
-void			ft_putstr_fd(const char *str, int fd);
-int				ft_strlen(char *str);
 void			ft_exit(const char *msg, t_cub *cub, int flag);
 void			ft_error(t_cub *cub, int flag);
+void			err_exit(char *str);
+void			clean_cub(t_cub *cub);
+void			free_line(char **line);
+void			free_arr(void **arr);
+void			free_line(char **line);
+void			ft_free(void **ptr);
+void			string_free(char **str);
+void			exit_invalid_config(t_cub *cub);
+void			cleanup(t_cub *cub);
+void			clean_move(t_cub *cub);
+void			clean_weapons(t_cub *cub);
+void			clean_shot(t_cub *cub);
+void			clean_reload(t_cub *cub);
+void			clean_game(t_cub *cub);
+void			clean_sprites(t_cub *cub);
+void			clean_doors(t_cub *cub);
+void			clean_path(t_cub *cub);
+void			clean_texture(t_cub *cub);
+void			clean_directions(t_cub *cub);
+
+int				ft_strlen(char *str);
 int				ft_strcmp(const char *s1, const char *s2);
-int				starts_with(char *line, char *str);
+void			ft_putstr_fd(const char *str, int fd);
 char			**ft_split(char const *s);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
-int				ft_is_space(char c);
 int				arr_len(char **arr);
+int				ft_is_space(char c);
+int				starts_with(char *line, char *str);
 char			**ft_splitv2(char const *s, char c);
 char			*ft_strrchr(char *s, int c);
-void			clean_cub(t_cub *cub);
 char			**add_arr(char **arr, char *str);
 int				str_include(char *str, char c);
 void			*ft_memset(void *str, int c, size_t n);
-void			free_line(char **line);
+
+void			generate_sprite_paths(t_cub *cub, char *path, int count);
+void			generate_shot_paths(t_cub *cub, char *path, int count, int j);
+void			generate_reload_paths(t_cub *cub, char *path, int count);
+void			generate_weapon_paths(t_cub *cub, char *path, int count, int j);
+void			generate_move_paths(t_cub *cub, char *path, int count, int j);
+void			initialize_weapon_sprites(t_cub *cub);
+void			initialize_action_sprites(t_cub *cub);
+void			initialize_move_sprites(t_cub *cub);
+void			initialize_sprites(t_cub *cub);
+void			set_doors_path(t_cub *cub);
+
+void			load_textures(t_cub *cub);
+void			load_background(t_cub *cub);
+void			load_essential(t_cub *cub);
+void			load_door(t_cub *cub, int i, int j);
+void			load_hidden_door(t_cub *cub, int i, int j);
+void			load_enemie(t_cub *cub, int i, int j, int *num);
+void			load_weapon(t_cub *cub, int i);
+void			load_move(t_cub *cub, int i);
+void			load_reload(t_cub *cub);
+void			load_shot(t_cub *cub);
+
+void			update_reload(t_cub *cub, int *x);
+void			update_shot(t_cub *cub, int *x);
+void			update_move(t_cub *cub, int *x);
+void			update_weapon(t_cub *cub, int *x);
+
+void			*routine(void *arg);
+void			build_doors(t_cub *cub);
+
+int				get_random_value();
+int				get_rgb(t_color *color);
+
+double			*set_val(double x1, double x2, double x3, double x4);
+void			find_player(t_cub *cub);
+void			set_player_dir(t_cub *cub, char dir, int x, int y);
+void			set_direction(t_cub *cub);
+
+void			put_weapon_pixel(t_cub *cub, int x, int y);
+void			put_hands_pixel(t_cub *cub, int x, int y);
+void			put_shot_pixel(t_cub *cub, int x, int y);
+void			put_reload_pixel(t_cub *cub, int x, int y);
+void			put_move_pixel(t_cub *cub, int x, int y);
+void			draw_crosshair(t_cub *cub);
 
 // parsing
 int				check_extension(char *file, char *end);
 void			basic_parse(t_cub *cub, int ac, char **av);
-void			arr_free(char **str);
 char			*rm_new_line(t_cub *cub, char *str);
 int				empty_line(char *line);
 int				only_one(char *str);
@@ -359,7 +422,6 @@ int				set_info(char **key, char *line, t_cub *cub);
 void			set_info_helper(char *value, t_cub *cub, char *key);
 void			parse_map_content(t_cub *cub);
 int				is_valid_map(t_map *map);
-void			img_prepare(t_cub *cub);
 void			check_color(t_cub *cub, char **rgb);
 int				color_set(t_cub *cub, t_color *color, char *clean_line);
 int				check_colors(t_color *color);
@@ -368,11 +430,28 @@ int				set_grid(t_map *map);
 int				check_rest(t_map *map);
 void			comp_read(t_cub *cub, t_map *map);
 void			read_map(t_cub *cub);
+int				in_bounds(t_map *map, int x, int y);
+int				ft_cond(char **map, int i, int j);
+int				is_player(char c);
+int				is_player_way(char c);
+int				door_cond(char **map, int i, int j);
+void			flood_fill_recursive(t_map *map, int x, int y);
+void			normalise_map(t_map *map);
+char			*normalise_line(char *str, size_t l);
+int				longest_len(char **map);
+int				check_map(t_map *map);
+int				count_char(char *str);
+int				check_boundries(char *line);
+int				check_texture(t_map *map);
+int				space_count(char *str);
+int				player_check(char **map, int i, int j);
+int				is_valid_helper(t_map *map);
+void			build_check_map(t_map *map);
+char			**dup_map(t_map *map);
 
 // raycast
 void			raycast_calc(t_cub *cub, int ray);
 void			dda_perform(t_cub *cub, int ray);
-void			walls_text(t_cub *cub, int ray);
 void			raycast(t_cub *cub);
 
 // hooks
@@ -398,27 +477,15 @@ t_doors			*get_last_door(t_doors *doors);
 uint32_t		get_color_fog(uint8_t *pixel, float distance);
 
 void			dda_prep(t_cub *cub);
-void			init_sprite_v1(t_cub *cub);
-void			init_path_v1(t_cub *cub, char *path, int count, int j);
-void			init_sptite_v2(t_cub *cub);
-void			init_path_v2(t_cub *cub, char *path, int count, int j);
 void			render_sprites(t_cub *cub, t_sprite *sprite);
 void			render_move(t_cub *cub);
-void			update_move_animation(t_cub *cub);
 void			render_hands(t_cub *cub);
 void			render_weapon(t_cub *cub);
-void			update_sprite_animation_v3(t_cub *cub, double delta_time);
-void			draw_crosshair(t_cub *cub);
 char			*ft_itoa(int nb);
 int				ft_len(long nb);
 char			*ft_strjoin_v2(char *s1, char *s2);
 
-void			init_sprite_v3(t_cub *cub);
-void			init_path_v3(t_cub *cub, char *path, int count, int j);
-void			ft_free(void **ptr);
 void			clean_text(t_cub *cub);
-void			free_line(char **line);
-void			free_arr(void **arr);
 void			render_shot(t_cub *cub);
 void			cast_ray(t_cub *cub);
 void			reload_weapon(t_cub *cub);

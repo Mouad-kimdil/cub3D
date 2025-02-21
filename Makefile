@@ -22,10 +22,13 @@ SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY
 		$(MANDATORY)/parsing/parse_map.c $(MANDATORY)/parsing/parsing.c $(MANDATORY)/parsing/color_parse.c \
 		$(MANDATORY)/rendering/hooks.c ${MANDATORY}/rendering/raycast.c $(MANDATORY)/rendering/textures.c
 SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
-		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c \
-		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c $(BONUS)/parsing/parsing_bonus.c \
+		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c ${BONUS}/utils/memory_utils.c \
+		${BONUS}/utils/clean_sprites.c ${BONUS}/utils/clean_texture.c ${BONUS}/parsing/parse_map_utils.c ${BONUS}/parsing/flood_fill.c \
+		${BONUS}/parsing/flood_fill_utils.c ${BONUS}/utils/settings.c ${BONUS}/utils/update_animation.c ${BONUS}/utils/sprites_utils.c \
+		$(BONUS)/utils/arr_utils.c $(BONUS)/parsing/parse_map_bonus.c ${BONUS}/parsing/map_parser_bonus.c $(BONUS)/parsing/parsing_bonus.c \
 		$(BONUS)/rendering/hooks.c $(BONUS)/rendering/raycast.c $(BONUS)/rendering/textures.c $(BONUS)/utils/door_lst.c \
-		$(BONUS)/rendering/sprites.c $(BONUS)/utils/ft_strjoin.c
+		$(BONUS)/rendering/sprites.c $(BONUS)/utils/ft_strjoin.c ${BONUS}/utils/generate_path.c ${BONUS}/utils/initialize_sprites.c \
+		${BONUS}/utils/load_textures.c ${BONUS}/utils/utils.c ${BONUS}/utils/load_door.c ${BONUS}/utils/load_sprites.c
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
