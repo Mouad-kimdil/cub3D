@@ -29,6 +29,10 @@
 # define HIT_HOR 1
 # define HIT_VER 0
 
+# define UDIV 2
+# define VDIV 2
+# define VMOVE 44.0
+
 # define FRAME_DURATION 0.05
 
 # define GREEN 0x00FF00B6

@@ -144,3 +144,43 @@ void	render_move(t_cub *cub)
 		}
 	}
 }
+
+void render_sprites(t_cub *cub, t_sprite *sprite)
+{
+	int stripe;
+	int y;
+	int	vmovescreen;
+
+	
+	stripe = cub->vars.draw_start_x;
+	while (stripe < cub->vars.draw_end_x)
+	{
+		cub->vars.elem.tex_x = (int)(256 * ((stripe - (-cub->vars.sprite_width / 2 + cub->vars.sprite_screen_x)) * sprite->text->width / cub->vars.sprite_width) / 256);
+		if (cub->vars.transform_y > 0 && stripe > 0 && stripe < WIDTH && cub->vars.transform_y < cub->raycast.zbuffer[stripe])
+		{
+			y = cub->vars.draw_start_y;
+			while (y < cub->vars.draw_end_y)
+			{
+				cub->vars.elem.d = (y) * 256 - HEIGHT * 128 + cub->vars.sprite_height * 128;
+				cub->vars.elem.tex_y = ((cub->vars.elem.d * sprite->text->height) / cub->vars.sprite_height) / 256;
+				if (cub->vars.elem.tex_y < 0)
+					cub->vars.elem.tex_y += sprite->text->height;
+				if (cub->vars.elem.tex_y >= 0 && (uint32_t)cub->vars.elem.tex_y < sprite->text->height
+					&& cub->vars.elem.tex_x >= 0 && (uint32_t)cub->vars.elem.tex_x < sprite->text->width)
+				{
+					cub->vars.elem.colors.pixel = &sprite->text->pixels[(cub->vars.elem.tex_y * sprite->text->width + cub->vars.elem.tex_x) * 4];
+					cub->vars.elem.colors.red = cub->vars.elem.colors.pixel[0];
+					cub->vars.elem.colors.green = cub->vars.elem.colors.pixel[1];
+					cub->vars.elem.colors.blue = cub->vars.elem.colors.pixel[2];
+					cub->vars.elem.colors.alpha = cub->vars.elem.colors.pixel[3];
+					double  d = sqrt((cub->vars.sprite_x * cub->vars.sprite_x) + (cub->vars.sprite_y * cub->vars.sprite_y));
+					cub->vars.elem.color = get_color_fog(cub->vars.elem.colors.pixel, d);
+					if (cub->vars.elem.colors.pixel[3] > 0)
+						mlx_put_pixel(cub->img, stripe, y, cub->vars.elem.color);
+				}
+				y++;
+			}
+		}
+		stripe++;
+	}
+}
