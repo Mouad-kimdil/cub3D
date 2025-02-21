@@ -268,22 +268,22 @@ void	loading_screen(t_cub *cub)
 {
 	for (int x = 0; x < WIDTH; x++)
 	{
-		cub->game.element.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
+		cub->game.elem.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
 		for (int y = 0; y < HEIGHT; y++)
 		{
-			cub->game.element.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
-			if (cub->game.element.tex_y >= 0 && (uint32_t)cub->game.element.tex_y < cub->game.tex->height
-				&& cub->game.element.tex_x >= 0 && (uint32_t)cub->game.element.tex_x < cub->game.tex->width)
+			cub->game.elem.tex_y = (int)((float)y * cub->game.tex->height / HEIGHT);
+			if (cub->game.elem.tex_y >= 0 && (uint32_t)cub->game.elem.tex_y < cub->game.tex->height
+				&& cub->game.elem.tex_x >= 0 && (uint32_t)cub->game.elem.tex_x < cub->game.tex->width)
 			{
-				cub->game.element.colors.pixel = &cub->game.tex->pixels[(cub->game.element.tex_y * cub->game.tex->width + cub->game.element.tex_x) * 4];
-				cub->game.element.colors.red = cub->game.element.colors.pixel[0];
-				cub->game.element.colors.green = cub->game.element.colors.pixel[1];
-				cub->game.element.colors.blue = cub->game.element.colors.pixel[2];
-				cub->game.element.colors.alpha = cub->game.element.colors.pixel[3];
-				cub->game.element.color = ((cub->game.element.colors.red << 24) | (cub->game.element.colors.green << 16)
-							| (cub->game.element.colors.blue << 8) | (cub->game.element.colors.alpha));
-				if (cub->game.element.colors.alpha > 0)
-					mlx_put_pixel(cub->img, x, y, cub->game.element.color);
+				cub->game.elem.colors.pixel = &cub->game.tex->pixels[(cub->game.elem.tex_y * cub->game.tex->width + cub->game.elem.tex_x) * 4];
+				cub->game.elem.colors.red = cub->game.elem.colors.pixel[0];
+				cub->game.elem.colors.green = cub->game.elem.colors.pixel[1];
+				cub->game.elem.colors.blue = cub->game.elem.colors.pixel[2];
+				cub->game.elem.colors.alpha = cub->game.elem.colors.pixel[3];
+				cub->game.elem.color = ((cub->game.elem.colors.red << 24) | (cub->game.elem.colors.green << 16)
+							| (cub->game.elem.colors.blue << 8) | (cub->game.elem.colors.alpha));
+				if (cub->game.elem.colors.alpha > 0)
+					mlx_put_pixel(cub->img, x, y, cub->game.elem.color);
 			}
 		}
 	}
@@ -409,14 +409,7 @@ void	hooks(void *param)
 	}
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
-	{
-		mlx_close_window(cub->mlx);
-        mlx_delete_image(cub->mlx, cub->img);
-        mlx_delete_image(cub->mlx, cub->minimap);
-		mlx_terminate(cub->mlx);
-		clean_cub(cub);
-		exit(EXIT_SUCCESS);
-	}
+		cleanup(cub);
 	t_doors *last = get_last_door(cub->doors);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
 	{
