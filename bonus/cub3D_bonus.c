@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/18 22:29:02 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/20 22:42:14 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -293,6 +293,7 @@ int main(int ac, char **av)
     mlx_loop_hook(cub.mlx, hooks, &cub);
     mlx_loop(cub.mlx);
     mlx_delete_image(cub.mlx, cub.img);
+	mlx_delete_image(cub.mlx, cub.minimap);
     mlx_terminate(cub.mlx);
     clean_cub(&cub);
     return (0);

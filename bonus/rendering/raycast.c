@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/19 10:55:01 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/21 23:04:37 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ void	add_door_ray(t_cub *cub, int ray)
 	{
 		if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
 		{
-			tmp->distance = pr;
+			tmp->distance = ((cub->player.pos.x - cub->raycast.map_pos.x) * (cub->player.pos.x - cub->raycast.map_pos.x)) + ((cub->player.pos.y - cub->raycast.map_pos.y) * (cub->player.pos.y - cub->raycast.map_pos.y));
+			tmp->distance = sqrt(tmp->distance);
 			tmp->ray = lst_add_ray(&tmp->ray, new);
 			break ;
 		}
@@ -83,7 +84,7 @@ void calc_sprite(t_cub *cub)
 		{
 			tmp->sprite.x = cub->raycast.map_pos.x + 0.5;
 			tmp->sprite.y = cub->raycast.map_pos.y + 0.5;
-			tmp->distance = (cub->player.pos.x - tmp->sprite.x) * (cub->player.pos.x - tmp->sprite.x) + (cub->player.pos.y - tmp->sprite.y) * (cub->player.pos.y - tmp->sprite.y);
+			tmp->distance = (cub->player.pos.x - cub->raycast.map_pos.x) * (cub->player.pos.x - cub->raycast.map_pos.x) + (cub->player.pos.y - cub->raycast.map_pos.y) * (cub->player.pos.y - cub->raycast.map_pos.y);
 			tmp->distance = sqrt(tmp->distance);
 			break ;
 		}
@@ -352,24 +353,25 @@ void swap_content(t_doors *tmp, t_doors *max)
 
 void sort_doors(t_doors *doors)
 {
+	if (!doors || !doors->next)
+		return ;
 	t_doors *tmp;
 	t_doors *max;
 	t_doors *cur;
 
 	tmp = doors;
 	while (tmp) {
-		max = tmp;
+		max = NULL;
 		cur = tmp->next;
 		while (cur)
 		{
-			if (cur->distance > tmp->distance)
+			if (cur->distance >= tmp->distance)
 			{
 				max = cur;
 			}
 			cur = cur->next;
 		}
-
-		if (tmp != max)
+		if (max && tmp != max)
 			swap_content(tmp, max);
 		tmp = tmp->next;
 	}
@@ -418,13 +420,13 @@ void raycast(t_cub *cub)
 	{
 		sort_doors(cub->doors);
 		current = cub->doors;
+		// fprintf(stderr, "-------------------------\n");
 		while (current)
 		{
 			if (current->distance > 0)
 			{
-				if (current->type == SPRITE)
-					render_sprites(cub, &current->sprite);
-				else
+				// fprintf(stderr, "%s -- %f\n", current->type == SPRITE ? "sprite" : "door", current->distance);
+				if (current->type != SPRITE)
 				{
 					t = current->ray;
 					while (t)
@@ -436,8 +438,11 @@ void raycast(t_cub *cub)
 						t = t->next;
 					}
 				}
+				else if (current->type == SPRITE)
+					render_sprites(cub, &current->sprite);
 			}
 			current = current->next;
 		}
+		// fprintf(stderr, "-------------------------\n");
 	}
 }
