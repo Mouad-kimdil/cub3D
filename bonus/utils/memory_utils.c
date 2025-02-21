@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   memory_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:03:00 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:20:44 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	ft_free(void **ptr)
 {
@@ -27,7 +39,9 @@ void	free_arr(void **arr)
 
 void	string_free(char **str)
 {
-	int i = 0;
+	int	i;
+
+	i = 0;
 	if (str)
 	{
 		while (str[i])
@@ -50,7 +64,7 @@ void	*ft_memset(void *str, int c, size_t n)
 	s = (unsigned char *)str;
 	while (i < n)
 	{
-		s[i] = (unsigned char)c; 
+		s[i] = (unsigned char)c;
 		i++;
 	}
 	return (str);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_utils.c                                    :+:      :+:    :+:   */
+/*   parsing_utils_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 00:43:16 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/06 11:35:34 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 00:26:20 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	check_extension(char *file, char *end)
 {
-	char *ext;
+	char	*ext;
 
 	ext = ft_strrchr(file, '.');
 	if (!ft_strcmp(file, end) || !ext || ft_strcmp(ext, end))
@@ -35,7 +35,7 @@ void	basic_parse(t_cub *cub, int ac, char **av)
 	init_info(cub->map.ids);
 }
 
-char	*rm_new_line(t_cub * cub, char *str)
+char	*rm_new_line(t_cub *cub, char *str)
 {
 	char	**sp;
 	char	*ptr;

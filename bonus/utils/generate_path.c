@@ -1,8 +1,20 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   generate_path.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:03:38 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:19:23 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	generate_sprite_paths(t_cub *cub, char *path, int count)
 {
-	int	i;
+	int		i;
 	char	*temp;
 	char	*temp1;
 
@@ -55,7 +67,7 @@ void	generate_reload_paths(t_cub *cub, char *path, int count)
 	}
 }
 
-void	generate_weapon_paths(t_cub *cub, char *path, int count, int j)
+void	gen_weapon_paths(t_cub *cub, char *path, int count, int j)
 {
 	int		i;
 	char	*temp;
@@ -73,7 +85,7 @@ void	generate_weapon_paths(t_cub *cub, char *path, int count, int j)
 	}
 }
 
-void	generate_move_paths(t_cub *cub, char *path, int count, int j)
+void	gen_move_paths(t_cub *cub, char *path, int count, int j)
 {
 	int		i;
 	char	*temp;

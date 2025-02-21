@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   settings.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:02:57 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:21:06 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 double	*set_val(double x1, double x2, double x3, double x4)
 {
@@ -41,7 +53,7 @@ void	find_player(t_cub *cub)
 		x = 0;
 		while (cub->map.map[y][x])
 		{
-			dir	= cub->map.map[y][x];
+			dir = cub->map.map[y][x];
 			if (dir == 'N' || dir == 'S' || dir == 'E' || dir == 'W')
 			{
 				set_player_dir(cub, dir, x, y);

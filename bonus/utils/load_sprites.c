@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   load_sprites.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:03:22 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:20:03 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	load_weapon(t_cub *cub, int i)
 {
@@ -42,7 +54,7 @@ void	load_reload(t_cub *cub)
 			ft_error(cub, 0);
 		i++;
 	}
-    cub->reload.tex = cub->reload.frames[0];
+	cub->reload.tex = cub->reload.frames[0];
 }
 
 void	load_shot(t_cub *cub)

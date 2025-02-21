@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sprite_utils2.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:02:54 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:22:16 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	compute_sprite_transform(t_cub *cub, t_sprite *sprite)
 {

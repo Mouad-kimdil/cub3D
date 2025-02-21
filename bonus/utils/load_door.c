@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   load_door.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:03:25 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:19:45 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	load_door(t_cub *cub, int i, int j)
 {
@@ -15,7 +27,7 @@ void	load_hidden_door(t_cub *cub, int i, int j)
 {
 	t_doors	*new;
 
-	new =  lst_new_door(NULL, j, i, HIDDEN);
+	new = lst_new_door(NULL, j, i, HIDDEN);
 	new->door = cub->close_hidden_png;
 	if (!new->door)
 		ft_error(cub, 1);

@@ -1,4 +1,16 @@
-# include "../../includes/cub3D_bonus.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   initialize_sprites.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 00:03:31 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:19:23 by mkimdil          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
 
 void	initialize_action_sprites(t_cub *cub)
 {
@@ -10,7 +22,7 @@ void	initialize_action_sprites(t_cub *cub)
 	cub->shot[1].current_frame = 0;
 	cub->shot[1].num_of_frames = 8;
 	cub->shot[1].check = 0;
-	generate_reload_paths(cub, "assets/textures/pistol_reload/pistol_reload_", 37);
+	generate_reload_paths(cub, "assets/textures/reload/pistol_reload_", 37);
 	cub->reload.current_frame = 0;
 	cub->reload.num_of_frames = 37;
 	cub->reload.check = 0;
@@ -19,13 +31,13 @@ void	initialize_action_sprites(t_cub *cub)
 
 void	initialize_weapon_sprites(t_cub *cub)
 {
-	generate_weapon_paths(cub, "assets/textures/knife_move/knife_move", 79, 0);
+	gen_weapon_paths(cub, "assets/textures/knife_move/knife_move", 79, 0);
 	cub->weapon[0].current_frame = 0;
 	cub->weapon[0].frame_timer = 0;
 	cub->weapon[0].num_of_frames = 79;
 	cub->hands[0].path = ft_strdup("assets/textures/knife/knife.png");
 	cub->hands[0].tr = 0;
-	generate_weapon_paths(cub, "assets/textures/pistol_move/pistol_move_", 30, 1);
+	gen_weapon_paths(cub, "assets/textures/pistol_move/pistol_move_", 30, 1);
 	cub->weapon[1].current_frame = 0;
 	cub->weapon[1].frame_timer = 0;
 	cub->weapon[1].num_of_frames = 30;
@@ -38,13 +50,13 @@ void	initialize_weapon_sprites(t_cub *cub)
 
 void	initialize_move_sprites(t_cub *cub)
 {
-	cub->game.path = ft_strdup("assets/textures/loading_screen/loading_screen.png");
-	generate_move_paths(cub, "assets/textures/knife_move1/knife_move1_", 21, 0);
+	cub->game.path = ft_strdup("assets/textures/l_screen/loading_screen.png");
+	gen_move_paths(cub, "assets/textures/knife_move1/knife_move1_", 21, 0);
 	cub->move[0].current_frame = 0;
 	cub->move[0].num_of_frames = 21;
 	cub->move[0].tr = 0;
 	cub->val = -1;
-	generate_move_paths(cub, "assets/textures/pistol_move1/pistol_move1_", 17, 1);
+	gen_move_paths(cub, "assets/textures/pistol_move1/pistol_move1_", 17, 1);
 	cub->move[1].current_frame = 0;
 	cub->move[1].num_of_frames = 17;
 	cub->move[1].tr = 0;

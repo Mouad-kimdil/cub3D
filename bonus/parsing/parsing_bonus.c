@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:39:40 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:38:26 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 00:26:01 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ void	set_info_helper(char *value, t_cub *cub, char *key)
 		cub->textures.floor.path = value;
 }
 
-int	set_info(char **key, char *line, t_cub * cub)
+int	set_info(char **key, char *line, t_cub *cub)
 {
 	char	*text;
 
-	text = rm_new_line(cub, line); 
+	text = rm_new_line(cub, line);
 	if (!text)
 		ft_exit("Error\n", cub, 1);
 	if (check_extension(text, ".png"))

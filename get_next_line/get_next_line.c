@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/21 22:09:31 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/01/24 02:31:24 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 00:24:18 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ static char	*read_file(char *buffer, int fd)
 	while (!ft_strchr(buffer) && n != 0)
 	{
 		n = read(fd, str, BUFFER_SIZE);
-		if (n < 0)	
-			return (free(buffer), buffer = NULL,  free(str), NULL);
+		if (n < 0)
+			return (free(buffer), buffer = NULL, free(str), NULL);
 		str[n] = 0;
 		buffer = ft_strjoin(buffer, str);
 		if (!buffer)
