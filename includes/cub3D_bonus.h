@@ -382,8 +382,8 @@ void			load_move(t_cub *cub, int i);
 void			load_reload(t_cub *cub);
 void			load_shot(t_cub *cub);
 
-void			update_reload(t_cub *cub);
-void			update_shot(t_cub *cub);
+void			update_reload(t_cub *cub, int *x);
+void			update_shot(t_cub *cub, int *x);
 void			update_move(t_cub *cub);
 void			update_weapon(t_cub *cub, int *x);
 
@@ -399,6 +399,9 @@ void			set_player_dir(t_cub *cub, char dir, int x, int y);
 void			set_direction(t_cub *cub);
 
 void			put_weapon_pixel(t_cub *cub, int x, int y);
+void			put_hands_pixel(t_cub *cub, int x, int y);
+void			put_shot_pixel(t_cub *cub, int x, int y);
+void			put_reload_pixel(t_cub *cub, int x, int y);
 void			draw_crosshair(t_cub *cub);
 
 // parsing

@@ -25,7 +25,7 @@ void	update_weapon(t_cub *cub, int *x)
 	(*x) = -1;
 }
 
-void	update_shot(t_cub *cub)
+void	update_shot(t_cub *cub, int *x)
 {
 	cub->shot[cub->sp - 1].current_frame = (cub->shot[
 			cub->sp - 1].current_frame + 1)
@@ -40,15 +40,17 @@ void	update_shot(t_cub *cub)
 		cub->shot[cub->sp - 1].check = 0;
 		cub->animation = 1;
 	}
+	(*x) = -1;
 }
 
-void	update_reload(t_cub *cub)
+void	update_reload(t_cub *cub, int *x)
 {
 	cub->reload.current_frame = (cub->reload.current_frame + 1)
 		% cub->reload.num_of_frames;
 	cub->reload.tex = cub->reload.frames[cub->reload.current_frame];
 	if ((cub->reload.num_of_frames - 1) == cub->reload.current_frame)
 		cub->reload.check = 0;
+	(*x) = -1;
 }
 
 void	update_move(t_cub *cub)

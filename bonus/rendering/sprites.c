@@ -31,31 +31,23 @@ void	render_weapon(t_cub *cub)
 
 void	render_hands(t_cub *cub)
 {
-	for (int x = 0; x < WIDTH; x++)
+	int	x;
+	int	y;
+
+	x = -1;
+	while (++x < WIDTH)
 	{
-		cub->hands[cub->sp - 1].elem.tex_x = (int)((float)x * cub->hands[cub->sp - 1].tex->width / WIDTH);
+		cub->hands[cub->sp - 1].elem.tex_x = (int)((float)x
+			* cub->hands[cub->sp - 1].tex->width / WIDTH);
 		if (x > 0 && x < WIDTH)
 		{
-			for (int y = 0; y < HEIGHT; y++)
+			y = -1;
+			while (++y < HEIGHT)
 			{
 				cub->hands[cub->sp - 1].elem.tex_y = (int)((float)y * cub->hands[cub->sp - 1].tex->height / HEIGHT);
 				if (cub->hands[cub->sp - 1].elem.tex_y >= 0 && (uint32_t)cub->hands[cub->sp - 1].elem.tex_y < cub->hands[cub->sp - 1].tex->height
 					&& cub->hands[cub->sp - 1].elem.tex_x >= 0 && (uint32_t)cub->hands[cub->sp - 1].elem.tex_x < cub->hands[cub->sp - 1].tex->width)
-				{
-					cub->hands[cub->sp - 1].elem.colors.pixel = &cub->hands[cub->sp - 1].tex->pixels[
-						(cub->hands[cub->sp - 1].elem.tex_y * cub->hands[cub->sp - 1].tex->width + cub->hands[cub->sp - 1].elem.tex_x) * 4
-					];
-					cub->hands[cub->sp - 1].elem.colors.red = cub->hands[cub->sp - 1].elem.colors.pixel[0];
-					cub->hands[cub->sp - 1].elem.colors.green = cub->hands[cub->sp - 1].elem.colors.pixel[1];
-					cub->hands[cub->sp - 1].elem.colors.blue = cub->hands[cub->sp - 1].elem.colors.pixel[2];
-					cub->hands[cub->sp - 1].elem.colors.alpha = cub->hands[cub->sp - 1].elem.colors.pixel[3];
-					cub->hands[cub->sp - 1].elem.color = (cub->hands[cub->sp - 1].elem.colors.red << 24) |
-								   (cub->hands[cub->sp - 1].elem.colors.green << 16) |
-								   (cub->hands[cub->sp - 1].elem.colors.blue << 8) |
-								   cub->hands[cub->sp - 1].elem.colors.alpha;
-					if (!(cub->hands[cub->sp - 1].elem.color == 0x0) && cub->hands[cub->sp - 1].elem.colors.alpha > 10)
-						mlx_put_pixel(cub->img, x, y, cub->hands[cub->sp - 1].elem.color);
-				}
+					put_hands_pixel(cub, x, y);
 			}
 		}
 	}
@@ -63,32 +55,22 @@ void	render_hands(t_cub *cub)
 
 void	render_shot(t_cub *cub)
 {
-	update_shot(cub);
-	for (int x = 0; x < WIDTH; x++)
+	int	x;
+	int	y;
+
+	update_shot(cub, &x);
+	while (++x < WIDTH)
 	{
 		cub->shot[cub->sp - 1].elem.tex_x = (int)((float)x * cub->shot[cub->sp - 1].tex->width / WIDTH);
 		if (x > 0 && x < WIDTH)
 		{
-			for (int y = 0; y < HEIGHT; y++)
+			y = -1;
+			while (++y < HEIGHT)
 			{
 				cub->shot[cub->sp - 1].elem.tex_y = (int)((float)y * cub->shot[cub->sp - 1].tex->height / HEIGHT);
 				if (cub->shot[cub->sp - 1].elem.tex_y >= 0 && (uint32_t)cub->shot[cub->sp - 1].elem.tex_y < cub->shot[cub->sp - 1].tex->height
 					&& cub->shot[cub->sp - 1].elem.tex_x >= 0 && (uint32_t)cub->shot[cub->sp - 1].elem.tex_x < cub->shot[cub->sp - 1].tex->width)
-				{
-					cub->shot[cub->sp - 1].elem.colors.pixel = &cub->shot[cub->sp - 1].tex->pixels[
-						(cub->shot[cub->sp - 1].elem.tex_y * cub->shot[cub->sp - 1].tex->width + cub->shot[cub->sp - 1].elem.tex_x) * 4
-					];
-					cub->shot[cub->sp - 1].elem.colors.red = cub->shot[cub->sp - 1].elem.colors.pixel[0];
-					cub->shot[cub->sp - 1].elem.colors.green = cub->shot[cub->sp - 1].elem.colors.pixel[1];
-					cub->shot[cub->sp - 1].elem.colors.blue = cub->shot[cub->sp - 1].elem.colors.pixel[2];
-					cub->shot[cub->sp - 1].elem.colors.alpha = cub->shot[cub->sp - 1].elem.colors.pixel[3];
-					cub->shot[cub->sp - 1].elem.color = (cub->shot[cub->sp - 1].elem.colors.red << 24) |
-									(cub->shot[cub->sp - 1].elem.colors.green << 16) |
-									(cub->shot[cub->sp - 1].elem.colors.blue << 8) |
-									cub->shot[cub->sp - 1].elem.colors.alpha;
-					if (!(cub->shot[cub->sp - 1].elem.color == 0x0) && cub->shot[cub->sp - 1].elem.colors.alpha > 10)
-						mlx_put_pixel(cub->img, x, y, cub->shot[cub->sp - 1].elem.color);
-				}
+					put_shot_pixel(cub, x, y);
 			}
 		}
 	}
@@ -96,32 +78,25 @@ void	render_shot(t_cub *cub)
 
 void	reload_weapon(t_cub *cub)
 {
-	update_reload(cub);
-	for (int x = 0; x < WIDTH; x++)
+	int	x;
+	int	y;
+
+	update_reload(cub, &x);
+	while (++x < WIDTH)
 	{
 		cub->reload.elem.tex_x = (int)((float)x * cub->reload.tex->width / WIDTH);
 		if (x > 0 && x < WIDTH)
 		{
-			for (int y = 0; y < HEIGHT; y++)
+			y = -1;
+			while (++y < HEIGHT)
 			{
-				cub->reload.elem.tex_y = (int)((float)y * cub->reload.tex->height / HEIGHT);
-				if (cub->reload.elem.tex_y >= 0 && (uint32_t)cub->reload.elem.tex_y < cub->reload.tex->height
-					&& cub->reload.elem.tex_x >= 0 && (uint32_t)cub->reload.elem.tex_x < cub->reload.tex->width)
-				{
-					cub->reload.elem.colors.pixel = &cub->reload.tex->pixels[
-						(cub->reload.elem.tex_y * cub->reload.tex->width + cub->reload.elem.tex_x) * 4
-					];
-					cub->reload.elem.colors.red = cub->reload.elem.colors.pixel[0];
-					cub->reload.elem.colors.green = cub->reload.elem.colors.pixel[1];
-					cub->reload.elem.colors.blue = cub->reload.elem.colors.pixel[2];
-					cub->reload.elem.colors.alpha = cub->reload.elem.colors.pixel[3];
-					cub->reload.elem.color = (cub->reload.elem.colors.red << 24) |
-									(cub->reload.elem.colors.green << 16) |
-									(cub->reload.elem.colors.blue << 8) |
-									cub->reload.elem.colors.alpha;
-					if (!(cub->reload.elem.color == 0x0) && cub->reload.elem.colors.alpha > 10)
-						mlx_put_pixel(cub->img, x, y, cub->reload.elem.color);
-				}
+				cub->reload.elem.tex_y = (int)((float)y
+					* cub->reload.tex->height / HEIGHT);
+				if (cub->reload.elem.tex_y >= 0 && (uint32_t)cub->reload.elem.tex_y
+					< cub->reload.tex->height
+					&& cub->reload.elem.tex_x >= 0
+					&& (uint32_t)cub->reload.elem.tex_x < cub->reload.tex->width)
+					put_reload_pixel(cub, x, y);
 			}
 		}
 	}
