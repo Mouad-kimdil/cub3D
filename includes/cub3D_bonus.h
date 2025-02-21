@@ -413,6 +413,12 @@ void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
 int				is_valid_pixel(t_cub *cub, t_sprite *sprite);
 void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
 
+void			calculate_distance(t_cub *cub, float *pr);
+void			pre_wall_tex(t_cub *cub);
+void			walls_tex(t_cub *cub, int ray);
+void			add_door_ray(t_cub *cub, int ray);
+void			move_dda(t_cub *cub);
+void			calc_sprite(t_cub *cub);
 // parsing
 int				check_extension(char *file, char *end);
 void			basic_parse(t_cub *cub, int ac, char **av);

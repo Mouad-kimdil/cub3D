@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/16 16:33:55 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 00:50:33 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,26 @@ void	dda_prep(t_cub *cub)
 	if (cub->raycast.ray_dir.x < 0)
 	{
 		cub->raycast.step.x = -1;
-		cub->raycast.side_dist.x = (cub->player.pos.x - cub->raycast.map_pos.x) * cub->raycast.delta_dist.x;
+		cub->raycast.side_dist.x = (cub->player.pos.x - cub->raycast.map_pos.x)
+			* cub->raycast.delta_dist.x;
 	}
 	else
 	{
 		cub->raycast.step.x = 1;
-		cub->raycast.side_dist.x = (cub->raycast.map_pos.x + 1.0 - cub->player.pos.x) * cub->raycast.delta_dist.x;
+		cub->raycast.side_dist.x = (cub->raycast.map_pos.x
+				+ 1.0 - cub->player.pos.x) * cub->raycast.delta_dist.x;
 	}
 	if (cub->raycast.ray_dir.y < 0)
 	{
 		cub->raycast.step.y = -1;
-		cub->raycast.side_dist.y = (cub->player.pos.y - cub->raycast.map_pos.y) * cub->raycast.delta_dist.y;
+		cub->raycast.side_dist.y = (cub->player.pos.y
+				- cub->raycast.map_pos.y) * cub->raycast.delta_dist.y;
 	}
 	else
 	{
 		cub->raycast.step.y = 1;
-		cub->raycast.side_dist.y = (cub->raycast.map_pos.y + 1.0 - cub->player.pos.y) * cub->raycast.delta_dist.y;
+		cub->raycast.side_dist.y = (cub->raycast.map_pos.y
+				+ 1.0 - cub->player.pos.y) * cub->raycast.delta_dist.y;
 	}
 	cub->raycast.hit = 0;
 }
@@ -40,31 +44,43 @@ void	dda_prep(t_cub *cub)
 void	raycast_calc(t_cub *cub, int ray)
 {
 	cub->raycast.camera_x = 2 * ray / (double)WIDTH - 1;
-	cub->raycast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
-	cub->raycast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->raycast.camera_x;
+	cub->raycast.ray_dir.x = cub->player.dir.x
+		+ cub->player.plan.x * cub->raycast.camera_x;
+	cub->raycast.ray_dir.y = cub->player.dir.y
+		+ cub->player.plan.y * cub->raycast.camera_x;
 	cub->raycast.map_pos.x = (int)cub->player.pos.x;
 	cub->raycast.map_pos.y = (int)cub->player.pos.y;
 	cub->raycast.delta_dist.x = fabs(1 / cub->raycast.ray_dir.x);
 	cub->raycast.delta_dist.y = fabs(1 / cub->raycast.ray_dir.y);
 }
 
+void	calculate_distance(t_cub *cub, float *pr)
+{
+	if (cub->raycast.side == HIT_VER)
+		*pr = (cub->raycast.map_pos.x - cub->player.pos.x
+				+ (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
+	else
+		*pr = (cub->raycast.map_pos.y - cub->player.pos.y
+				+ (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
+}
+
 void	add_door_ray(t_cub *cub, int ray)
 {
-	float	pr;
+	float		pr;
+	t_door_ray	*new;
+	t_doors		*tmp;
 
-	if (cub->raycast.side == HIT_VER)
-		pr = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
-	else
-		pr = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
-	t_door_ray *new = lst_new_ray(pr, cub->raycast.side, ray);
+	calculate_distance(cub, &pr);
+	new = lst_new_ray(pr, cub->raycast.side, ray);
 	if (!new)
 		ft_exit(MALLOC_FAILURE, cub, 1);
 	new->ray_dir.x = cub->raycast.ray_dir.x;
 	new->ray_dir.y = cub->raycast.ray_dir.y;
-	t_doors *tmp = cub->doors;
+	tmp = cub->doors;
 	while (tmp)
 	{
-		if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
+		if (tmp->pos.x == cub->raycast.map_pos.x
+			&& tmp->pos.y == cub->raycast.map_pos.y)
 		{
 			tmp->distance = pr;
 			tmp->ray = lst_add_ray(&tmp->ray, new);
@@ -74,135 +90,7 @@ void	add_door_ray(t_cub *cub, int ray)
 	}
 }
 
-void calc_sprite(t_cub *cub)
-{
-	t_doors *tmp = cub->doors;
-	while (tmp)
-	{
-		if (tmp->pos.x == cub->raycast.map_pos.x && tmp->pos.y == cub->raycast.map_pos.y)
-		{
-			tmp->sprite.x = cub->raycast.map_pos.x + 0.5;
-			tmp->sprite.y = cub->raycast.map_pos.y + 0.5;
-			tmp->sprite.pos.x = cub->raycast.map_pos.x;
-			tmp->sprite.pos.y = cub->raycast.map_pos.y;
-			tmp->distance = sqrt(
-				(cub->player.pos.x - tmp->sprite.pos.x) * (cub->player.pos.x - tmp->sprite.pos.x) +
-				(cub->player.pos.y - tmp->sprite.pos.y) * (cub->player.pos.y - tmp->sprite.pos.y)
-			);
-			tmp->sprite.distance = tmp->distance;
-			break ;
-		}
-		tmp = tmp->next;
-	}
-}
-
-void dda_perform(t_cub *cub, int ray)
-{
-	while (!cub->raycast.hit)
-	{
-		if (cub->raycast.side_dist.x < cub->raycast.side_dist.y)
-		{
-			cub->raycast.side_dist.x += cub->raycast.delta_dist.x;
-			cub->raycast.map_pos.x += cub->raycast.step.x;
-			cub->raycast.side = HIT_VER;
-		}
-		else
-		{
-			cub->raycast.side_dist.y += cub->raycast.delta_dist.y;
-			cub->raycast.map_pos.y += cub->raycast.step.y;
-			cub->raycast.side = HIT_HOR;
-		}
-		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == '1')
-			cub->raycast.hit = 1;
-		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P' || cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'H') 
-			add_door_ray(cub, ray);
-		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'F')
-		{
-			calc_sprite(cub);
-		}
-	}
-	if (cub->raycast.side == HIT_VER)
-		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
-	else
-		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
-}
-
-uint32_t get_color_fog(uint8_t *pixel, float distance)
-{
-	unsigned char red;
-	unsigned char green;
-	unsigned char blue;
-	unsigned char alpha;
-
-	if (distance < 1.0)
-		distance = 1.0;
-	if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0 && pixel[3] == 255)
-	{
-		red = pixel[0];
-		green = pixel[1];
-		blue = pixel[2];
-		alpha = pixel[3];
-	}
-	else
-	{
-		red = pixel[0] / distance;
-		green = pixel[1] / distance;
-		blue = pixel[2] / distance;
-		alpha = pixel[3];
-	}
-	uint32_t color = (red << 24) | (green << 16) | (blue << 8) | alpha;
-	return (color);
-}
-
-void	pre_wall_tex(t_cub *cub)
-{
-	cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
-	cub->raycast.draw_start = HEIGHT / 2 - cub->raycast.line_height / 2;
-	if (cub->raycast.draw_start < 0)
-		cub->raycast.draw_start = 0;
-	cub->raycast.draw_end = cub->raycast.draw_start + cub->raycast.line_height;
-	if (cub->raycast.draw_end >= HEIGHT)
-		cub->raycast.draw_end = HEIGHT - 1;
-	if (cub->raycast.side == HIT_VER)
-		cub->raycast.wall_x = cub->player.pos.y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.y);
-	else
-		cub->raycast.wall_x = cub->player.pos.x + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.x);
-	cub->raycast.wall_x -= floor(cub->raycast.wall_x);
-	cub->raycast.texture = chose_texture(cub);
-	cub->raycast.tx = (cub->raycast.wall_x * cub->raycast.texture->width);
-	if (cub->raycast.side == HIT_VER && cub->raycast.ray_dir.x > 0)
-		cub->raycast.tx = cub->raycast.texture->width - cub->raycast.tx - 1;
-	if (cub->raycast.side == HIT_HOR && cub->raycast.ray_dir.y < 0)
-		cub->raycast.tx = cub->raycast.texture->width - cub->raycast.tx - 1;
-	cub->raycast.offset = 1.0 * cub->raycast.texture->height / cub->raycast.line_height;
-	cub->raycast.tex_pos = (cub->raycast.draw_start - HEIGHT / 2.0 + cub->raycast.line_height / 2.0) * cub->raycast.offset;
-}
-
-void	walls_tex(t_cub *cub, int ray)
-{
-	int			y;
-	long		tex_y;
-	uint8_t		*pixel;
-	uint32_t	color;
-
-	y = cub->raycast.draw_start;
-	while (y < cub->raycast.draw_end)
-	{
-		tex_y = fmodf(cub->raycast.tex_pos, cub->raycast.texture->height);
-		if (tex_y < 0)
-			tex_y += cub->raycast.texture->height;
-		cub->raycast.tex_pos += cub->raycast.offset;
-		if (cub->raycast.tx >= 0 && cub->raycast.tx < (long)cub->raycast.texture->width && tex_y >= 0 && tex_y < (long)cub->raycast.texture->height)
-		{
-			pixel = &cub->raycast.texture->pixels[(tex_y * cub->raycast.texture->width + cub->raycast.tx) * 4];
-			color = get_color_fog(pixel, cub->raycast.perp_wall_dist);
-			mlx_put_pixel(cub->img, ray, y, color);
-		}
-		y++;
-	}
-}
-
-void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
+void	door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 {
 	int	y;
 

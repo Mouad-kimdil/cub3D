@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:24 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 00:22:10 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 00:50:13 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,32 @@ int	get_rgb(t_color *color)
 int	get_random_value(void)
 {
 	return ((rand() % 12) + 1);
+}
+
+uint32_t	get_color_fog(uint8_t *pixel, float distance)
+{
+	unsigned char	red;
+	unsigned char	green;
+	unsigned char	blue;
+	unsigned char	alpha;
+	uint32_t		color;
+
+	if (distance < 1.0)
+		distance = 1.0;
+	if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0 && pixel[3] == 255)
+	{
+		red = pixel[0];
+		green = pixel[1];
+		blue = pixel[2];
+		alpha = pixel[3];
+	}
+	else
+	{
+		red = pixel[0] / distance;
+		green = pixel[1] / distance;
+		blue = pixel[2] / distance;
+		alpha = pixel[3];
+	}
+	color = (red << 24) | (green << 16) | (blue << 8) | alpha;
+	return (color);
 }
