@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_lst.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 00:16:10 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 17:14:36 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,9 @@ void	rays_clear(t_doors *doors)
 			t = t->next;
 			ft_free((void **)&c);
 		}
-		tmp->ray = NULL;
+        // if (tmp->state == OPEN || tmp->state == CLOSE)
+        //     tmp->s = 0;
+        tmp->ray = NULL;
 		tmp->distance = -1;
 		tmp->sprite.distance = -1;
 		tmp->f = 0;

@@ -194,6 +194,7 @@ typedef struct s_doors {
 	float			distance;
 	int				f;
 	float			height;
+	int				s;
 	float			prev_pr;
 	mlx_texture_t	*door;
 	t_door_state	state;
@@ -413,7 +414,7 @@ void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
 int				is_valid_pixel(t_cub *cub, t_sprite *sprite);
 void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
 
-void			calculate_distance(t_cub *cub, float *pr);
+float			calculate_distance(t_cub *cub);
 void			pre_wall_tex(t_cub *cub);
 void			walls_tex(t_cub *cub, int ray);
 void			add_door_ray(t_cub *cub, int ray);
@@ -510,6 +511,8 @@ void			cast_ray(t_cub *cub);
 void			reload_weapon(t_cub *cub);
 
 void			draw_minimap(t_cub *cub);
-void			update_door(t_doors *door, t_cub *cub);
+void			door_animation(t_doors *door, t_cub *cub);
+t_doors			*target_door(t_doors *doors);
+void			update_door(t_cub *cub);
 
 #endif

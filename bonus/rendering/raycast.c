@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 14:52:06 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 17:41:47 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,18 @@ void	raycast_calc(t_cub *cub, int ray)
 	cub->raycast.delta_dist.y = fabs(1 / cub->raycast.ray_dir.y);
 }
 
-void	calculate_distance(t_cub *cub, float *pr)
+float	calculate_distance(t_cub *cub)
 {
+	float pr;
+
+	pr = 0;
 	if (cub->raycast.side == HIT_VER)
-		*pr = (cub->raycast.map_pos.x - cub->player.pos.x
+		pr = (cub->raycast.map_pos.x - cub->player.pos.x
 				+ (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
 	else
-		*pr = (cub->raycast.map_pos.y - cub->player.pos.y
+		pr = (cub->raycast.map_pos.y - cub->player.pos.y
 				+ (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
+	return (pr);
 }
 
 void	add_door_ray(t_cub *cub, int ray)
@@ -70,7 +74,7 @@ void	add_door_ray(t_cub *cub, int ray)
 	t_door_ray	*new;
 	t_doors		*tmp;
 
-	calculate_distance(cub, &pr);
+	pr = calculate_distance(cub);
 	new = lst_new_ray(pr, cub->raycast.side, ray);
 	if (!new)
 		ft_exit(MALLOC_FAILURE, cub, 1);
@@ -82,7 +86,9 @@ void	add_door_ray(t_cub *cub, int ray)
 		if (tmp->pos.x == cub->raycast.map_pos.x
 			&& tmp->pos.y == cub->raycast.map_pos.y)
 		{
-			tmp->distance = pr;
+			tmp->distance = ((cub->player.pos.x - cub->raycast.map_pos.x) * (cub->player.pos.x - cub->raycast.map_pos.x))
+				+ ((cub->player.pos.y - cub->raycast.map_pos.y) * (cub->player.pos.y - cub->raycast.map_pos.y));
+			tmp->distance = sqrt(tmp->distance);
 			tmp->ray = lst_add_ray(&tmp->ray, new);
 			break ;
 		}
@@ -245,25 +251,43 @@ void swap_content(t_doors *tmp, t_doors *max)
 
 void sort_doors(t_doors *doors)
 {
+    if (!doors || !doors->next)
+        return;
+    
+    t_doors *tmp = doors;
+    while (tmp)
+    {
+        t_doors *max = tmp;
+        t_doors *cur = tmp->next;
+        
+        while (cur)
+        {
+            if (cur->distance > max->distance)
+            {
+                max = cur;
+            }
+            cur = cur->next;
+        }
+        if (max != tmp)
+            swap_content(tmp, max);
+        tmp = tmp->next;
+    }
+}
+
+int in_fov(t_doors *doors)
+{
+	int i = 0;
 	t_doors *tmp;
-	t_doors *max;
-	t_doors *cur;
 
 	tmp = doors;
-	while (tmp) {
-		max = tmp;
-		cur = tmp->next;
-		while (cur)
-		{
-			if (cur->distance > tmp->distance)
-				max = cur;
-			cur = cur->next;
-		}
-
-		if (tmp != max)
-			swap_content(tmp, max);
+	while (tmp)
+	{
+		if (tmp->distance >= 0)
+			i++;
 		tmp = tmp->next;
 	}
+
+	return (i);
 }
 
 void raycast(t_cub *cub)
@@ -285,27 +309,27 @@ void raycast(t_cub *cub)
 		cub->raycast.zbuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }
-	sort_doors(cub->doors);
-	current = cub->doors;
-	while (current)
+
+	if (in_fov(cub->doors))
 	{
-		if (current->distance > 0)
-		{
-			if (current->type == SPRITE)
-				render_sprites(cub, &current->sprite);
-			else
-			{
-				t = current->ray;
-				while (t)
-				{
-					if (current->type == SLIDE_UP)
-						door_text(cub, t, current);
-					else if (current->type == HIDDEN)
-						door_t(cub, t, current);
-					t = t->next;
-				}
-			}
-		}
-		current = current->next;
-	}
+          sort_doors(cub->doors);
+          current = cub->doors;
+          while (current) {
+            if (current->distance > 0) {
+              if (current->type == SPRITE)
+                render_sprites(cub, &current->sprite);
+              else {
+                t = current->ray;
+                while (t) {
+                  if (current->type == SLIDE_UP)
+                    door_text(cub, t, current);
+                  else if (current->type == HIDDEN)
+                    door_t(cub, t, current);
+                  t = t->next;
+                }
+              }
+            }
+            current = current->next;
+          }
+        }
 }

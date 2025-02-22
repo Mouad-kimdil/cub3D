@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_door.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:03:25 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 00:19:45 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 16:52:46 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ void	load_door(t_cub *cub, int i, int j)
 	t_doors	*new;
 
 	new = lst_new_door(NULL, j, i, SLIDE_UP);
+	new->s = 0;
 	new->door = mlx_load_png(cub->doors_path[(i + j) % 5]);
 	if (!new->door)
 		ft_error(cub, 1);
@@ -28,6 +29,7 @@ void	load_hidden_door(t_cub *cub, int i, int j)
 	t_doors	*new;
 
 	new = lst_new_door(NULL, j, i, HIDDEN);
+	new->s = 0;
 	new->door = cub->close_hidden_png;
 	if (!new->door)
 		ft_error(cub, 1);
@@ -40,7 +42,8 @@ void	load_enemie(t_cub *cub, int i, int j, int *num)
 
 	new = lst_new_door(NULL, j, i, SPRITE);
 	if (!new->door)
-		ft_error(cub, 1);
+		ft_exit(MALLOC_FAILURE, cub, 1);
+	new->s = 0;
 	new->sprite.text = mlx_load_png(cub->sprite_path[get_random_value()]);
 	new->sprite.health = 5;
 	new->sprite.check = 0;

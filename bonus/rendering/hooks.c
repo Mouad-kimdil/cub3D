@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 15:32:49 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 17:41:54 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
-#include "math.h"
-
 
 bool	check_mouse(int check, int mouse_x, int mouse_y)
 {
@@ -38,9 +36,6 @@ void	handle_mouse(t_cub *cub)
 		old_mouse_x = mouse_x;
 	}
 }
-
-
-
 
 void	loading_screen(t_cub *cub)
 {
@@ -94,18 +89,22 @@ void	hooks(void *param)
 	pthread_mutex_unlock(&cub->game.load_mutex);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 		cleanup(cub);
-	t_doors *last = get_last_door(cub->doors);
+	t_doors *last = target_door(cub->doors);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
 	{
-		if (last->distance >= 0 && last->distance < 2)
+		if (last->distance >= 0 && last->distance < 3)
+		{
 			last->state = OPENING;
+		}
 	}
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
 	{
-		if (last->distance >= 0 && last->distance < 2)
+		if (last->distance >= 0 && last->distance < 3)
+		{
 			last->state = CLOSING;
+		}
 	}
-	update_door(last, cub);
+	update_door(cub);
 	pthread_mutex_lock(&cub->game.load_mutex);
 	if (cub->game.loading_complete == STATE_RUNNING)
 	{
