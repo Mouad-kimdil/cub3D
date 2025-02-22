@@ -6,7 +6,7 @@
 /*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:22:50 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 20:45:16 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/22 21:12:59 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,33 +67,41 @@ void	draw_circle_border(mlx_image_t *image, int center_x, int center_y,
 	}
 }
 
-void draw_tile(mlx_image_t *image, float x, float y, float tile_size, uint32_t color, 
-		float center_x, float center_y, float max_radius)
+void draw_tile(t_cub *cub, float x, float y, uint32_t color)
 {
-	int start_x = (int)(x * tile_size);
-	int start_y = (int)(y * tile_size);
+	t_vect_int	start;
+	t_vect_int	pixel;
+	t_vector	dt;
+	float 		distance;
+	int			i;
+	int			j;
 
-	for (int i = 0; i < (int)tile_size; i++)
+	i = 0;
+	start.x = (int)(x * cub->minimap.tile_size);
+	start.y = (int)(y * cub->minimap.tile_size);
+	while (i < (int)cub->minimap.tile_size)
 	{
-		for (int j = 0; j < (int)tile_size; j++)
+		j = 0;
+		while (j < (int)cub->minimap.tile_size)
 		{
-			int pixel_x = start_x + i;
-			int pixel_y = start_y + j;
+			pixel.x = start.x + i;
+			pixel.y = start.y + j;
 
-			// Calculate distance from center of minimap
-			float dx = pixel_x - center_x;
-			float dy = pixel_y - center_y;
-			float distance = sqrtf(dx * dx + dy * dy);
+			dt.x = pixel.x - cub->minimap.center.x;
+			dt.y = pixel.y - cub->minimap.center.y;
+			distance = sqrtf(dt.x * dt.x + dt.y * dt.y);
 
-			if (distance <= max_radius)
+			if (distance <=  cub->minimap.radius)
 			{
-				if (pixel_x >= 0 && pixel_x < (int)image->width && 
-						pixel_y >= 0 && pixel_y < (int)image->height)
+				if (pixel.x >= 0 && pixel.x < (int)cub->minimap.img->width && 
+						pixel.y >= 0 && pixel.y < (int)cub->minimap.img->height)
 				{
-					mlx_put_pixel(image, pixel_x, pixel_y, color);
+					mlx_put_pixel(cub->minimap.img, pixel.x, pixel.y, color);
 				}
 			}
+			j++;
 		}
+		i++;
 	}
 }
 
@@ -113,14 +121,9 @@ void tile_helper(t_cub *cub , int x, int y)
 	
 	if (color != 0x000000)
 	{
-			draw_tile(cub->minimap.img, 
-						x + cub->minimap.offset.x, 
+		draw_tile(cub, x + cub->minimap.offset.x, 
 						y + cub->minimap.offset.y, 
-						cub->minimap.tile_size, 
-						color,
-						cub->minimap.center.x,
-						cub->minimap.center.y,
-						cub->minimap.radius);
+						color);
 	}
 }
 
