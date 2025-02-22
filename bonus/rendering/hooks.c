@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 22:31:32 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/22 22:35:25 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 bool	check_mouse(int check, int mouse_x, int mouse_y)
 {
 	return ((mouse_x < 0 || mouse_x > WIDTH
-				|| mouse_y < 0 || mouse_y > HEIGHT) && check == 0);
+			|| mouse_y < 0 || mouse_y > HEIGHT) && check == 0);
 }
 
 void	handle_mouse(t_cub *cub)

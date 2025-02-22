@@ -523,5 +523,10 @@ void			draw_minimap(t_cub *cub);
 void			door_animation(t_doors *door, t_cub *cub);
 t_doors			*target_door(t_doors *doors);
 void			update_door(t_cub *cub);
+void			draw_tile_helper(t_cub *cub, t_vect_int pixel,
+					uint32_t color);
+void			tile_helper(t_cub *cub, int x, int y);
+void			draw_circle_border(t_cub *cub, uint32_t color);
+void			draw_tile(t_cub *cub, float x, float y, uint32_t color);
 
 #endif
