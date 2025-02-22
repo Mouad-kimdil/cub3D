@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:22:50 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 19:21:01 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 20:45:16 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,58 +97,63 @@ void draw_tile(mlx_image_t *image, float x, float y, float tile_size, uint32_t c
 	}
 }
 
+void tile_helper(t_cub *cub , int x, int y)
+{
+	uint32_t color;
+
+	color = 0x000000;
+	if (cub->map.map[y][x] == '1')
+		color = BLUE;
+	else if (cub->map.map[y][x] == '0')
+		color = WHITE;
+	else if (cub->map.map[y][x] == 'P' || cub->map.map[y][x] == 'H')
+		color = BROWN;
+	else if (cub->map.map[y][x] == 'F')
+		color = GREEN;
+	
+	if (color != 0x000000)
+	{
+			draw_tile(cub->minimap.img, 
+						x + cub->minimap.offset.x, 
+						y + cub->minimap.offset.y, 
+						cub->minimap.tile_size, 
+						color,
+						cub->minimap.center.x,
+						cub->minimap.center.y,
+						cub->minimap.radius);
+	}
+}
+
+void draw_tiles(t_cub *cub, t_vector pos)
+{
+	int			y;
+	int			x;
+
+	y =  (int)(pos.y - cub->minimap.radar_radius);
+	while (y <= (int)(pos.y + cub->minimap.radar_radius))
+	{
+		x = (int)(pos.x - cub->minimap.radar_radius);
+		while (x <= (int)(pos.x + cub->minimap.radar_radius))
+		{
+			if (y >= 0 && y < cub->map.height && x >= 0 && x < ft_strlen(cub->map.map[y]))
+				tile_helper(cub, x, y);
+			x++;
+		}
+		y++;
+	}
+
+}
+
 void draw_minimap(t_cub *cub)
 {
-	// cub->mmap.radius = cub->minimap->width / 2.0;
-	// cub->mmap.tile_size =  8;   // Size of each tile
-	// cub->mmap.radar_radius = cub->mmap.radius / cub->mmap.tile_size;
-
-	// cub->mmap.center.x = cub->minimap->width / 2.0;
-	// cub->mmap.center.y = cub->minimap->height / 2.0;
-
 	t_vector pos;
-	// ft_memset(cub->minimap->pixels, 0, sizeof(uint32_t) * (cub->minimap->width * cub->minimap->height));
-	// ft_memset(cub->minimap->pixels, 0, cub->minimap->width * cub->minimap->height * sizeof(uint32_t));
 
 	pos.x = cub->player.pos.x;
 	pos.y = cub->player.pos.y;
 	draw_filled_circle(&cub->minimap, cub->minimap.radius, 0x222222B4);
-
-	float offset_x = cub->minimap.center.x / cub->minimap.tile_size - pos.x;
-	float offset_y = cub->minimap.center.y / cub->minimap.tile_size - pos.y;
-
-	// Draw the visible tiles
-	for (int y = (int)(pos.y - cub->minimap.radar_radius); y <= (int)(pos.y + cub->minimap.radar_radius); y++)
-	{
-		for (int x = (int)(pos.x - cub->minimap.radar_radius); x <= (int)(pos.x + cub->minimap.radar_radius); x++)
-		{
-			if (y >= 0 && y < cub->map.height && x >= 0 && x < ft_strlen(cub->map.map[y]))
-			{
-				char tile = cub->map.map[y][x];
-				uint32_t tile_color;
-
-				if (tile == '1')
-					tile_color = BLUE;
-				else if (tile == '0')
-					tile_color = WHITE;
-				else if (tile == 'P' || tile == 'H')
-					tile_color = BROWN;
-				else if (tile == 'F')
-					tile_color = GREEN;
-				else
-					continue;
-
-				draw_tile(cub->minimap.img, 
-						x + offset_x, 
-						y + offset_y, 
-						cub->minimap.tile_size, 
-						tile_color,
-						cub->minimap.center.x,
-						cub->minimap.center.y,
-						cub->minimap.radius);
-			}
-		}
-	}
+	cub->minimap.offset.x = cub->minimap.center.x / cub->minimap.tile_size - pos.x;
+	cub->minimap.offset.y = cub->minimap.center.y / cub->minimap.tile_size - pos.y;
+	draw_tiles(cub, pos);
 	draw_filled_circle(&cub->minimap, 4, 0x800080FF);
 	draw_circle_border(cub->minimap.img, cub->minimap.center.x, cub->minimap.center.y, cub->minimap.radius, BLACK);
 }
