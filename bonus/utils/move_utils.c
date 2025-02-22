@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:31:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 15:32:58 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 16:05:46 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	is_valid_move(t_cub *cub, int x, int y)
 	{
 		while (tmp)
 		{
-			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != close)
+			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != CLOSE)
 				return (1);
 			tmp = tmp->next;
 		}

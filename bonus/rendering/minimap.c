@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:22:50 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 15:23:29 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 16:06:31 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,9 @@ void	draw_circle_border(mlx_image_t *image, int center_x, int center_y,
 					&& c.y >= 0 && c.y < (int)image->height)
 					mlx_put_pixel(image, c.x, c.y, color);
 			}
+			x++;
 		}
+		y++;
 	}
 }
 
