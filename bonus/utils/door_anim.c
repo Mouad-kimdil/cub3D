@@ -1,0 +1,63 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   door_anim.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/22 15:27:41 by hel-asli          #+#    #+#             */
+/*   Updated: 2025/02/22 15:29:05 by hel-asli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3D_bonus.h"
+
+void slide_door(t_doors *door, float speed)
+{
+	if (door->state == OPENING)
+	{
+		door->height -= 0.05 * speed;
+		if (door->height <= 0.01)
+		{
+			door->height = 0.01;
+			door->state = OPEN;
+		}
+	}
+	else if (door->state == CLOSING)
+	{
+		door->height += 0.05 * speed;
+		if (door->height >= 1.0)
+		{
+			door->height = 1.0;
+			door->state = CLOSE;
+		}
+	}
+}
+
+
+void	hidden_door(t_doors *door, t_cub *cub)
+{
+	if (door->state == OPENING)
+	{
+		door->door = cub->open_hidden_png;
+		door->state = OPEN;
+	}
+	else if (door->state == CLOSING)
+	{
+		door->door = cub->close_hidden_png;
+		door->state = CLOSE;
+	}
+}
+
+void	update_door(t_doors *door, t_cub *cub)
+{
+	float	speed;
+
+	if (!door)
+		return ;
+	speed = 1.0;
+	if (door->type == SLIDE_UP)
+		slide_door(door, speed);
+	else
+		hidden_door(door, cub);
+}

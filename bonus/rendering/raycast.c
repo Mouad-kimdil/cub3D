@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:07:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 00:50:33 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/22 14:52:06 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -278,10 +278,10 @@ void raycast(t_cub *cub)
         raycast_calc(cub, ray);
 		dda_prep(cub);
         dda_perform(cub, ray);
-        ceil_floor_text(cub, ray, 1);
 		pre_wall_tex(cub);
         walls_tex(cub, ray);
-        ceil_floor_text(cub, ray, 0);
+        ceil_texture(cub, ray, 0);
+        floor_texture(cub, ray, cub->raycast.draw_end);
 		cub->raycast.zbuffer[ray] = cub->raycast.perp_wall_dist;
         ray++;
     }

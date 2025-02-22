@@ -1,3 +1,0 @@
-# Hashes of file build rules.
-5acab50e1624bba841320066840b9049 mlx_frag_shader.c
-46b6e099ff7bd14966be9bb4cbf8120f mlx_vert_shader.c
