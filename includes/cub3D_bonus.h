@@ -483,6 +483,13 @@ mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 void			ceil_texture(t_cub *cub, int ray, int y);
 void			floor_texture(t_cub *cub, int ray, int y);
+void			door_keys(t_cub *cub);
+void			move_keys(t_cub *cub);
+void			rotate_keys(t_cub *cub);
+void			load_page(t_cub *cub);
+void			loading_screen(t_cub *cub);
+void			weapon_keys(t_cub *cub);
+void			cursor_mode(t_cub *cub);
 
 size_t			lst_size(t_doors *door);
 t_doors			*lst_new_door(t_door_ray *ray, int x, int y, t_door_type type);
