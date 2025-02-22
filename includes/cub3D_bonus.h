@@ -203,11 +203,12 @@ typedef struct s_doors {
 }	t_doors;
 
 typedef struct s_minimap {
-	float		radius;
-	int			tile_size;
-	int			radar_radius;
-	t_vector	center;
-	t_vector	offset;
+	float			radius;
+	mlx_image_t		*img;
+	int				tile_size;
+	int				radar_radius;
+	t_vector		center;
+	t_vector		offset;
 }	t_minimap;
 
 typedef struct s_texture_elem {
@@ -291,12 +292,13 @@ typedef struct s_game {
 	t_texture_elem	elem;
 }	t_game;
 
+
+
 typedef struct s_cub {
 	mlx_t			*mlx;
 	mlx_image_t		*img;
-	mlx_image_t		*minimap;
 	t_textures		textures;
-	t_minimap		mmap;
+	t_minimap		minimap;
 	t_map			map;
 	t_doors			*doors;
 	char			*doors_path[6];
