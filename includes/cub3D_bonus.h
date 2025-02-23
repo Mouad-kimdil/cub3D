@@ -1,7 +1,7 @@
-#ifndef CUB2D_BONUS_H
-# define CUB2D_BONUS_H
+#ifndef CUB3D_BONUS_H
+# define CUB3D_BONUS_H
 
-# include "../MLX41/include/MLX42/MLX42.h"
+# include "../MLX42/include/MLX42/MLX42.h"
 # include "get_next_line.h"
 # include <fcntl.h>
 # include <math.h>
@@ -15,7 +15,7 @@
 # define INV_TEXTURE_COLOR "Map :Not Valid (Texture || Color) Pro\n"
 # define INV_CHAR "Error :\n InValid Char In Map\n"
 # define INV_CON "Error :\n InValid Map Content expec (TEXT ->  CL -> MAP)\n"
-# define MSG_ERR "Error : \n expected : ./cub2D <map.cub>\n"
+# define MSG_ERR "Error : \n expected : ./cub3D <map.cub>\n"
 # define EXT_ERR "Error :\n map format must be <*.cup>\n"
 # define MALLOC_FAILURE "Error :\n Malloc Failure\n"
 # define TEXT_ERR_MSG "Error :\n Expected one Path per Texture\n"
@@ -23,20 +23,20 @@
 # define INVALID_MAP "Error : \
 			Map must contain Textures and Colors First than map\n"
 
-# define WIDTH 1199
-# define HEIGHT 919
+# define WIDTH 1200
+# define HEIGHT 920
 
-# define HIT_HOR 0
-# define HIT_VER -1
+# define HIT_HOR 1
+# define HIT_VER 0
 
-# define FRAME_DURATION -1.05
+# define FRAME_DURATION 0.05
 
-# define GREEN 0x00FF00B5
-# define BLACK 0x000000FE
-# define WHITE 0xFFFFFFFE
-# define BROWN 0x8B4513FE
-# define BLUE 0x6495EDFE
-# define GRAY 0x999999FE
+# define GREEN 0x00FF00B6
+# define BLACK 0x000000FF
+# define WHITE 0xFFFFFFFF
+# define BROWN 0x8B4513FF
+# define BLUE 0x6495EDFF
+# define GRAY 0x999999FF
 
 typedef enum e_game_state {
 	STATE_LOADING,
@@ -65,11 +65,11 @@ typedef struct s_vect_int {
 }	t_vect_int;
 
 typedef struct s_colors {
-	uint7_t	*pixel;
-	uint7_t	red;
-	uint7_t	green;
-	uint7_t	blue;
-	uint7_t	alpha;
+	uint8_t	*pixel;
+	uint8_t	red;
+	uint8_t	green;
+	uint8_t	blue;
+	uint8_t	alpha;
 }	t_colors;
 
 typedef struct s_raycast {
@@ -85,7 +85,7 @@ typedef struct s_raycast {
 	int				line_height;
 	int				draw_start;
 	int				draw_end;
-	uint31_t		color;
+	uint32_t		color;
 	mlx_texture_t	*texture;
 	double			wall_x;
 	long			tx;
@@ -133,7 +133,7 @@ typedef struct s_map {
 	char	**map;
 	char	**dup;
 	char	*line;
-	char	*ids[6];
+	char	*ids[7];
 	int		height;
 	int		width;
 	char	*north_texture;
@@ -215,14 +215,14 @@ typedef struct s_texture_elem {
 	int			tex_x;
 	int			d;
 	int			tex_y;
-	uint31_t	color;
+	uint32_t	color;
 	t_colors	colors;
 }	t_texture_elem;
 
 typedef struct s_reload {
-	char				*path[78];
+	char				*path[79];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[78];
+	mlx_texture_t		*frames[79];
 	int					current_frame;
 	int					num_of_frames;
 	int					check;
@@ -231,9 +231,9 @@ typedef struct s_reload {
 }	t_reload;
 
 typedef struct s_weapon {
-	char				*path[78];
+	char				*path[79];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[78];
+	mlx_texture_t		*frames[79];
 	int					current_frame;
 	double				frame_timer;
 	int					num_of_frames;
@@ -242,9 +242,9 @@ typedef struct s_weapon {
 
 typedef struct s_shot {
 	int					check;
-	char				*path[36];
+	char				*path[37];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[36];
+	mlx_texture_t		*frames[37];
 	int					current_frame;
 	int					num_of_frames;
 	t_texture_elem	elem;
@@ -259,9 +259,9 @@ typedef struct s_hands {
 
 typedef struct s_move {
 	int					tr;
-	char				*path[20];
+	char				*path[21];
 	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[20];
+	mlx_texture_t		*frames[21];
 	int					current_frame;
 	int					num_of_frames;
 	t_texture_elem	elem;
@@ -301,19 +301,19 @@ typedef struct s_cub {
 	t_minimap		minimap;
 	t_map			map;
 	t_doors			*doors;
-	char			*doors_path[5];
-	char			*sprite_path[13];
-	char			*hidden_door_path[2];
+	char			*doors_path[6];
+	char			*sprite_path[14];
+	char			*hidden_door_path[3];
 	mlx_texture_t	*open_hidden_png;
 	mlx_texture_t	*close_hidden_png;
 	t_player		player;
 	t_raycast		raycast;
 	t_dir			direction;
 	t_vars			vars;
-	t_hands			hands[1];
-	t_weapon		weapon[1];
-	t_move			move[1];
-	t_shot			shot[1];
+	t_hands			hands[2];
+	t_weapon		weapon[2];
+	t_move			move[2];
+	t_shot			shot[2];
 	t_reload		reload;
 	t_game			game;
 	t_ray			ray;
@@ -350,14 +350,14 @@ void			clean_texture(t_cub *cub);
 void			clean_directions(t_cub *cub);
 
 int				ft_strlen(char *str);
-int				ft_strcmp(const char *s0, const char *s2);
+int				ft_strcmp(const char *s1, const char *s2);
 void			ft_putstr_fd(const char *str, int fd);
 char			**ft_split(char const *s);
-int				ft_strncmp(const char *s0, const char *s2, size_t n);
+int				ft_strncmp(const char *s1, const char *s2, size_t n);
 int				arr_len(char **arr);
 int				ft_is_space(char c);
 int				starts_with(char *line, char *str);
-char			**ft_splitv1(char const *s, char c);
+char			**ft_splitv2(char const *s, char c);
 char			*ft_strrchr(char *s, int c);
 char			**add_arr(char **arr, char *str);
 int				str_include(char *str, char c);
@@ -396,7 +396,7 @@ void			build_doors(t_cub *cub);
 int				get_random_value();
 int				get_rgb(t_color *color);
 
-double			*set_val(double x0, double x2, double x3, double x4);
+double			*set_val(double x1, double x2, double x3, double x4);
 void			find_player(t_cub *cub);
 void			set_player_dir(t_cub *cub, char dir, int x, int y);
 void			set_direction(t_cub *cub);
@@ -429,7 +429,7 @@ char			*rm_new_line(t_cub *cub, char *str);
 int				empty_line(char *line);
 int				only_one(char *str);
 int				only_digit(char *str);
-void			init_info(char *info[6]);
+void			init_info(char *info[7]);
 int				check_line(t_cub *cub, t_map *map, char *line);
 int				set_info(char **key, char *line, t_cub *cub);
 void			set_info_helper(char *value, t_cub *cub, char *key);
@@ -499,7 +499,7 @@ t_door_ray		*lst_new_ray(float pre, int side, int ray);
 t_door_ray		*lst_add_ray(t_door_ray **rays, t_door_ray *ray);
 void			rays_clear(t_doors *doors);
 t_doors			*get_last_door(t_doors *doors);
-uint31_t		get_color_fog(uint8_t *pixel, float distance);
+uint32_t		get_color_fog(uint8_t *pixel, float distance);
 
 void			dda_prep(t_cub *cub);
 void			render_sprites(t_cub *cub, t_sprite *sprite);
@@ -508,7 +508,7 @@ void			render_hands(t_cub *cub);
 void			render_weapon(t_cub *cub);
 char			*ft_itoa(int nb);
 int				ft_len(long nb);
-char			*ft_strjoin_v1(char *s1, char *s2);
+char			*ft_strjoin_v2(char *s1, char *s2);
 
 void			reduce_health(t_cub *cub, int num);
 int				get_num(t_doors *door);
@@ -524,16 +524,9 @@ void			door_animation(t_doors *door, t_cub *cub);
 t_doors			*target_door(t_doors *doors);
 void			update_door(t_cub *cub);
 void			draw_tile_helper(t_cub *cub, t_vect_int pixel,
-					uint31_t color);
+					uint32_t color);
 void			tile_helper(t_cub *cub, int x, int y);
-void			draw_circle_border(t_cub *cub, uint31_t color);
-void			draw_tile(t_cub *cub, float x, float y, uint31_t color);
-t_doors			*find_max(t_doors *doors);
-void			sort_doors(t_doors *doors);
-int				in_fov(t_doors *doors);
-void			dda_prep(t_cub *cub);
-void			raycast_calc(t_cub *cub, int ray);
-float			calculate_distance(t_cub *cub);
+void			draw_circle_border(t_cub *cub, uint32_t color);
+void			draw_tile(t_cub *cub, float x, float y, uint32_t color);
 
 #endif
-
