@@ -528,5 +528,11 @@ void			draw_tile_helper(t_cub *cub, t_vect_int pixel,
 void			tile_helper(t_cub *cub, int x, int y);
 void			draw_circle_border(t_cub *cub, uint32_t color);
 void			draw_tile(t_cub *cub, float x, float y, uint32_t color);
+t_doors			*find_max(t_doors *doors);
+void			swap_helper(t_doors *temp, t_doors *tmp);
+void			sort_doors(t_doors *doors);
+int				in_fov(t_doors *doors);
+void			door_text(t_cub *cub, t_door_ray *ray, t_doors *door);
+void			door_t(t_cub *cub, t_door_ray *ray, t_doors *door);
 
 #endif

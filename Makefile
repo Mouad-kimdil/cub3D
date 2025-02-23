@@ -6,7 +6,7 @@
 #    By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2025/02/22 23:04:11 by hel-asli         ###   ########.fr        #
+#    Updated: 2025/02/23 02:12:40 by hel-asli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,8 @@ SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/st
 		${BONUS}/utils/load_textures.c ${BONUS}/utils/utils.c ${BONUS}/utils/load_door.c ${BONUS}/utils/load_sprites.c ${BONUS}/utils/sprite_utils3.c \
 		${BONUS}/utils/str_utils2.c ${BONUS}/utils/door_utils.c ${BONUS}/utils/raycast_helper.c $(BONUS)/rendering/minimap.c \
 	   	$(BONUS)/utils/door_anim.c $(BONUS)/utils/enemy_utils.c $(BONUS)/utils/move_utils.c $(BONUS)/utils/key_events.c \
-		$(BONUS)/utils/load_page.c $(BONUS)/utils/minimap_helper.c
+		$(BONUS)/utils/load_page.c $(BONUS)/utils/minimap_helper.c $(BONUS)/utils/render_utils.c  \
+		$(BONUS)/utils/raycast_utils.c
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
