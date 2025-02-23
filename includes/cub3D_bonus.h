@@ -292,9 +292,23 @@ typedef struct s_game {
 	t_texture_elem	elem;
 }	t_game;
 
+typedef struct s_tex_door
+{
+	int				y;
+	int				line_height;
+	int				draw_start;
+	int				draw_end;
+	double			wx;
+	mlx_texture_t	*t;
+	double			step;
+	double			tex_pos;
+	long			tx;
+	long			tex_y;
+	uint8_t			*pixel;
+}	t_tex_door;
 
-
-typedef struct s_cub {
+typedef struct s_cub
+{
 	mlx_t			*mlx;
 	mlx_image_t		*img;
 	t_textures		textures;
