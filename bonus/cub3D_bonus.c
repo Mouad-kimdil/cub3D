@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:04 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/23 01:54:12 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 01:57:36 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 mlx_texture_t	*chose_texture(t_cub *cub)
 {
-	mlx_texture_t *t;
+	mlx_texture_t	*t;
 
 	t = NULL;
 	if (cub->raycast.side == HIT_VER)
