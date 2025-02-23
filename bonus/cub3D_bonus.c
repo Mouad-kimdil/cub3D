@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:04 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 19:24:51 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 01:54:12 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ mlx_texture_t	*chose_texture(t_cub *cub)
 	}
 	return (t);
 }
-
 
 void	init_minimap(t_cub *cub)
 {

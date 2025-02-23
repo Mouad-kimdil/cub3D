@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:09:35 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 22:35:25 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 23:21:52 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	handle_mouse(t_cub *cub)
 		old_mouse_x = mouse_x;
 	}
 }
-
 
 void	hooks(void *param)
 {

@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:22:50 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 23:09:43 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/22 23:21:39 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,6 @@ void	draw_tiles(t_cub *cub, t_vector pos)
 		}
 		y++;
 	}
-
 }
 
 void	draw_minimap(t_cub *cub)

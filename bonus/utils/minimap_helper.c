@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 23:00:25 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 23:09:26 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 01:08:27 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ void	tile_helper(t_cub *cub, int x, int y)
 		color = BROWN;
 	else if (cub->map.map[y][x] == 'F')
 		color = GREEN;
-
 	if (color != 0x000000)
 	{
 		draw_tile(cub, x + cub->minimap.offset.x,
@@ -82,6 +81,99 @@ void	draw_circle_border(t_cub *cub, uint32_t color)
 		{
 			draw_border_helper(cub, color, x, y);
 			x++;
+		}
+		y++;
+	}
+}
+
+void	door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
+{
+	int	y;
+
+	if (ray->prep_dist <= 0.1)
+		ray->prep_dist = 0.1;
+	if (door->state == OPEN && ray->prep_dist <= 0.9)
+		return ;
+	int line_height = (int)(HEIGHT / ray->prep_dist);
+	int draw_start = HEIGHT / 2 - line_height / 2;
+	if (draw_start < 0)
+		draw_start = 0;
+	int draw_end = draw_start + (line_height * door->height);
+	if (draw_end >= HEIGHT)
+		draw_end = HEIGHT - 1;
+	double wx;
+	if (ray->side == 0)
+		wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
+	else
+		wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
+	wx -= floor(wx);
+	mlx_texture_t *t = door->door;
+	long tx = (wx * t->width);
+	if (ray->side == 0 && ray->ray_dir.x > 0)
+		tx = t->width - tx - 1;
+	if (ray->side == 1 && ray->ray_dir.y < 0)
+		tx = t->width - tx - 1;
+	double step = 1.0 * t->height / line_height;
+	double tex_pos = (draw_start - (HEIGHT / 2.0 -line_height / 2.0)) * step;
+	if (door->state == OPENING || door->state == CLOSING)
+		tex_pos = (draw_start - draw_end) * step;
+	y = draw_start;
+	while (y < draw_end)
+	{
+		long tex_y = (long)tex_pos % t->height;
+		if (tex_y < 0)
+			tex_y += t->height;
+		tex_pos += step;
+		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
+		{
+			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
+			uint32_t color = get_color_fog(pixel, ray->prep_dist);
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
+		}
+		y++;
+	}
+}
+
+void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
+{
+	int	y;
+
+	int line_height = (int)(HEIGHT / ray->prep_dist);
+	int draw_start = HEIGHT / 2 - line_height / 2;;
+	if (draw_start < 0)
+		draw_start = 0;
+	int draw_end = line_height / 2 + HEIGHT / 2;
+	if (draw_end >= HEIGHT)
+		draw_end = HEIGHT - 1;
+	double wx;
+	if (ray->side == 0)
+		wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
+	else
+		wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
+	wx -= floor(wx);
+	mlx_texture_t *t = door->door;
+	long tx = (wx * t->width);
+	if (ray->side == 0 && ray->ray_dir.x > 0)
+		tx = t->width - tx - 1;
+	if (ray->side == 1 && ray->ray_dir.y < 0)
+		tx = t->width - tx - 1;
+	double step = 1.0 * t->height / line_height;
+	double tex_pos = (draw_start - HEIGHT / 2.0 + line_height / 2.0) * step;
+	y = draw_start;
+	while (y < draw_end)
+	{
+		long tex_y = (long)tex_pos % t->height;
+		if (tex_y < 0)
+			tex_y += t->height;
+
+		tex_pos += step;
+		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
+		{
+			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
+			uint32_t color = get_color_fog(pixel, door->distance);
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
 	}
