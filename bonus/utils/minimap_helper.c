@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 23:00:25 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/23 02:32:56 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 04:06:17 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,7 @@ void	draw_border_helper(t_cub *cub, uint32_t color, int x, int y)
 		c.y = cub->minimap.center.y + y;
 		if (c.x >= 0 && c.x < (int)cub->minimap.img->width
 			&& c.y >= 0 && c.y < (int)cub->minimap.img->height)
-			mlx_put_pixel(cub->minimap.img, cub->minimap.center.x,
-				cub->minimap.center.y, color);
+			mlx_put_pixel(cub->minimap.img, c.x, c.y, color);
 	}
 }
 
