@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:13:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/23 01:49:22 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 02:59:36 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,7 @@ void	ceil_texture(t_cub *cub, int ray, int y)
 		y++;
 	}
 }
-
-void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
+void	door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 {
 	int	y;
 
@@ -92,8 +91,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 	if (ray->side == 1 && ray->ray_dir.y < 0)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
-	// double tex_pos = ((draw_start - draw_end) * step);
-	double tex_pos = (draw_start - (HEIGHT / 2 -line_height / 2)) * step;
+	double tex_pos = (draw_start - (HEIGHT / 2.0 -line_height / 2.0)) * step;
 	if (door->state == OPENING || door->state == CLOSING)
 		tex_pos = (draw_start - draw_end) * step;
 	y = draw_start;
@@ -102,13 +100,13 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		long tex_y = (long)tex_pos % t->height;
 		if (tex_y < 0)
 			tex_y += t->height;
-
 		tex_pos += step;
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
 			uint32_t color = get_color_fog(pixel, ray->prep_dist);
-			mlx_put_pixel(cub->img, ray->ray, y, color);
+			if (color != 255)
+				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
 		y++;
 	}
@@ -117,9 +115,7 @@ void door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 {
 	int	y;
-	
-	// if (door->state == OPEN && ray->prep_dist <= 0.9)
-	// 	return ;
+
 	int line_height = (int)(HEIGHT / ray->prep_dist);
 	int draw_start = HEIGHT / 2 - line_height / 2;;
 	if (draw_start < 0)
@@ -140,10 +136,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 	if (ray->side == 1 && ray->ray_dir.y < 0)
 		tx = t->width - tx - 1;
 	double step = 1.0 * t->height / line_height;
-	// double tex_pos = ((draw_start - draw_end) * step);
-	double tex_pos = (draw_start - HEIGHT / 2 + line_height / 2) * step;
-	// if (door->state == OPENING || door->state == CLOSING)
-	// 	tex_pos = (draw_start - draw_end) * step;
+	double tex_pos = (draw_start - HEIGHT / 2.0 + line_height / 2.0) * step;
 	y = draw_start;
 	while (y < draw_end)
 	{
@@ -155,7 +148,7 @@ void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 		if (tx >= 0 && tx < (long)t->width && tex_y >= 0 && tex_y < (long)t->height)
 		{
 			uint8_t *pixel = &t->pixels[(tex_y * t->width + tx) * 4];
-			uint32_t color = (pixel[0] << 24) | (pixel[1] << 16) | (pixel[2] << 8) | pixel[3];
+			uint32_t color = get_color_fog(pixel, door->distance);
 			if (color != 255)
 				mlx_put_pixel(cub->img, ray->ray, y, color);
 		}
