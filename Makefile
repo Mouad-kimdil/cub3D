@@ -6,7 +6,7 @@
 #    By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/26 21:34:17 by hel-asli          #+#    #+#              #
-#    Updated: 2025/02/24 21:01:54 by hel-asli         ###   ########.fr        #
+#    Updated: 2025/02/24 21:15:48 by hel-asli         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,8 @@ SRCS_MANDATORY = $(MANDATORY)/cub3D.c $(MANDATORY)/utils/err_utils.c $(MANDATORY
 		$(MANDATORY)/parsing/parsing_utils2.c $(MANDATORY)/utils/mem_utils.c $(MANDATORY)/utils/arr_utils.c \
 		$(MANDATORY)/parsing/parse_map.c $(MANDATORY)/parsing/parsing.c $(MANDATORY)/parsing/color_parse.c \
 		$(MANDATORY)/rendering/hooks.c ${MANDATORY}/rendering/raycast.c $(MANDATORY)/rendering/textures.c \
-		$(MANDATORY)/parsing/flood_fill.c $(MANDATORY)/utils/raycast_helper.c $(MANDATORY)/utils/str_helper.c
+		$(MANDATORY)/parsing/flood_fill.c $(MANDATORY)/utils/raycast_helper.c $(MANDATORY)/utils/str_helper.c \
+		$(MANDATORY)/utils/ft_strjoin.c
 SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/utils/err_utils.c $(BONUS)/utils/str_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
 		$(BONUS)/parsing/parsing_utils_bonus.c $(BONUS)/parsing/parsing_utils2_bonus.c $(BONUS)/utils/mem_utils.c ${BONUS}/utils/memory_utils.c \
 		${BONUS}/utils/clean_sprites.c ${BONUS}/utils/clean_texture.c ${BONUS}/parsing/parse_map_utils.c ${BONUS}/parsing/flood_fill.c \

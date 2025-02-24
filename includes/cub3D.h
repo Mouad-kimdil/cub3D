@@ -200,6 +200,18 @@ void	raycast_calc(t_cub *cub, int ray);
 void	prep_dda(t_cub *cub);
 void	tex_helper(t_cub *cub, long tex_y, int ray, int y);
 int		get_rgb(t_color *color);
+int		longest_len(char **map);
+char	*normalise_line(char *str, size_t l);
+int		count_char(char *str);
+int		ft_cond(char **map, int i, int j);
+int		in_bounds(t_map *map, int x, int y);
+int		is_player(char c);
+int		player_check(char **map, int i, int j);
+char	**dup_map(t_map *map);
+int		check_texture(t_cub *cub);
+int		check_map(t_map *map);
+void	normalise_map(t_map *map);
+int		is_valid_helper(t_map *map);
 
 #endif
 
