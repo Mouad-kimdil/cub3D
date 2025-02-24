@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   move_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:31:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 17:45:38 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/23 23:35:13 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	move_player_up_down(t_cub *cub, int dir)
 			+ (cub->player.dir.x * cub->player.move_speed))
 		, (int)cub->player.pos.y))
 		cub->player.pos.x += cub->player.dir.x * cub->player.move_speed;
-	if (is_valid_move(cub , (int)(cub->player.pos.x),
+	if (is_valid_move(cub, (int)(cub->player.pos.x),
 		(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)))
 		cub->player.pos.y += cub->player.dir.y * cub->player.move_speed;
 }

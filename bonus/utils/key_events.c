@@ -6,15 +6,17 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 22:14:05 by hamza             #+#    #+#             */
-/*   Updated: 2025/02/22 22:37:08 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 23:38:34 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
 
-void door_keys(t_cub *cub)
+void	door_keys(t_cub *cub)
 {
-	t_doors *last = target_door(cub->doors);
+	t_doors	*last;
+
+	last = target_door(cub->doors);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
 	{
 		if (last->distance >= 0 && last->distance < 3)
@@ -28,7 +30,7 @@ void door_keys(t_cub *cub)
 	update_door(cub);
 }
 
-void move_keys(t_cub *cub)
+void	move_keys(t_cub *cub)
 {
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
 		move_player_up_down(cub, 1);
@@ -40,63 +42,13 @@ void move_keys(t_cub *cub)
 		move_left_and_right(cub, 1);
 }
 
-void rotate_keys(t_cub *cub)
+void	rotate_keys(t_cub *cub)
 {
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
 		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);
 }
-
-void	weapon_keys_helper(t_cub *cub)
-{
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_Y))
-		cub->hands[cub->sp - 1].tr = 1;
-	if (mlx_is_mouse_down(cub->mlx, MLX_MOUSE_BUTTON_LEFT))
-	{
-		cub->shot[cub->sp - 1].check = 1;
-		cub->num = get_num(cub->doors);
-		cast_ray(cub);
-		if (cub->tr == 1 && cub->animation == 1)
-		{
-			reduce_health(cub, cub->num);
-			cub->tr = 0;
-			cub->animation = 0;
-		}
-	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_R) || cub->reload.reload == 0)
-	{
-		if (cub->sp == 2 && cub->reload.reload < 12)
-		{
-			cub->reload.check = 1;
-			cub->reload.reload = 12;
-		}
-	}
-}
-
-void	weapon_keys(t_cub *cub)
-{
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_1))
-	{
-		if (cub->sp != 1)
-		{
-			cub->val = 0;
-			cub->move[0].tr = 1;
-		}
-		cub->sp = 1;
-	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_2))
-	{
-		if (cub->sp != 2)
-		{
-			cub->val = 1;
-			cub->move[1].tr = 1;
-		}
-		cub->sp = 2;
-	}
-	weapon_keys_helper(cub);
-}
-
 
 void	cursor_mode(t_cub *cub)
 {

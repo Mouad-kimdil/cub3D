@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   door_anim.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:27:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 17:31:20 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/24 00:37:19 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
 
-void slide_door(t_doors *door, float speed)
+void	slide_door(t_doors *door, float speed)
 {
 	if (door->state == OPENING)
 	{
@@ -34,7 +34,6 @@ void slide_door(t_doors *door, float speed)
 	}
 }
 
-
 void	hidden_door(t_doors *door, t_cub *cub)
 {
 	if (door->state == OPENING)
@@ -49,33 +48,35 @@ void	hidden_door(t_doors *door, t_cub *cub)
 	}
 }
 
-void door_animation(t_doors *door, t_cub *cub)
+void	door_animation(t_doors *door, t_cub *cub)
 {
-	float speed = 1.0;
+	float	speed;
+
+	speed = 1.0;
 	if (door->type == SLIDE_UP)
 		slide_door(door, speed);
 	else
 		hidden_door(door, cub);
 }
 
-void update_door(t_cub *cub)
+void	update_door(t_cub *cub)
 {
-	t_doors *tmp;
-
+	t_doors	*tmp;
 
 	tmp = cub->doors;
 	while (tmp)
 	{
-		if ((tmp->type == SLIDE_UP || tmp->type == HIDDEN) && (tmp->state == OPENING || tmp->state == CLOSING))
+		if ((tmp->type == SLIDE_UP || tmp->type == HIDDEN)
+			&& (tmp->state == OPENING || tmp->state == CLOSING))
 			door_animation(tmp, cub);
 		tmp = tmp->next;
 	}
 }
 
-t_doors *target_door(t_doors *doors)
+t_doors	*target_door(t_doors *doors)
 {
-	t_doors *tmp;
-	t_doors *min;
+	t_doors	*tmp;
+	t_doors	*min;
 
 	min = doors;
 	if (!min->next)
@@ -86,7 +87,7 @@ t_doors *target_door(t_doors *doors)
 		if (tmp->type == SPRITE || tmp->distance == -1)
 		{
 			tmp = tmp->next;
-			continue;
+			continue ;
 		}
 		if (tmp->distance < min->distance)
 			min = tmp;

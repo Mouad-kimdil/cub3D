@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/23 01:18:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/23 02:34:32 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 23:35:54 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ t_doors	*find_max(t_doors *doors)
 	return (max);
 }
 
-void swap_helper(t_doors *temp, t_doors *tmp)
+void	swap_helper(t_doors *temp, t_doors *tmp)
 {
 	temp->distance = tmp->distance;
 	temp->f = tmp->f;
@@ -47,7 +47,6 @@ void swap_helper(t_doors *temp, t_doors *tmp)
 	temp->type = tmp->type;
 	temp->height = tmp->height;
 	temp->sprite = tmp->sprite;
-
 }
 
 void	swap_content(t_doors *tmp, t_doors *max)
@@ -77,7 +76,7 @@ void	swap_content(t_doors *tmp, t_doors *max)
 	max->sprite = temp.sprite;
 }
 
-void sort_doors(t_doors *doors)
+void	sort_doors(t_doors *doors)
 {
 	t_doors	*tmp;
 	t_doors	*max;

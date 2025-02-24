@@ -548,5 +548,8 @@ void			sort_doors(t_doors *doors);
 int				in_fov(t_doors *doors);
 void			door_text(t_cub *cub, t_door_ray *ray, t_doors *door);
 void			door_t(t_cub *cub, t_door_ray *ray, t_doors *door);
+void			cast_ray_pre(t_cub *cub);
+void			cast_ray_calc(t_cub *cub);
+bool			is_not_sprite(char c);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   initialize_sprites.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:03:31 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 17:26:25 by hamza            ###   ########.fr       */
+/*   Updated: 2025/02/23 23:39:03 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,11 +88,4 @@ void	initialize_sprites(t_cub *cub)
 	initialize_action_sprites(cub);
 	load_textures(cub);
 	build_doors(cub);
-	// printf("------------------\n");
-	// for (t_doors *tmp = cub->doors;tmp ; tmp = tmp->next)
-	// {
-	// 	printf("%s -- %f\n", tmp->type == SPRITE ? "sprite" : "door", tmp->distance);
-	// }
-	// printf("------------------\n");
-	// pause();
 }

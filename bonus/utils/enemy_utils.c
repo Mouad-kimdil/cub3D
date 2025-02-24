@@ -6,7 +6,7 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:30:10 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 15:30:26 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/23 23:55:30 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,33 +14,7 @@
 
 void	cast_ray(t_cub *cub)
 {
-	cub->ray.camera_x = 2 * (WIDTH / 2.0) / (double)WIDTH - 1;
-	cub->ray.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->ray.camera_x;
-	cub->ray.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->ray.camera_x;
-	cub->ray.map_pos.x = (int)cub->player.pos.x;
-	cub->ray.map_pos.y = (int)cub->player.pos.y;
-	cub->ray.delta_dist.x = fabs(1 / cub->ray.ray_dir.x);
-	cub->ray.delta_dist.y = fabs(1 / cub->ray.ray_dir.y);
-	if (cub->ray.ray_dir.x < 0)
-	{
-		cub->ray.step.x = -1;
-		cub->ray.side_dist.x = (cub->player.pos.x - cub->ray.map_pos.x) * cub->ray.delta_dist.x;
-	}
-	else
-	{
-		cub->ray.step.x = 1;
-		cub->ray.side_dist.x = (cub->ray.map_pos.x + 1.0 - cub->player.pos.x) * cub->ray.delta_dist.x;
-	}
-	if (cub->ray.ray_dir.y < 0)
-	{
-		cub->ray.step.y = -1;
-		cub->ray.side_dist.y = (cub->player.pos.y - cub->ray.map_pos.y) * cub->ray.delta_dist.y;
-	}
-	else
-	{
-		cub->ray.step.y = 1;
-		cub->ray.side_dist.y = (cub->ray.map_pos.y + 1.0 - cub->player.pos.y) * cub->ray.delta_dist.y;
-	}
+	cast_ray_calc(cub);
 	cub->ray.hit = 0;
 	while (!cub->ray.hit)
 	{
@@ -56,7 +30,7 @@ void	cast_ray(t_cub *cub)
 			cub->ray.map_pos.y += cub->ray.step.y;
 			cub->ray.side = HIT_HOR;
 		}
-		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == '1' || cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'P' || cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'H')
+		if (is_not_sprite(cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x]))
 			cub->ray.hit = 1;
 		if (cub->map.map[cub->ray.map_pos.y][cub->ray.map_pos.x] == 'F')
 		{
@@ -68,10 +42,13 @@ void	cast_ray(t_cub *cub)
 
 int	get_num(t_doors *door)
 {
-	t_doors	*tmp = door;
-	double	ds = INT32_MAX;
-	int		num = -1;
+	t_doors	*tmp;
+	double	ds;
+	int		num;
 
+	tmp = door;
+	ds = INT32_MAX;
+	num = -1;
 	while (tmp)
 	{
 		if (tmp->type == SPRITE)
@@ -89,11 +66,13 @@ int	get_num(t_doors *door)
 
 void	reduce_health(t_cub *cub, int num)
 {
-	t_doors	*tmp = cub->doors;
+	t_doors	*tmp;
 
+	tmp = cub->doors;
 	while (tmp)
 	{
-		if (tmp->type == SPRITE && tmp->sprite.num == num && tmp->sprite.health >= 0)
+		if (tmp->type == SPRITE && tmp->sprite.num == num
+			&& tmp->sprite.health >= 0)
 		{
 			tmp->sprite.health--;
 			if (tmp->sprite.health == 0)
