@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:13:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/23 20:50:21 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 22:27:21 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,18 +98,7 @@ void	door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 		ray->prep_dist = 0.1;
 	if (door->state == OPEN && ray->prep_dist <= 0.9)
 		return ;
-	tex.line_height = (int)(HEIGHT / ray->prep_dist);
-	tex.draw_start = HEIGHT / 2 - tex.line_height / 2;
-	if (tex.draw_start < 0)
-		tex.draw_start = 0;
-	tex.draw_end = tex.draw_start + (tex.line_height * door->height);
-	if (tex.draw_end >= HEIGHT)
-		tex.draw_end = HEIGHT - 1;
-	if (ray->side == 0)
-		tex.wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
-	else
-		tex.wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
-	tex.wx -= floor(tex.wx);
+	pre_calc(cub, ray, &tex, door);
 	tex.t = door->door;
 	tex.tx = (tex.wx * tex.t->width);
 	if (ray->side == 0 && ray->ray_dir.x > 0)

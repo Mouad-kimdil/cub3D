@@ -551,5 +551,7 @@ void			door_t(t_cub *cub, t_door_ray *ray, t_doors *door);
 void			cast_ray_pre(t_cub *cub);
 void			cast_ray_calc(t_cub *cub);
 bool			is_not_sprite(char c);
+void			pre_calc(t_cub *cub, t_door_ray *ray,
+			 t_tex_door *tex, t_doors *door);
 
 #endif

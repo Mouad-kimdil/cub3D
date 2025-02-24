@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_anim.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:27:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 00:37:19 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 22:20:39 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ void	slide_door(t_doors *door, float speed)
 	if (door->state == OPENING)
 	{
 		door->height -= 0.05 * speed;
-		if (door->height <= 0.01)
+		if (door->height <= 0.00)
 		{
-			door->height = 0.01;
+			door->height = 0.00;
 			door->state = OPEN;
 		}
 	}

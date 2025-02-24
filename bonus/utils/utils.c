@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:24 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 00:50:13 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/24 22:27:44 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,3 +49,20 @@ uint32_t	get_color_fog(uint8_t *pixel, float distance)
 	color = (red << 24) | (green << 16) | (blue << 8) | alpha;
 	return (color);
 }
+
+void pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
+{
+	tex->line_height = (int)(HEIGHT / ray->prep_dist);
+	tex->draw_start = HEIGHT / 2 - tex->line_height / 2;
+	if (tex->draw_start < 0)
+		tex->draw_start = 0;
+	tex->draw_end = tex->draw_start + (tex->line_height * door->height);
+	if (tex->draw_end >= HEIGHT)
+		tex->draw_end = HEIGHT - 1;
+	if (ray->side == 0)
+		tex->wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
+	else
+		tex->wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
+	tex->wx -= floor(tex->wx);
+}
+
