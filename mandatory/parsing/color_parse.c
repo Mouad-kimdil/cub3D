@@ -3,19 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   color_parse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 16:48:24 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/08 16:48:26 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 20:00:36 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D.h"
 
-int check_rgb(char *str)
+int	check_rgb(char *str)
 {
-	int i = 0;
-	int j = 0;
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
 	while (str[i])
 	{
 		if (str[i] == ',')
@@ -27,10 +30,10 @@ int check_rgb(char *str)
 	return (0);
 }
 
-int big_num(char *num)
+int	big_num(char *num)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	j = 0;
@@ -48,9 +51,9 @@ int big_num(char *num)
 	return (0);
 }
 
-void check_color(t_cub *cub, char **rgb)
+void	check_color(t_cub *cub, char **rgb)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (rgb[i])
@@ -63,11 +66,13 @@ void check_color(t_cub *cub, char **rgb)
 	}
 }
 
-int color_set(t_cub *cub, t_color *color, char *clean_line)
+int	color_set(t_cub *cub, t_color *color, char *clean_line)
 {
-	int i = 0;
-	char **sp;
+	int		i;
+	char	**sp;
+	int		rgb[4];
 
+	i = 0;
 	if (check_rgb(clean_line))
 		ft_exit("Error :\n invalid ceil or floor value\n", cub, 1);
 	sp = ft_splitv2(clean_line, ',');
@@ -75,9 +80,8 @@ int color_set(t_cub *cub, t_color *color, char *clean_line)
 	if (!sp)
 		ft_exit(MALLOC_FAILURE, cub, 1);
 	if (arr_len(sp) != 3)
-		ft_exit("Ceil && floor must have 3 int >= 0 && <= 255 rgb\n", cub, 1);
+		ft_exit(COLOR_ERR, cub, 1);
 	check_color(cub, sp);
-	int rgb[4];
 	while (sp[i])
 	{
 		rgb[i] = atoi(sp[i]);
@@ -90,12 +94,11 @@ int color_set(t_cub *cub, t_color *color, char *clean_line)
 	return (0);
 }
 
-int  check_colors(t_color *color)
+int	check_colors(t_color *color)
 {
-	if ((color->g >= 0 && color->g <= 255) &&
-			(color->b >= 0 && color->b <= 255) &&
-			(color->r >= 0 && color->r <= 255))
+	if ((color->g >= 0 && color->g <= 255)
+		&& (color->b >= 0 && color->b <= 255)
+		&& (color->r >= 0 && color->r <= 255))
 		return (1);
 	return (0);
 }
-

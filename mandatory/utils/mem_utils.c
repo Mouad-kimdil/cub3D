@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mem_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 11:27:41 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 21:00:48 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 
 void	arr_free(char **str)
 {
-	int i = 0;
+	int	i;
+
+	i = 0;
 	if (str)
 	{
 		while (str[i])
@@ -49,7 +51,7 @@ void	clean_cub(t_cub *cub)
 	clean_directions(cub);
 }
 
-void	free_line(char  **line)
+void	free_line(char	**line)
 {
 	if (line)
 	{
@@ -67,7 +69,7 @@ void	*ft_memset(void *str, int c, size_t n)
 	s = (unsigned char *)str;
 	while (i < n)
 	{
-		s[i] = (unsigned char)c; 
+		s[i] = (unsigned char)c;
 		i++;
 	}
 	return (str);

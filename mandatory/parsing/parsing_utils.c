@@ -3,35 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 00:43:16 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/06 11:37:52 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 20:30:07 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D.h"
 
-int check_extension(char *file, char *end)
+int	check_extension(char *file, char *end)
 {
-	char *ext = ft_strrchr(file, '.');
+	char	*ext;
+
 	if (!ft_strcmp(file, end))
 		return (1);
+	ext = ft_strrchr(file, '.');
 	if (!ext)
 		return (1);
 	if (ft_strcmp(ext, end))
 		return (1);
-
 	return (0);
 }
 
-void    err_exit(char *str)
+void	err_exit(char *str)
 {
 	ft_putstr_fd(str, STDERR_FILENO);
 	exit(EXIT_FAILURE);
 }
 
-void basic_parse(t_cub *cub, int ac, char **av)
+void	basic_parse(t_cub *cub, int ac, char **av)
 {
 	if (ac != 2)
 		err_exit(MSG_ERR);
@@ -44,10 +45,10 @@ void basic_parse(t_cub *cub, int ac, char **av)
 	init_info(cub->map.ids);
 }
 
-char *rm_new_line(t_cub * cub, char *str)
+char	*rm_new_line(t_cub *cub, char *str)
 {
-	char    **sp;
-	char    *ptr;
+	char	**sp;
+	char	*ptr;
 
 	sp = ft_split(str);
 	if (!sp)
@@ -66,24 +67,14 @@ char *rm_new_line(t_cub * cub, char *str)
 	return (ptr);
 }
 
-int empty_line(char *line)
+int	empty_line(char *line)
 {
-	size_t i = 0;
+	size_t	i;
+
+	i = 0;
 	while (line[i])
 	{
 		if (line[i] != 32 && line[i] != '\t' && line[i] != '\n')
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-int only_digit(char *str)
-{
-	int  i = 0;
-	while (str[i])
-	{
-		if (!(str[i] >= '0' && str[i] <= '9'))
 			return (0);
 		i++;
 	}

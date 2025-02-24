@@ -31,7 +31,13 @@
 # define MALLOC_FAILURE "Error :\n Malloc Failure\n"
 # define TEXT_ERR_MSG "Error :\n Expected one Path per Texture\n"
 # define OPEN_MSG "Error :\n Can't Open File\n"
-# define INVALID_MAP "Error :\n Map must contain Textures and Colors First than map\n"
+# define INVALID_MAP "Error :\n Map must contain Textures\
+ and Colors First than map\n"
+# define COLOR_ERR "Ceil && floor must have 3 int >= 0 \
+&& <= 255 rgb\n"
+# define CONT_ERR "Error :\n InValid Map Content expec \
+(TEXT ->  CL -> MAP)\n"
+# define MAP_ERR "Error :\n Map Not Valid (Texture || Color) Prob\n"
 
 # define HIT_VER 0
 # define HIT_HOR 1
@@ -192,6 +198,8 @@ void	line_calc(t_cub *cub);
 void	dda_perform(t_cub *cub);
 void	raycast_calc(t_cub *cub, int ray);
 void	prep_dda(t_cub *cub);
+void	tex_helper(t_cub *cub, long tex_y, int ray, int y);
+int		get_rgb(t_color *color);
 
 #endif
 

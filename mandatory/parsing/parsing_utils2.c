@@ -3,35 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli>                        +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/31 10:59:00 by hel-asli          #+#    #+#             */
-/*   Updated: 2024/12/31 11:53:46 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 20:30:34 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D.h"
 
-int only_one(char *str)
+int	only_one(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (!str)
 		return (0);
 	if (!str[0] || str[0] == '\n')
 		return (0);
-	while (str[i] && (str[i] == '1' || str[i] == 32 || str[i] == '\t' || str[i] == '\n'))
+	while (str[i] && (str[i] == '1' || str[i] == 32 || str[i] == '\t'
+			|| str[i] == '\n'))
 	{
 		i++;
 	}
 	if (i == ft_strlen(str))
 		return (1);
-
 	return (0);
 }
 
-void init_info(char *info[7])
+void	init_info(char *info[7])
 {
 	info[0] = "NO";
 	info[1] = "SO";
@@ -42,14 +42,16 @@ void init_info(char *info[7])
 	info[6] = NULL;
 }
 
-int     check_line(t_cub *cub, t_map *map, char *line)
+int	check_line(t_cub *cub, t_map *map, char *line)
 {
-	int i = 0;
+	int	i;
+
+	i = 0;
 	while (map->ids[i])
 	{
 		if (starts_with(line, map->ids[i]))
 		{
-			if (!ft_strcmp(map->ids[i], "F") || !ft_strcmp(map->ids[i], "C")) 
+			if (!ft_strcmp(map->ids[i], "F") || !ft_strcmp(map->ids[i], "C"))
 			{
 				if (!set_info(&map->ids[i], line, cub, 0))
 					return (1);
@@ -58,6 +60,20 @@ int     check_line(t_cub *cub, t_map *map, char *line)
 				return (1);
 			return (0);
 		}
+		i++;
+	}
+	return (1);
+}
+
+int	only_digit(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (!(str[i] >= '0' && str[i] <= '9'))
+			return (0);
 		i++;
 	}
 	return (1);
