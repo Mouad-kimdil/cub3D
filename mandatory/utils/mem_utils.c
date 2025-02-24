@@ -12,7 +12,6 @@
 
 #include "../../includes/cub3D.h"
 
-
 void	arr_free(char **str)
 {
 	int i = 0;

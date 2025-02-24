@@ -64,8 +64,8 @@ void    find_player(t_cub *cub)
 
 	y = 0;
 	f = 0;
-    cub->player.move_speed = 0.1;
-    cub->player.rot_speed = 0.1;
+	cub->player.move_speed = 0.1;
+	cub->player.rot_speed = 0.1;
 	while (cub->map.map[y])
 	{
 		x = 0;
@@ -88,26 +88,26 @@ void    find_player(t_cub *cub)
 
 int main(int ac, char **av)
 {
-    t_cub   cub;
+	t_cub   cub;
 
-    basic_parse(&cub, ac, av);
-    read_map(&cub);
-    parse_map_content(&cub);
-    load_text(&cub);
-    set_direction(&cub);
-    find_player(&cub);
-    cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-    if (!cub.mlx)
-        ft_error(&cub, 1);
-    cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
+	basic_parse(&cub, ac, av);
+	read_map(&cub);
+	parse_map_content(&cub);
+	load_text(&cub);
+	set_direction(&cub);
+	find_player(&cub);
+	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
+	if (!cub.mlx)
+		ft_error(&cub, 1);
+	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
 	if (!cub.img)
-    	ft_error(&cub, 1);
+		ft_error(&cub, 1);
 	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
-    mlx_loop_hook(cub.mlx, hooks, &cub);
-    mlx_loop(cub.mlx);
-    mlx_delete_image(cub.mlx, cub.img);
-    clean_text(&cub);
-    mlx_terminate(cub.mlx);
-    clean_cub(&cub);
-    return (0);
+	mlx_loop_hook(cub.mlx, hooks, &cub);
+	mlx_loop(cub.mlx);
+	mlx_delete_image(cub.mlx, cub.img);
+	clean_text(&cub);
+	mlx_terminate(cub.mlx);
+	clean_cub(&cub);
+	return (0);
 }

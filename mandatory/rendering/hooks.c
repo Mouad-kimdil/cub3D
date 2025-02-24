@@ -17,7 +17,7 @@ void	rotate(t_cub *cub, double rot_speed)
 	double	old_dir_x;
 	double	old_plane_x;
 
-    old_dir_x = cub->player.dir.x;	
+	old_dir_x = cub->player.dir.x;	
 	cub->player.dir.x = cub->player.dir.x * cos(rot_speed) - cub->player.dir.y * sin(rot_speed);
 	cub->player.dir.y = old_dir_x * sin(rot_speed) + cub->player.dir.y * cos(rot_speed);
 	old_plane_x = cub->player.plan.x;
@@ -60,7 +60,7 @@ void	move_left_and_right(t_cub *cub, int dir)
 	if (is_valid_move(cub, (int)(cub->player.pos.x + cub->player.plan.x * cub->player.move_speed), (int)(cub->player.pos.y)))
 		cub->player.pos.x += cub->player.plan.x * cub->player.move_speed;
 	if (is_valid_move(cub, (int)(cub->player.pos.x), (int)(cub->player.pos.y + cub->player.plan.y * cub->player.move_speed)))
-			cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
+		cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
 }
 
 void	hooks(void *param)
@@ -73,7 +73,7 @@ void	hooks(void *param)
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 	{
 		mlx_close_window(cub->mlx);
-        mlx_delete_image(cub->mlx, cub->img);
+		mlx_delete_image(cub->mlx, cub->img);
 		mlx_terminate(cub->mlx);
 		clean_cub(cub);
 		exit(EXIT_SUCCESS);
@@ -86,7 +86,7 @@ void	hooks(void *param)
 		move_left_and_right(cub, -1);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
 		move_left_and_right(cub, 1);
-    if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
 		rotate(cub, cub->player.rot_speed);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
 		rotate(cub, -cub->player.rot_speed);

@@ -86,7 +86,7 @@ void	line_calc(t_cub *cub)
 
 void	mapping_prep_help(t_cub *cub, double wx)
 {
-	 cub->raycast.tx = (wx * cub->raycast.target_texture->width);
+	cub->raycast.tx = (wx * cub->raycast.target_texture->width);
 	if (cub->raycast.side == HIT_VER && cub->raycast.ray_dir.x > 0)
 		cub->raycast.tx = cub->raycast.target_texture->width - cub->raycast.tx - 1;
 	if (cub->raycast.side == HIT_HOR && cub->raycast.ray_dir.y < 0)
