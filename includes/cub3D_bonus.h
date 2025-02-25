@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3D_bonus.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/25 10:57:47 by hel-asli          #+#    #+#             */
+/*   Updated: 2025/02/25 11:03:38 by hel-asli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
@@ -38,33 +50,39 @@
 # define BLUE 0x6495EDFF
 # define GRAY 0x999999FF
 
-typedef enum e_game_state {
+typedef enum e_game_state
+{
 	STATE_LOADING,
 	STATE_RUNNING,
 }	t_game_state;
 
-typedef enum e_mouse_state {
+typedef enum e_mouse_state
+{
 	IN,
 	OUT,
 }	t_mouse_state;
 
-typedef struct s_color {
+typedef struct s_color
+{
 	int	r;
 	int	g;
 	int	b;
 }	t_color;
 
-typedef struct s_vector {
+typedef struct s_vector
+{
 	double	x;
 	double	y;
 }	t_vector;
 
-typedef struct s_vect_int {
+typedef struct s_vect_int
+{
 	int	x;
 	int	y;
 }	t_vect_int;
 
-typedef struct s_colors {
+typedef struct s_colors
+{
 	uint8_t	*pixel;
 	uint8_t	red;
 	uint8_t	green;
@@ -72,7 +90,8 @@ typedef struct s_colors {
 	uint8_t	alpha;
 }	t_colors;
 
-typedef struct s_raycast {
+typedef struct s_raycast
+{
 	t_vect_int		map_pos;
 	float			camera_x;
 	t_vector		ray_dir;
@@ -94,7 +113,8 @@ typedef struct s_raycast {
 	double			zbuffer[WIDTH];
 }	t_raycast;
 
-typedef struct s_dir {
+typedef struct s_dir
+{
 	char	*dir;
 	double	*dir_x;
 	double	*dir_y;
@@ -102,7 +122,8 @@ typedef struct s_dir {
 	double	*plane_y;
 }	t_dir;
 
-typedef struct s_ray {
+typedef struct s_ray
+{
 	float		camera_x;
 	t_vector	ray_dir;
 	t_vector	delta_dist;
@@ -114,7 +135,8 @@ typedef struct s_ray {
 	float		perp_wall_dist;
 }	t_ray;
 
-typedef struct s_sprite {
+typedef struct s_sprite
+{
 	char			*path;
 	double			x;
 	double			y;
@@ -127,8 +149,8 @@ typedef struct s_sprite {
 	int				num;
 }	t_sprite;
 
-
-typedef struct s_map {
+typedef struct s_map
+{
 	int		fd;
 	char	**map;
 	char	**dup;
@@ -144,12 +166,14 @@ typedef struct s_map {
 	char	*floor_texture;
 }	t_map;
 
-typedef struct s_texture {
+typedef struct s_texture
+{
 	char			*path;
 	mlx_texture_t	*png_texture;
 }	t_texture;
 
-typedef struct s_textures {
+typedef struct s_textures
+{
 	t_texture	north;
 	t_texture	south;
 	t_texture	west;
@@ -158,7 +182,8 @@ typedef struct s_textures {
 	t_texture	floor;
 }	t_textures;
 
-typedef struct s_player {
+typedef struct s_player
+{
 	t_vector	pos;
 	t_vector	dir;
 	t_vector	plan;
@@ -166,20 +191,23 @@ typedef struct s_player {
 	float		rot_speed;
 }	t_player;
 
-typedef enum e_door_state {
+typedef enum e_door_state
+{
 	OPEN,
 	CLOSE,
 	OPENING,
 	CLOSING,
 }	t_door_state;
 
-typedef enum e_door_type {
+typedef enum e_door_type
+{
 	SLIDE_UP,
 	HIDDEN,
 	SPRITE,
 }	t_door_type;
 
-typedef struct s_door_ray {
+typedef struct s_door_ray
+{
 	float				prep_dist;
 	int					side;
 	t_vector			ray_dir;
@@ -187,7 +215,8 @@ typedef struct s_door_ray {
 	struct s_door_ray	*next;
 }	t_door_ray;
 
-typedef struct s_doors {
+typedef struct s_doors
+{
 	t_vect_int		pos;
 	t_door_ray		*ray;
 	t_door_type		type;
@@ -202,7 +231,8 @@ typedef struct s_doors {
 	struct s_doors	*next;
 }	t_doors;
 
-typedef struct s_minimap {
+typedef struct s_minimap
+{
 	float			radius;
 	mlx_image_t		*img;
 	int				tile_size;
@@ -211,7 +241,8 @@ typedef struct s_minimap {
 	t_vector		offset;
 }	t_minimap;
 
-typedef struct s_texture_elem {
+typedef struct s_texture_elem
+{
 	int			tex_x;
 	int			d;
 	int			tex_y;
@@ -219,7 +250,8 @@ typedef struct s_texture_elem {
 	t_colors	colors;
 }	t_texture_elem;
 
-typedef struct s_reload {
+typedef struct s_reload
+{
 	char				*path[79];
 	mlx_texture_t		*tex;
 	mlx_texture_t		*frames[79];
@@ -227,47 +259,52 @@ typedef struct s_reload {
 	int					num_of_frames;
 	int					check;
 	int					reload;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_reload;
 
-typedef struct s_weapon {
+typedef struct s_weapon
+{
 	char				*path[79];
 	mlx_texture_t		*tex;
 	mlx_texture_t		*frames[79];
 	int					current_frame;
 	double				frame_timer;
 	int					num_of_frames;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_weapon;
 
-typedef struct s_shot {
+typedef struct s_shot
+{
 	int					check;
 	char				*path[37];
 	mlx_texture_t		*tex;
 	mlx_texture_t		*frames[37];
 	int					current_frame;
 	int					num_of_frames;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_shot;
 
-typedef struct s_hands {
+typedef struct s_hands
+{
 	int					tr;
 	char				*path;
 	mlx_texture_t		*tex;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_hands;
 
-typedef struct s_move {
+typedef struct s_move
+{
 	int					tr;
 	char				*path[21];
 	mlx_texture_t		*tex;
 	mlx_texture_t		*frames[21];
 	int					current_frame;
 	int					num_of_frames;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_move;
 
-typedef struct s_vars {
+typedef struct s_vars
+{
 	double				sprite_x;
 	double				sprite_y;
 	double				inv_matrix;
@@ -280,16 +317,17 @@ typedef struct s_vars {
 	int					sprite_width;
 	int					draw_start_x;
 	int					draw_end_x;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_vars;
 
-typedef struct s_game {
+typedef struct s_game
+{
 	pthread_t			thread;
 	char				*path;
 	mlx_texture_t		*tex;
 	pthread_mutex_t		load_mutex;
 	int					loading_complete;
-	t_texture_elem	elem;
+	t_texture_elem		elem;
 }	t_game;
 
 typedef struct s_tex_door
@@ -338,8 +376,6 @@ typedef struct s_cub
 	int				num;
 	int				animation;
 }	t_cub;
-
-// utils
 
 void			ft_exit(const char *msg, t_cub *cub, int flag);
 void			ft_error(t_cub *cub, int flag);
@@ -407,7 +443,7 @@ void			update_weapon(t_cub *cub, int *x);
 void			*routine(void *arg);
 void			build_doors(t_cub *cub);
 
-int				get_random_value();
+int				get_random_value(void);
 int				get_rgb(t_color *color);
 
 double			*set_val(double x1, double x2, double x3, double x4);
@@ -423,8 +459,10 @@ void			put_move_pixel(t_cub *cub, int x, int y);
 void			draw_crosshair(t_cub *cub);
 
 void			compute_sprite_transform(t_cub *cub, t_sprite *sprite);
-void			clamp_sprite_dimensions(t_cub *cub, t_sprite *sprite, int *stripe);
-void			put_sprite_pixel(t_cub *cub, t_sprite *sprite, int stripe, int y);
+void			clamp_sprite_dimensions(t_cub *cub, t_sprite *sprite,
+					int *stripe);
+void			put_sprite_pixel(t_cub *cub, t_sprite *sprite,
+					int stripe, int y);
 
 void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
 int				is_valid_pixel(t_cub *cub, t_sprite *sprite);
@@ -436,7 +474,7 @@ void			walls_tex(t_cub *cub, int ray);
 void			add_door_ray(t_cub *cub, int ray);
 void			move_dda(t_cub *cub);
 void			calc_sprite(t_cub *cub);
-// parsing
+
 int				check_extension(char *file, char *end);
 void			basic_parse(t_cub *cub, int ac, char **av);
 char			*rm_new_line(t_cub *cub, char *str);
@@ -476,7 +514,6 @@ int				is_valid_helper(t_map *map);
 void			build_check_map(t_map *map);
 char			**dup_map(t_map *map);
 
-// raycast
 void			raycast_calc(t_cub *cub, int ray);
 void			dda_perform(t_cub *cub, int ray);
 void			raycast(t_cub *cub);
@@ -484,15 +521,12 @@ void			cast_ray(t_cub *cub);
 int				get_num(t_doors *door);
 void			reduce_health(t_cub *cub, int num);
 
-// hooks
-
 void			rotate(t_cub *cub, double rot_speed);
 void			handle_mouse(t_cub *cub);
 void			move_player_up_down(t_cub *cub, int dir);
 void			move_left_and_right(t_cub *cub, int dir);
 void			hooks(void *param);
 
-// texture
 mlx_texture_t	*chose_texture(t_cub *cub);
 void			ceil_floor_text(t_cub *cub, int ray, int f);
 void			ceil_texture(t_cub *cub, int ray, int y);
@@ -552,6 +586,6 @@ void			cast_ray_pre(t_cub *cub);
 void			cast_ray_calc(t_cub *cub);
 bool			is_not_sprite(char c);
 void			pre_calc(t_cub *cub, t_door_ray *ray,
-			 t_tex_door *tex, t_doors *door);
+					t_tex_door *tex, t_doors *door);
 
 #endif
