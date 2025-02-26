@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   move_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:31:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/23 23:35:13 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/26 15:30:36 by hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ int	is_valid_move(t_cub *cub, int x, int y)
 	{
 		while (tmp)
 		{
-			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != CLOSE)
+			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != CLOSE
+				&& tmp->state != CLOSING)
 				return (1);
 			tmp = tmp->next;
 		}
