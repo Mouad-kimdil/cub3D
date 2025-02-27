@@ -50,7 +50,7 @@ uint32_t	get_color_fog(uint8_t *pixel, float distance)
 	return (color);
 }
 
-void pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
+void	pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
 {
 	tex->line_height = (int)(HEIGHT / ray->prep_dist);
 	tex->draw_start = HEIGHT / 2 - tex->line_height / 2;
@@ -65,4 +65,3 @@ void pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
 		tex->wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
 	tex->wx -= floor(tex->wx);
 }
-

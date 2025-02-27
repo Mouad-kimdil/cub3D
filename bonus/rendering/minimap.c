@@ -95,7 +95,8 @@ void	draw_minimap(t_cub *cub)
 		/ cub->minimap.tile_size - pos.y;
 	draw_tiles(cub, pos);
 	draw_filled_circle(&cub->minimap, 3, 0x800080FF);
-	mlx_put_pixel(cub->minimap.img, cub->minimap.center.x + cub->player.dir.x * 8,
+	mlx_put_pixel(cub->minimap.img, cub->minimap.center.x
+		+ cub->player.dir.x * 8,
 		cub->minimap.center.y + cub->player.dir.y * 8, 0x800080FF);
 	draw_circle_border(cub, BLACK);
 }

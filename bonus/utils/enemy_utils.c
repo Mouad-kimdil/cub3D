@@ -36,7 +36,7 @@ void	cast_ray(t_cub *cub)
 		{
 			cub->ray.hit = 1;
 			cub->tr = 1;
-		}			
+		}
 	}
 }
 

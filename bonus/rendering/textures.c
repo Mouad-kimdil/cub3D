@@ -113,7 +113,7 @@ void	door_text(t_cub *cub, t_door_ray *ray, t_doors *door)
 	tex_helper(cub, ray, door, &tex);
 }
 
-void door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
+void	door_t(t_cub *cub, t_door_ray *ray, t_doors *door)
 {
 	t_tex_door	tex;
 
