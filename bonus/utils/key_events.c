@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_events.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 01:02:55 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 01:03:00 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/27 16:03:07 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,13 @@ void	cursor_mode(t_cub *cub)
 		if (cub->check == 0)
 		{
 			mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_DISABLED);
+			cub->player.rot_speed = 0.05;
 			cub->check = 1;
 		}
 		else if (cub->check == 1)
 		{
 			mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_NORMAL);
+			cub->player.rot_speed = 0.1;
 			cub->check = 0;
 		}
 	}
