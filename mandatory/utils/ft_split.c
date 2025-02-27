@@ -12,7 +12,6 @@
 
 #include "../../includes/cub3D.h"
 
-
 int	count_words(char const *s)
 {
 	int		count;

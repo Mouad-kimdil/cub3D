@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:04 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/22 00:02:05 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/02/23 01:57:36 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 mlx_texture_t	*chose_texture(t_cub *cub)
 {
-	mlx_texture_t *t;
+	mlx_texture_t	*t;
 
 	t = NULL;
 	if (cub->raycast.side == HIT_VER)
@@ -34,6 +34,18 @@ mlx_texture_t	*chose_texture(t_cub *cub)
 	return (t);
 }
 
+void	init_minimap(t_cub *cub)
+{
+	cub->minimap.img = mlx_new_image(cub->mlx, 200, 200);
+	if (!cub->minimap.img)
+		ft_error(cub, 1);
+	cub->minimap.radius = cub->minimap.img->width / 2.0;
+	cub->minimap.tile_size = 8;
+	cub->minimap.radar_radius = cub->minimap.radius / cub->minimap.tile_size;
+	cub->minimap.center.x = cub->minimap.img->width / 2.0;
+	cub->minimap.center.y = cub->minimap.img->height / 2.0;
+}
+
 int	main(int ac, char **av)
 {
 	t_cub	cub;
@@ -49,14 +61,12 @@ int	main(int ac, char **av)
 	if (!cub.mlx)
 		ft_error(&cub, 1);
 	cub.map.height = arr_len(cub.map.dup);
-	cub.minimap = mlx_new_image(cub.mlx, 200, 200);
-	if (!cub.minimap)
-		ft_error(&cub, 1);
+	init_minimap(&cub);
 	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
 	if (!cub.img)
 		ft_error(&cub, 1);
 	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
-	mlx_image_to_window(cub.mlx, cub.minimap, 5, 5);
+	mlx_image_to_window(cub.mlx, cub.minimap.img, 5, 5);
 	mlx_loop_hook(cub.mlx, hooks, &cub);
 	mlx_loop(cub.mlx);
 	cleanup(&cub);
