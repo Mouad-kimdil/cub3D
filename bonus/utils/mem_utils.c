@@ -5,53 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/31 10:42:21 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/31 20:40:08 by mkimdil          ###   ########.fr       */
+/*   Created: 2025/02/22 00:03:08 by mkimdil           #+#    #+#             */
+/*   Updated: 2025/02/22 00:03:10 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3D_bonus.h"
 
-void	arr_free(char **str)
-{
-	int i = 0;
-	if (str)
-	{
-		while (str[i])
-		{
-			free(str[i]);
-			i++;
-		}
-		free(str);
-	}
-}
-
-void	clean_directions(t_cub *cub)
-{
-	free(cub->direction.dir);
-	free(cub->direction.dir_x);
-	free(cub->direction.dir_y);
-	free(cub->direction.plane_x);
-	free(cub->direction.plane_y);
-}
-
-void	clean_cub(t_cub *cub)
-{
-	if (cub->map.fd >= 0)
-		close(cub->map.fd);
-	free(cub->textures.north.path);
-	free(cub->textures.south.path);
-	free(cub->textures.west.path);
-	free(cub->textures.east.path);
-	free(cub->textures.ceil.path);
-	free(cub->textures.floor.path);
-	arr_free(cub->map.map);
-	arr_free(cub->map.dup);
-	free_line(&cub->map.line);
-	clean_directions(cub);
-}
-
-void	free_line(char  **line)
+void	free_line(char **line)
 {
 	if (line)
 	{
@@ -60,17 +21,50 @@ void	free_line(char  **line)
 	}
 }
 
-void	*ft_memset(void *str, int c, size_t n)
+void	clean_doors(t_cub *cub)
 {
-	unsigned char	*s;
-	size_t			i;
+	t_doors	*tmp;
+
+	if (cub->open_hidden_png)
+		mlx_delete_texture(cub->open_hidden_png);
+	if (cub->close_hidden_png)
+		mlx_delete_texture(cub->close_hidden_png);
+	tmp = cub->doors;
+	while (tmp)
+	{
+		if (tmp->door && tmp->type == SLIDE_UP)
+			mlx_delete_texture(tmp->door);
+		if (tmp->door && tmp->type == SPRITE)
+			mlx_delete_texture(tmp->sprite.text);
+		tmp = tmp->next;
+	}
+}
+
+void	clean_path(t_cub *cub)
+{
+	int	i;
 
 	i = 0;
-	s = (unsigned char *)str;
-	while (i < n)
+	while (cub->sprite_path[i])
 	{
-		s[i] = (unsigned char)c; 
+		ft_free((void **)&cub->sprite_path[i]);
 		i++;
 	}
-	return (str);
+}
+
+void	clean_cub(t_cub *cub)
+{
+	if (cub->map.fd >= 0)
+		close(cub->map.fd);
+	string_free(cub->map.map);
+	string_free(cub->map.dup);
+	free_line(&cub->map.line);
+	clean_directions(cub);
+	clean_texture(cub);
+	clean_doors(cub);
+	clean_shot(cub);
+	rays_clear(cub->doors);
+	doors_clear(cub->doors);
+	clean_sprites(cub);
+	clean_path(cub);
 }

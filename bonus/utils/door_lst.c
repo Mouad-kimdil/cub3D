@@ -6,139 +6,64 @@
 /*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 16:43:43 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/01/25 16:31:11 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/02/24 00:35:40 by hel-asli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "../../includes/cub3D_bonus.h"
+#include "../../includes/cub3D_bonus.h"
 
-size_t lst_size(t_doors *door)
+t_doors	*lst_add_door(t_doors **door, t_doors *new)
 {
-   size_t i = 0;
+	t_doors	*tmp;
 
-    t_doors *tmp;
-    if (!door)
-        return (0);
-    tmp = door;
-   while (tmp)
-   {
-    i++;
-    tmp = tmp->next;
-   } 
-   return (i);
+	if (!door || !new)
+		return (NULL);
+	if (!*door)
+	{
+		*door = new;
+		return (*door);
+	}
+	tmp = *door;
+	while (tmp->next)
+		tmp = tmp->next;
+	tmp->next = new;
+	return (*door);
 }
 
-t_doors *lst_new_door(t_door_ray *ray, int x, int y, t_door_type type)
+void	doors_clear(t_doors *doors)
 {
-    t_doors *new;
+	t_doors	*tmp;
+	t_doors	*curr;
 
-    new = malloc(sizeof(t_doors));
-    if (!new)
-        return (NULL);
-    new->distance = -1;
-    new->f = 0;
-    new->ray =  ray;
-	new->pos.x = x;
-	new->pos.y = y;
-    new->state = CLOSE;
-    new->type = type;
-    new->height = 1.0;
-    new->next = NULL;
-    return (new);
+	curr = doors;
+	while (curr)
+	{
+		tmp = curr;
+		curr = curr->next;
+		ft_free((void **)&tmp);
+	}
 }
 
-t_doors *get_last_door(t_doors *doors)
+void	rays_clear(t_doors *doors)
 {
-    t_doors *tmp;
+	t_doors		*tmp;
+	t_door_ray	*t;
+	t_door_ray	*c;
 
-    tmp = doors;
-    while (tmp && tmp->next)
-    {
-        if (tmp->next->distance < 0)
-            break ;
-        tmp = tmp->next;
-    }
-    return (tmp);
-}
-
-t_door_ray *lst_new_ray(float pre, int side, int ray)
-{
-    t_door_ray *new = malloc(sizeof(t_door_ray));
-    if (!new)
-        return (NULL);
-    new->prep_dist = pre;
-    new->side = side;
-    new->ray = ray;
-    new->next = NULL;
-    return (new);
-}
-
-t_door_ray *lst_add_ray(t_door_ray **rays, t_door_ray *ray)
-{
-
-    t_door_ray *tmp;
-
-    if (!rays || !ray)
-        return (NULL);
-    if (!*rays)
-    {
-        *rays = ray;
-        return (*rays);
-    }
-    tmp = *rays;
-    while (tmp->next)
-    {
-        tmp = tmp->next;
-    } 
-    tmp->next = ray;
-    return (*rays);
-}
-
-t_doors *lst_add_door(t_doors **door, t_doors *new)
-{
-    t_doors *tmp;
-
-    if (!door || !new)
-        return (NULL);
-    if (!*door)
-    {
-        *door = new;
-        return (*door);
-    }
-    tmp = *door;
-    while (tmp->next)
-    {
-        tmp = tmp->next;
-    } 
-    tmp->next = new;
-    return (*door);
-}
-
-
-void doors_clear(t_doors *doors)
-{
-    t_doors *tmp;
-    t_doors *curr;
-
-    curr = doors;
-    while (curr)
-    {
-        tmp = curr;
-        curr = curr->next;
-        free(tmp);
-    }
-}
-
-void rays_clear(t_door_ray *rays)
-{
-    t_door_ray *tmp;
-    t_door_ray *curr;
-
-    curr = rays;
-    while (curr)
-    {
-        tmp = curr;
-        curr = curr->next;
-        free(tmp);
-    }
+	tmp = doors;
+	while (tmp)
+	{
+		t = tmp->ray;
+		while (t)
+		{
+			c = t;
+			t = t->next;
+			ft_free((void **)&c);
+		}
+		tmp->ray = NULL;
+		tmp->distance = -1;
+		tmp->sprite.distance = -1;
+		tmp->f = 0;
+		tmp = tmp->next;
+	}
 }

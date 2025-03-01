@@ -23,7 +23,7 @@ A comprehensive guide for implementing a circular minimap system in video games,
 
 ## Overview
 
-A circular minimap is a crucial UI element in many games that provides players with a contextual view of their surroundings. This implementation guide focuses on creating an efficient, customizable minimap system that can be adapted for various game genres.
+A circular minimap is a crucial UI elem in many games that provides players with a contextual view of their surroundings. This implementation guide focuses on creating an efficient, customizable minimap system that can be adapted for various game genres.
 
 ## Features
 
