@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/26 23:15:36 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 21:02:56 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:41:16 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ double	*set_val(double x1, double x2, double x3, double x4)
 	double	*arr;
 
 	arr = malloc(sizeof(double) * 4);
+	if (!arr)
+		return (NULL);
 	arr[0] = x1;
 	arr[1] = x2;
 	arr[2] = x3;
@@ -31,6 +33,9 @@ void	set_direction(t_cub *cub)
 	cub->direction.dir_y = set_val(-1, 1, 0, 0);
 	cub->direction.plane_x = set_val(0.70, -0.70, 0, 0);
 	cub->direction.plane_y = set_val(0, 0, 0.70, -0.70);
+	if (!cub->direction.dir || !cub->direction.dir_x || !cub->direction.dir_y
+		|| !cub->direction.plane_x || !cub->direction.plane_y)
+		ft_exit(MALLOC_FAILURE, cub, 1);
 }
 
 void	set_player_dir(t_cub *cub, char dir, int x, int y)
@@ -94,6 +99,9 @@ int	main(int ac, char **av)
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
+	mlx_get_monitor_size(0, &cub.wd, &cub.ht);
+	if (WIDTH > cub.wd || HEIGHT > cub.ht)
+		ft_exit("Error: size of the window is too large", &cub, 1);
 	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
 	if (!cub.img)
 		ft_error(&cub, 1);

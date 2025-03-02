@@ -1,18 +1,18 @@
-NO assets/textures/castle.png
-WE assets/textures/castle.png
-EA assets/textures/brick-wall-normal.png
-SO assets/textures/brick-wall-normal.png
+NO assets/textures/texture/castle.png
+WE assets/textures/texture/castle.png
+EA assets/textures/texture/brick-wall-normal.png
+SO assets/textures/texture/brick-wall-normal.png
 
-F assets/textures/natural-stone.png
-C assets/textures/pixil-frame-0.png
+F assets/textures/texture/natural-stone.png
+C assets/textures/texture/pixil-frame-0.png
 
                        111111111111
                         10000000001
                         10000000001
                          100000001
-1111111111111111111111111111000001
-1FFFFFFFF00W0H000P0000000000000001
-100111111110111111111111110000001
+1111111111111111111111111111110001111111
+1FFFFFFFF000EP0H0H0H0H0H0H0H0P00000000001
+1001111111101111111111111101110011111111
 10F001    110000000000000001111111
 11P11    111111111111111101                           111111
 100011111110000000000000001                          10000001

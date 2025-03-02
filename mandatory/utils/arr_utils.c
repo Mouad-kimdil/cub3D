@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arr_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/24 20:18:12 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 20:53:55 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:20:10 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,12 @@ char	**add_arr(char **arr, char *str)
 		return (NULL);
 	while (arr && arr[i])
 	{
-		new_arr[i] = strdup(arr[i]);
+		new_arr[i] = ft_strdup(arr[i]);
 		i++;
 	}
 	arr_free(arr);
 	if (str)
-		new_arr[i++] = strdup(str);
+		new_arr[i++] = ft_strdup(str);
 	new_arr[i] = NULL;
 	return (new_arr);
 }

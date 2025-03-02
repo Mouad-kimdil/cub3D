@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 10:57:47 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/25 11:03:38 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:47:04 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@
 			Map must contain Textures and Colors First than map\n"
 
 # define WIDTH 1200
-# define HEIGHT 920
+# define HEIGHT 900
 
 # define HIT_HOR 1
 # define HIT_VER 0
@@ -353,6 +353,8 @@ typedef struct s_cub
 	t_minimap		minimap;
 	t_map			map;
 	t_doors			*doors;
+	int32_t			wd;
+	int32_t			ht;
 	char			*doors_path[6];
 	char			*sprite_path[14];
 	char			*hidden_door_path[3];

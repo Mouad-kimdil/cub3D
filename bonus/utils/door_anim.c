@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   door_anim.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 15:27:41 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 22:20:39 by hamza            ###   ########.fr       */
+/*   Updated: 2025/03/02 00:59:56 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,8 @@ t_doors	*target_door(t_doors *doors)
 	t_doors	*min;
 
 	min = doors;
+	if (!doors)
+		return (NULL);
 	if (!min->next)
 		return (min);
 	tmp = min->next;

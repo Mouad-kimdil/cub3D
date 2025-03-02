@@ -6,7 +6,7 @@
 /*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 00:43:16 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/22 00:26:20 by mkimdil          ###   ########.fr       */
+/*   Updated: 2025/03/02 00:39:53 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ int	check_extension(char *file, char *end)
 
 void	basic_parse(t_cub *cub, int ac, char **av)
 {
+	if (WIDTH < 0 || HEIGHT < 0)
+		err_exit("Error: size of the window must be positive");
 	if (ac != 2)
 		err_exit(MSG_ERR);
 	if (check_extension(av[1], ".cub"))

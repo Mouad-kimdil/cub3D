@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:02:04 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/23 01:57:36 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:36:17 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,9 @@ int	main(int ac, char **av)
 	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!cub.mlx)
 		ft_error(&cub, 1);
+	mlx_get_monitor_size(0, &cub.wd, &cub.ht);
+	if (WIDTH > cub.wd || HEIGHT > cub.ht)
+		ft_exit("Error: size of the window is too large", &cub, 1);
 	cub.map.height = arr_len(cub.map.dup);
 	init_minimap(&cub);
 	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);

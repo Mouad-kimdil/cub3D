@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 11:12:11 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/25 11:12:30 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:45:03 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,6 +128,8 @@ typedef struct s_cub
 	mlx_t		*mlx;
 	mlx_image_t	*img;
 	t_textures	textures;
+	int32_t		wd;
+	int32_t		ht;
 	t_map		map;
 	t_player	player;
 	t_raycast	raycast;

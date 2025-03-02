@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   initialize_sprites.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 00:03:31 by mkimdil           #+#    #+#             */
-/*   Updated: 2025/02/23 23:39:03 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 01:18:40 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,14 +65,14 @@ void	initialize_move_sprites(t_cub *cub)
 
 void	set_doors_path(t_cub *cub)
 {
-	cub->hidden_door_path[0] = "assets/textures/castle.png";
+	cub->hidden_door_path[0] = "assets/textures/texture/castle.png";
 	cub->hidden_door_path[1] = "assets/doors/hidden_door.png";
 	cub->hidden_door_path[2] = NULL;
 	cub->doors_path[0] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[1] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[2] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[3] = "assets/doors/babnaslghiwan.png";
-	cub->doors_path[4] = "assets/doors/babnaslghiwan.png";
+	cub->doors_path[1] = "assets/doors/bigdoor2.png";
+	cub->doors_path[2] = "assets/doors/bigdoor4.png";
+	cub->doors_path[3] = "assets/doors/bigdoor4.png";
+	cub->doors_path[4] = "assets/doors/bigdoor3.png";
 	cub->doors_path[5] = NULL;
 	generate_sprite_paths(cub, "assets/textures/enemies/enemie_", 13);
 	cub->close_hidden_png = mlx_load_png(cub->hidden_door_path[0]);

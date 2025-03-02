@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hel-asli <hel-asli@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mkimdil <mkimdil@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 05:02:20 by hel-asli          #+#    #+#             */
-/*   Updated: 2025/02/24 20:20:16 by hel-asli         ###   ########.fr       */
+/*   Updated: 2025/03/02 00:13:32 by mkimdil          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ char	**dup_map(t_map *map)
 		return (NULL);
 	while (map->map[i])
 	{
-		dup_map[i] = strdup(map->map[i]);
+		dup_map[i] = ft_strdup(map->map[i]);
 		if (!dup_map[i])
 			return (NULL);
 		i++;
