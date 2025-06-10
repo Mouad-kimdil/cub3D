@@ -12,6 +12,7 @@ A 3D game engine built using raycasting techniques, inspired by classic games li
   - [Billboarding](#billboarding)
   - [Shadow Eye](#shadow-eye)
   - [Texture Handling](#texture-handling)
+  - [Circular Minimap](#circular-minimap)
 - [Installation & Usage](#installation--usage)
 - [Resources](#resources)
 - [Contributors](#contributors)
@@ -245,6 +246,119 @@ void floor_texture(t_cub *cub, int ray, int y)
         // Draw pixel
         uint8_t *pixel = &tex->pixels[(tex_cord.y * tex->width + tex_cord.x) * 4];
         mlx_put_pixel(cub->img, ray, y, get_color_fog(pixel, dt));
+        y++;
+    }
+}
+```
+
+### Circular Minimap
+
+The game features a circular minimap that provides players with a top-down view of their surroundings. The minimap is implemented with the following features:
+
+- Real-time updates based on player position
+- Circular mask for aesthetic appeal and focused visibility
+- Color-coded elements (walls, doors, enemies)
+- Player position and direction indicator
+
+#### Implementation
+
+The minimap is rendered using the following steps:
+
+1. **Drawing the Background**: A circular background is drawn with a semi-transparent color.
+
+```c
+void draw_filled_circle(t_minimap *minimap, float radius, uint32_t color)
+{
+    int y = -radius;
+    while (y <= radius)
+    {
+        int x = -radius;
+        while (x <= radius)
+        {
+            if (x * x + y * y <= radius * radius)
+            {
+                t_vect_int c;
+                c.x = minimap->center.x + x;
+                c.y = minimap->center.y + y;
+                if (c.x >= 0 && c.x < (int)minimap->img->width
+                    && c.y >= 0 && c.y < (int)minimap->img->height)
+                    mlx_put_pixel(minimap->img, c.x, c.y, color);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+```
+
+2. **Calculating Visible Area**: The minimap shows a portion of the map centered around the player.
+
+```c
+void draw_minimap(t_cub *cub)
+{
+    t_vector pos;
+    
+    pos.x = cub->player.pos.x;
+    pos.y = cub->player.pos.y;
+    draw_filled_circle(&cub->minimap, cub->minimap.radius, 0x222222B4);
+    cub->minimap.offset.x = cub->minimap.center.x / cub->minimap.tile_size - pos.x;
+    cub->minimap.offset.y = cub->minimap.center.y / cub->minimap.tile_size - pos.y;
+    draw_tiles(cub, pos);
+    // Draw player and direction indicator
+    draw_filled_circle(&cub->minimap, 3, 0x800080FF);
+    mlx_put_pixel(cub->minimap.img, cub->minimap.center.x + cub->player.dir.x * 8,
+        cub->minimap.center.y + cub->player.dir.y * 8, 0x800080FF);
+    draw_circle_border(cub, BLACK);
+}
+```
+
+3. **Drawing Map Elements**: Different map elements are drawn with distinct colors.
+
+```c
+void tile_helper(t_cub *cub, int x, int y)
+{
+    uint32_t color = 0x000000;
+    
+    if (cub->map.map[y][x] == '1')
+        color = BLUE;
+    else if (cub->map.map[y][x] == '0')
+        color = WHITE;
+    else if (cub->map.map[y][x] == 'P' || cub->map.map[y][x] == 'H')
+        color = BROWN;
+    else if (cub->map.map[y][x] == 'F')
+        color = GREEN;
+    
+    if (color != 0x000000)
+    {
+        draw_tile(cub, x + cub->minimap.offset.x, y + cub->minimap.offset.y, color);
+    }
+}
+```
+
+4. **Circular Border**: A border is drawn around the minimap for visual clarity.
+
+```c
+void draw_circle_border(t_cub *cub, uint32_t color)
+{
+    int y = -cub->minimap.radius;
+    while (y <= cub->minimap.radius)
+    {
+        int x = -cub->minimap.radius;
+        while (x <= cub->minimap.radius)
+        {
+            float d = x * x + y * y;
+            if (d <= cub->minimap.radius * cub->minimap.radius
+                && d >= (cub->minimap.radius - 2) * (cub->minimap.radius - 2))
+            {
+                t_vect_int c;
+                c.x = cub->minimap.center.x + x;
+                c.y = cub->minimap.center.y + y;
+                if (c.x >= 0 && c.x < (int)cub->minimap.img->width
+                    && c.y >= 0 && c.y < (int)cub->minimap.img->height)
+                    mlx_put_pixel(cub->minimap.img, c.x, c.y, color);
+            }
+            x++;
+        }
         y++;
     }
 }
