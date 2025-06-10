@@ -370,7 +370,7 @@ void draw_circle_border(t_cub *cub, uint32_t color)
 1. Clone the repository:
   - using https URL
     ```
-   git clone https://github.com/Mouad-kimdil/cub3D.git
+    git clone https://github.com/Mouad-kimdil/cub3D.git
     ```
   - or using SSH
     ```
