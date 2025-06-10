@@ -1,250 +1,290 @@
-# Circular Minimap Implementation Guide
+# cub3D - 3D Game Engine
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-
-A comprehensive guide for implementing a circular minimap system in video games, providing real-time navigation and spatial awareness for players.
+A 3D game engine built using raycasting techniques, inspired by classic games like Wolfenstein 3D.
 
 ## Table of Contents
-
 - [Overview](#overview)
 - [Features](#features)
-- [Implementation](#implementation)
-  - [Prerequisites](#prerequisites)
-  - [Core Components](#core-components)
-  - [Technical Details](#technical-details)
-  - [Algorithm Steps](#algorithm-steps)
-  - [Performance Considerations](#performance-considerations)
-- [Advanced Features](#advanced-features)
-- [Code Examples](#code-examples)
-- [Troubleshooting](#troubleshooting)
+- [MLX42 Library](#mlx42-library)
+- [Map Parsing](#map-parsing)
+- [How Raycasting Works](#how-raycasting-works)
+- [Technical Concepts](#technical-concepts)
+  - [Billboarding](#billboarding)
+  - [Shadow Eye](#shadow-eye)
+  - [Texture Handling](#texture-handling)
+- [Installation & Usage](#installation--usage)
 - [Resources](#resources)
-- [Contributing](#contributing)
+- [Contributors](#contributors)
 
 ## Overview
 
-A circular minimap is a crucial UI elem in many games that provides players with a contextual view of their surroundings. This implementation guide focuses on creating an efficient, customizable minimap system that can be adapted for various game genres.
+cub3D is a first-person 3D game engine built using raycasting techniques. The project renders a 3D-like environment from a 2D map, featuring textured walls, sprites, doors, and weapons. The engine supports player movement, collision detection, and interactive elements.
 
 ## Features
 
-- Real-time map updates based on player position
-- Circular mask for aesthetic appeal and focused visibility
-- Configurable zoom levels and scale factors
-- Support for multiple entity types (walls, items, NPCs)
-- Optimized rendering for performance
-- Customizable color schemes and indicators
+- First-person perspective rendering using raycasting
+- Textured walls, floors, and ceilings
+- Sprite rendering for enemies and objects
+- Door animations (sliding, hidden doors)
+- Weapon system with animations (pistol, knife)
+- Minimap for navigation
+- Loading screen
+- Collision detection
+- Map parsing from configuration files
 
-## Implementation
+## MLX42 Library
 
-### Prerequisites
+The project uses the MLX42 library, a minimalist graphics library designed for rendering in C. MLX42 provides functions for:
 
-- Basic understanding of:
-  - 2D array manipulation
-  - Coordinate systems and transformations
-  - Basic trigonometry
-  - Image processing fundamentals
-  - Game loop implementation
+- Creating windows and images
+- Handling input events (keyboard, mouse)
+- Loading and manipulating textures
+- Drawing pixels and shapes
 
-### Core Components
+Key MLX42 functions used in the project:
 
-#### 1. Data Structures
+- `mlx_init()`: Initialize the library and create a window
+- `mlx_texture_to_image()`: Convert textures to images for rendering
+- `mlx_put_pixel()`: Draw individual pixels to an image
+- `mlx_loop_hook()`: Set up a function to be called each frame
+- `mlx_key_hook()`: Register keyboard event handlers
 
-```pseudocode
-struct GameMap {
-    int width
-    int height
-    int[][] tiles    // 2D array representing the game world
-    float scale      // Conversion factor between world and minimap coordinates
-}
+## Map Parsing
 
-struct Player {
-    float x, y       // World coordinates
-    float rotation   // Current facing direction
-}
+The game reads map configurations from `.cub` files, which define:
 
-struct Minimap {
-    int radius       // Radius in pixels
-    int resolution   // Pixels per world unit
-    Image buffer     // Render buffer
-    Vector2 position // Screen position
+- Wall textures (north, south, east, west)
+- Floor and ceiling textures
+- The 2D map layout using characters:
+  - `1`: Wall
+  - `0`: Empty space
+  - `N/S/E/W`: Player starting position and direction
+  - `P`: Door
+  - `H`: Hidden door
+  - `F`: Enemy/sprite
+
+The parsing process involves:
+
+1. Reading the file line by line
+2. Extracting texture paths and validating them
+3. Building the 2D map array
+4. Validating the map (checking for enclosed spaces, valid characters)
+5. Using flood fill algorithm to ensure the map is properly enclosed
+
+```c
+void parse_map_content(t_cub *cub)
+{
+    if (check_texture(&cub->map))
+        ft_exit("Error -Texture", cub, 1);
+    if (check_map(&cub->map))
+        ft_exit("Error :InValid map\n", cub, 1);
+    build_check_map(&cub->map);
+    if (is_valid_map(&cub->map))
+        ft_exit("Error :\n InValid map\n", cub, 1);
 }
 ```
 
-#### 2. Configuration Parameters
+## How Raycasting Works
 
-```pseudocode
-const MINIMAP_CONFIG = {
-    RADIUS: 50,          // Pixels
-    SCALE_FACTOR: 2.0,   // World units per pixel
-    UPDATE_RATE: 60,     // Updates per second
-    COLORS: {
-        WALL: "#FFFFFF",
-        SPACE: "#000000",
-        PLAYER: "#FF0000",
-        BOUNDARY: "#333333"
+Raycasting is a rendering technique that creates a 3D-like perspective from a 2D map. Unlike true 3D rendering, raycasting is computationally efficient while still providing an immersive experience.
+
+### Basic Raycasting Algorithm
+
+1. **Ray Casting**: For each vertical column of the screen, a ray is cast from the player's position in the direction they're facing, plus an offset based on the column's position relative to the center of the screen.
+
+```c
+cub->raycast.camera_x = 2 * ray / (double)WIDTH - 1;
+cub->raycast.ray_dir.x = cub->player.dir.x + cub->player.plan.x * cub->raycast.camera_x;
+cub->raycast.ray_dir.y = cub->player.dir.y + cub->player.plan.y * cub->raycast.camera_x;
+```
+
+2. **DDA (Digital Differential Analysis)**: The DDA algorithm is used to efficiently determine where the ray intersects with walls in the 2D grid.
+
+```c
+void dda_perform(t_cub *cub, int ray)
+{
+    while (!cub->raycast.hit)
+    {
+        move_dda(cub);
+        if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == '1')
+            cub->raycast.hit = 1;
+        // Additional checks for doors and sprites
+    }
+    // Calculate perpendicular wall distance to avoid fisheye effect
+    if (cub->raycast.side == HIT_VER)
+        cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x - cub->player.pos.x + 
+            (1 - cub->raycast.step.x) / 2.0) / cub->raycast.ray_dir.x;
+    else
+        cub->raycast.perp_wall_dist = (cub->raycast.map_pos.y - cub->player.pos.y + 
+            (1 - cub->raycast.step.y) / 2.0) / cub->raycast.ray_dir.y;
+}
+```
+
+3. **Wall Height Calculation**: The distance to the wall is used to calculate how tall the wall should appear on screen.
+
+```c
+cub->raycast.line_height = (int)(HEIGHT / cub->raycast.perp_wall_dist);
+cub->raycast.draw_start = HEIGHT / 2 - cub->raycast.line_height / 2;
+cub->raycast.draw_end = cub->raycast.draw_start + cub->raycast.line_height;
+```
+
+4. **Texture Mapping**: The appropriate texture is selected and mapped onto the wall based on which side was hit and the exact position of the hit.
+
+```c
+cub->raycast.wall_x = cub->player.pos.y + (cub->raycast.perp_wall_dist * cub->raycast.ray_dir.y);
+cub->raycast.wall_x -= floor(cub->raycast.wall_x);
+cub->raycast.tx = (cub->raycast.wall_x * cub->raycast.texture->width);
+```
+
+5. **Z-Buffer**: A z-buffer is maintained to track the distance to walls for each column, which is later used for sprite rendering.
+
+```c
+cub->raycast.zbuffer[ray] = cub->raycast.perp_wall_dist;
+```
+
+## Technical Concepts
+
+### Billboarding
+
+Billboarding is a technique used to render 2D sprites in a 3D environment, ensuring they always face the camera. In cub3D, this is used for enemies and objects.
+
+The implementation involves:
+
+1. Calculating the sprite's position relative to the player
+2. Transforming the sprite's coordinates to camera space
+3. Determining the sprite's screen position and dimensions
+4. Drawing the sprite with proper depth sorting
+
+```c
+void compute_sprite_transform(t_cub *cub, t_sprite *sprite)
+{
+    // Calculate sprite position relative to player
+    cub->vars.sprite_x = sprite->x - cub->player.pos.x;
+    cub->vars.sprite_y = sprite->y - cub->player.pos.y;
+    
+    // Matrix inversion for camera space transformation
+    cub->vars.inv_matrix = 1.0 / ((cub->player.plan.x * cub->player.dir.y) - 
+                                  (cub->player.dir.x * cub->player.plan.y));
+    
+    // Transform sprite coordinates to camera space
+    cub->vars.transform_x = cub->vars.inv_matrix * (cub->player.dir.y * cub->vars.sprite_x - 
+                                                   cub->player.dir.x * cub->vars.sprite_y);
+    cub->vars.transform_y = cub->vars.inv_matrix * (-cub->player.plan.y * cub->vars.sprite_x + 
+                                                   cub->player.plan.x * cub->vars.sprite_y);
+    
+    // Calculate sprite's screen position
+    cub->vars.sprite_screen_x = (int)(WIDTH / 2) * (1 + cub->vars.transform_x / cub->vars.transform_y);
+}
+```
+
+### Shadow Eye
+
+Shadow Eye (or distance fog) is a technique that simulates atmospheric perspective by darkening objects based on their distance from the player. This enhances depth perception and creates a more realistic environment.
+
+```c
+uint32_t get_color_fog(uint8_t *pixel, double distance)
+{
+    // Adjust color components based on distance
+    // The further away, the darker the color
+    t_colors colors;
+    
+    colors.red = pixel[0] / (1 + distance * distance * 0.0001);
+    colors.green = pixel[1] / (1 + distance * distance * 0.0001);
+    colors.blue = pixel[2] / (1 + distance * distance * 0.0001);
+    colors.alpha = pixel[3];
+    
+    return (colors.red << 24 | colors.green << 16 | colors.blue << 8 | colors.alpha);
+}
+```
+
+### Texture Handling
+
+The engine supports textured walls, floors, and ceilings. Textures are loaded from PNG files and mapped onto surfaces based on the ray intersection point.
+
+For walls:
+```c
+void walls_tex(t_cub *cub, int ray)
+{
+    int y = cub->raycast.draw_start;
+    while (y < cub->raycast.draw_end)
+    {
+        // Calculate texture Y coordinate
+        long tex_y = fmodf(cub->raycast.tex_pos, cub->raycast.texture->height);
+        cub->raycast.tex_pos += cub->raycast.offset;
+        
+        // Get pixel from texture
+        uint8_t *pixel = &cub->raycast.texture->pixels[(tex_y * cub->raycast.texture->width + 
+                                                      cub->raycast.tx) * 4];
+        
+        // Apply fog effect and draw pixel
+        uint32_t color = get_color_fog(pixel, cub->raycast.perp_wall_dist);
+        mlx_put_pixel(cub->img, ray, y, color);
+        y++;
     }
 }
 ```
 
-### Technical Details
+For floors and ceilings, a technique called "ray casting" is used to map textures onto horizontal surfaces:
 
-#### Coordinate Mapping Formula
-
-The transformation between world coordinates and minimap pixels uses the following equations:
-
+```c
+void floor_texture(t_cub *cub, int ray, int y)
+{
+    while (y < HEIGHT - 1)
+    {
+        // Calculate ray position and direction
+        float dt = HEIGHT / (2.0 * y - HEIGHT);
+        t_vector fc_cord;
+        fc_cord.x = cub->player.pos.x + dt * cub->raycast.ray_dir.x;
+        fc_cord.y = cub->player.pos.y + dt * cub->raycast.ray_dir.y;
+        
+        // Sample texture at the calculated position
+        t_vect_int tex_cord;
+        tex_cord.x = (int)(fc_cord.x * tex->width) % tex->width;
+        tex_cord.y = (int)(fc_cord.y * tex->height) % tex->height;
+        
+        // Draw pixel
+        uint8_t *pixel = &tex->pixels[(tex_cord.y * tex->width + tex_cord.x) * 4];
+        mlx_put_pixel(cub->img, ray, y, get_color_fog(pixel, dt));
+        y++;
+    }
+}
 ```
-minimap_x = radius + (world_x - player_x) * scale_factor
-minimap_y = radius + (world_y - player_y) * scale_factor
 
-world_x = player_x + (minimap_x - radius) / scale_factor
-world_y = player_y + (minimap_y - radius) / scale_factor
-```
+## Installation & Usage
 
-#### Circular Boundary Check
-
-```pseudocode
-function isInsideCircle(x, y, radius):
-    dx = x - radius
-    dy = y - radius
-    return (dx * dx + dy * dy) <= (radius * radius)
-```
-
-### Algorithm Steps
-
-1. **Initialization**
-   ```pseudocode
-   function initMinimap():
-       minimap = createImage(radius * 2, radius * 2)
-       setTransparentBackground(minimap)
-       initializeBuffers()
+1. Clone the repository:
+   ```
+   git clone <repository-url>
    ```
 
-2. **Update Loop**
-   ```pseudocode
-   function updateMinimap():
-       clearBuffer()
-       for each pixel (x, y) in minimap:
-           if isInsideCircle(x, y, radius):
-               worldPos = mapToWorldCoordinates(x, y)
-               if isInMapBounds(worldPos):
-                   drawMapTile(x, y, getTileAt(worldPos))
-       drawPlayer()
-       drawBoundary()
+2. Compile the project:
+   ```
+   make
    ```
 
-3. **Rendering**
-   ```pseudocode
-   function renderMinimap():
-       applyCircularMask()
-       drawToScreen(position.x, position.y)
+3. Run the game with a map file:
+   ```
+   ./cub3D assets/bonus_map/map.cub
    ```
 
-### Performance Considerations
+### Controls
 
-1. **Optimization Techniques**
-   - Pre-calculate circular boundary mask
-   - Use dirty rectangles for partial updates
-   - Implement view frustum culling
-   - Cache frequently accessed tiles
-   - Use spatial partitioning for large maps
-
-2. **Memory Management**
-   - Implement tile pooling
-   - Use efficient data structures for sparse maps
-   - Implement proper buffer management
-
-## Advanced Features
-
-### 1. Fog of War
-```pseudocode
-function implementFogOfWar():
-    create fogBuffer(size)
-    for each explored tile:
-        updateFogBuffer(tile.position)
-```
-
-### 2. Dynamic Zoom
-```pseudocode
-function setZoomLevel(level):
-    scale_factor = base_scale * level
-    updateMinimapView()
-```
-
-### 3. Custom Indicators
-- Quest markers
-- Point of interest markers
-- Team member positions
-- Enemy indicators
-
-## Code Examples
-
-### Basic Implementation
-
-```javascript
-class CircularMinimap {
-    constructor(radius, scaleFactor) {
-        this.radius = radius;
-        this.scaleFactor = scaleFactor;
-        this.buffer = createBuffer(radius * 2, radius * 2);
-    }
-
-    update(playerPos, gameMap) {
-        this.clear();
-        this.drawTiles(playerPos, gameMap);
-        this.drawPlayer();
-    }
-
-    drawTiles(playerPos, gameMap) {
-        // Implementation details...
-    }
-}
-```
-
-## Troubleshooting
-
-Common issues and solutions:
-
-1. **Flickering Display**
-   - Implement double buffering
-   - Synchronize updates with game loop
-   - Check for race conditions
-
-2. **Performance Issues**
-   - Reduce update frequency
-   - Optimize boundary checks
-   - Implement spatial partitioning
-
-3. **Rendering Artifacts**
-   - Verify coordinate transformations
-   - Check boundary conditions
-   - Validate mask application
+- `W/A/S/D`: Move forward/left/backward/right
+- Arrow keys: Rotate camera
+- Mouse movement: Rotate camera
+- Left mouse button: Shoot
+- `E`: Interact with doors
+- `1/2`: Switch weapons
+- `R`: Reload weapon
 
 ## Resources
 
-### Mathematical Concepts
-- [Coordinate Systems and Transformations](https://mathworld.wolfram.com/CoordinateSystem.html)
-- [Vector Mathematics for Games](https://www.gamedev.net/tutorials/_/technical/math-and-physics/vector-mathematics-for-games-r3167/)
-- [Circular Collision Detection](https://www.jeffreythompson.org/collision-detection/circle-circle.php)
+The development of this project was informed by the following resources:
 
-### Game Development
-- [Game Programming Patterns](https://gameprogrammingpatterns.com/)
-- [Minimap Design Patterns](https://www.gamedeveloper.com/design/mini-map-design-patterns)
-- [Optimizing 2D Game Rendering](https://www.html5gamedevs.com/topic/33387-how-to-optimize-2d-rendering/)
+- [Lodev's Raycasting Tutorial](https://lodev.org/cgtutor/raycasting.html): Comprehensive guide on raycasting techniques, billboarding, and texture mapping
+- [Math is Fun - Matrix Inverse](https://www.mathsisfun.com/algebra/matrix-inverse.html): Reference for matrix operations used in sprite transformations
 
-### Graphics Programming
-- [HTML5 Canvas Optimization](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)
-- [WebGL Fundamentals](https://webglfundamentals.org/)
-- [Efficient Texture Management](https://learn.unity.com/tutorial/optimizing-graphics-in-unity)
+## Contributors
 
-### Tools and Libraries
-- [Phaser.js](https://phaser.io/) - 2D game framework
-- [PixiJS](https://pixijs.com/) - 2D rendering engine
-- [Tiled Map Editor](https://www.mapeditor.org/) - Level design tool
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+- [hel-asli](https://github.com/hel-asli)
+- [Mouad-kimdil](https://github.com/Mouad-kimdil)

@@ -35,8 +35,8 @@
 # define INVALID_MAP "Error : \
 			Map must contain Textures and Colors First than map\n"
 
-# define WIDTH 1200
-# define HEIGHT 900
+# define WIDTH 800
+# define HEIGHT 500
 
 # define HIT_HOR 1
 # define HIT_VER 0

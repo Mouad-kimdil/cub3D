@@ -37,6 +37,8 @@ void	handle_mouse(t_cub *cub)
 	}
 }
 
+// Input -> Side-Effect == Transformation -> Output
+
 void	hooks(void *param)
 {
 	t_cub	*cub;

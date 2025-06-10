@@ -1,7 +1,7 @@
-NO assets/textures/castle.png
-WE assets/textures/castle.png
-EA assets/textures/brick-wall-normal.png
-SO assets/textures/brick-wall-normal.png
+NO assets/textures/texture/castle.png
+WE assets/textures/texture/castle.png
+EA assets/textures/texture/brick-wall-normal.png
+SO assets/textures/texture/brick-wall-normal.png
 
 F 255,255,255
 C 255,255,255

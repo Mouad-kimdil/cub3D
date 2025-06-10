@@ -29,6 +29,7 @@ int	is_player(char c)
 
 int	is_valid_map(t_map *map)
 {
+	// Always return values instead of in memory mutation.
 	normalise_map(map);
 	if (is_valid_helper(map))
 		return (1);

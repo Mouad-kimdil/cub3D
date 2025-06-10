@@ -52,11 +52,16 @@ ifeq ($(OS), Linux)
 	endif
 	ifeq ($(USER), mkimdil)
 		LINK = -lglfw -ldl -pthread -lm -L/goinfre/$(USER)/lib
-	else
-		LINK = -IMLX42/include -ldl -lglfw -pthread -lm
+	endif
+	ifeq ($(USER), cryp70n-13)
+		LINK = -lglfw -ldl -pthread -lm -L/usr/local/opt/glfw/lib
 	endif
 else
-	LINK = -lglfw -ldl -L/Users/$(USER)/.brew/opt/glfw/lib
+	ifeq ($(USER), cryp70n-13)
+		LINK = -lglfw -ldl -pthread -lm -L$(shell brew --prefix glfw)/lib
+	else
+		LINK = -lglfw -ldl -L$(HOME)/.brew/opt/glfw/lib
+	endif
 endif
 
 

@@ -39,8 +39,8 @@
 
 # define HIT_VER 0
 # define HIT_HOR 1
-# define WIDTH 1200
-# define HEIGHT 920
+# define WIDTH 800
+# define HEIGHT 500
 
 typedef struct s_color
 {
