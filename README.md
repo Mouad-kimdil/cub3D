@@ -15,6 +15,7 @@ A 3D game engine built using raycasting techniques, inspired by classic games li
   - [Circular Minimap](#circular-minimap)
 - [Installation & Usage](#installation--usage)
 - [Resources](#resources)
+- [Contributions](#contributing)
 - [Contributors](#contributors)
 
 ## Overview
@@ -398,6 +399,10 @@ The development of this project was informed by the following resources:
 
 - [Lodev's Raycasting Tutorial](https://lodev.org/cgtutor/raycasting.html): Comprehensive guide on raycasting techniques, billboarding, and texture mapping
 - [Math is Fun - Matrix Inverse](https://www.mathsisfun.com/algebra/matrix-inverse.html): Reference for matrix operations used in sprite transformations
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
 
 ## Contributors
 
