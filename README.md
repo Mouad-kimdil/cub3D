@@ -387,8 +387,9 @@ void draw_circle_border(t_cub *cub, uint32_t color)
 - Arrow keys: Rotate camera
 - Mouse movement: Rotate camera
 - Left mouse button: Shoot
-- `E`: Interact with doors
+- `O/C`: Interact with doors
 - `1/2`: Switch weapons
+- `Y`: Interact with weapons
 - `R`: Reload weapon
 
 ## Resources
