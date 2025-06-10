@@ -378,14 +378,24 @@ void draw_circle_border(t_cub *cub, uint32_t color)
     ```
 
 3. Compile the project:
-   ```
-   make
-   ```
+   - to compile the mandatory part
+    ```
+     make
+    ```
+   - to compile the bonus part
+    ```
+     make bonus
+    ```
 
-4. Run the game with a map file:
-   ```
-   ./cub3D assets/bonus_map/map.cub
-   ```
+5. Run the game with a map file:
+   - for mandatory part
+     ```
+     ./cub3D assets/man_maps/map.cub
+     ```
+   - for bonus part
+     ```
+     ./cub3D_bonus assets/bonus_map/map.cub
+     ```
 
 ### Controls
 
