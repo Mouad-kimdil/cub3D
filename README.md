@@ -368,16 +368,21 @@ void draw_circle_border(t_cub *cub, uint32_t color)
 ## Installation & Usage
 
 1. Clone the repository:
+  - using https URL
    ```
-   git clone <repository-url>
+   git clone https://github.com/Mouad-kimdil/cub3D.git
    ```
+  - or using SSH
+    ```
+    git@github.com:Mouad-kimdil/cub3D.git
+    ```
 
-2. Compile the project:
+3. Compile the project:
    ```
    make
    ```
 
-3. Run the game with a map file:
+4. Run the game with a map file:
    ```
    ./cub3D assets/bonus_map/map.cub
    ```
