@@ -401,6 +401,7 @@ void draw_circle_border(t_cub *cub, uint32_t color)
 
 - `W/A/S/D`: Move forward/left/backward/right
 - Arrow keys: Rotate camera
+- `TAB`: To Interact with mouse cursor
 - Mouse movement: Rotate camera
 - Left mouse button: Shoot
 - `O/C`: Interact with doors
