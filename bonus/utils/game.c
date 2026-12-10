@@ -30,6 +30,9 @@ static void	tick_timers(t_cub *cub)
 {
 	cub->hurt -= cub->dt;
 	cub->hitmark -= cub->dt;
+	cub->flash -= cub->dt;
+	cub->empty_cd -= cub->dt;
+	cub->stage_time += cub->dt;
 	cub->fade -= cub->dt * 1.5;
 	if (cub->msg_timer > 0)
 	{

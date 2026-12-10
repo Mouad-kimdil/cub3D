@@ -73,10 +73,12 @@ void	clean_world(t_cub *cub)
 	free(cub->draw);
 	free(cub->pickups);
 	free(cub->vignette);
+	free(cub->pix_angle);
 }
 
 void	clean_cub(t_cub *cub)
 {
+	sound_free(cub);
 	clean_world(cub);
 	if (cub->map.fd >= 0)
 		close(cub->map.fd);

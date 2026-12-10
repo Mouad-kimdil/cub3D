@@ -94,22 +94,81 @@ static void	apply_red(t_cub *cub, int strength)
 	}
 }
 
+/* Red only on the screen side the last hit came from. The attacker's
+ * position is turned into camera space every frame, so the mark follows
+ * the player's rotation. */
+static void	apply_hit_dir(t_cub *cub, int strength)
+{
+	uint8_t		w[256];
+	t_vector	v;
+	double		plen;
+	double		ang;
+	double		c;
+	uint8_t		*p;
+	int			i;
+	int			a;
+
+	v.x = cub->hurt_from.x - cub->player.pos.x;
+	v.y = cub->hurt_from.y - cub->player.pos.y;
+	plen = hypot(cub->player.plan.x, cub->player.plan.y);
+	ang = atan2(-(v.x * cub->player.dir.x + v.y * cub->player.dir.y),
+			(v.x * cub->player.plan.x + v.y * cub->player.plan.y) / plen);
+	i = -1;
+	while (++i < 256)
+	{
+		c = cos(i / 255.0 * 2 * M_PI - M_PI - ang);
+		w[i] = (uint8_t)(c > 0 ? c * c * 255 : 0);
+	}
+	i = -1;
+	while (++i < WIDTH * HEIGHT)
+	{
+		a = (cub->vignette[i] * w[cub->pix_angle[i]] >> 8) * strength >> 8;
+		if (!a)
+			continue ;
+		p = &cub->img->pixels[i * 4];
+		p[0] = p[0] + ((255 - p[0]) * a >> 8);
+		p[1] = p[1] - (p[1] * a >> 8);
+		p[2] = p[2] - (p[2] * a >> 8);
+	}
+}
+
+/* Warm light from the middle of the screen for a few frames after a shot. */
+static void	apply_flash(t_cub *cub)
+{
+	uint8_t	*p;
+	int		s;
+	int		i;
+	int		a;
+
+	s = (int)(cub->flash / FLASH_TIME * 170);
+	i = -1;
+	while (++i < WIDTH * HEIGHT)
+	{
+		a = (255 - cub->vignette[i]) * s >> 8;
+		p = &cub->img->pixels[i * 4];
+		p[0] = p[0] + ((255 - p[0]) * a >> 8);
+		p[1] = p[1] + ((255 - p[1]) * a * 3 >> 10);
+		p[2] = p[2] + ((255 - p[2]) * a >> 10);
+	}
+}
+
 void	apply_effects(t_cub *cub)
 {
 	int	s;
 
+	if (cub->flash > 0)
+		apply_flash(cub);
+	if (cub->hurt > 0 && cub->hurt_dir && cub->state != STATE_DEAD)
+		apply_hit_dir(cub, (int)(cub->hurt / HURT_TIME * 256));
 	s = 0;
-	if (cub->hurt > 0)
-		s = (int)(cub->hurt / HURT_TIME * 220);
 	if (cub->hp > 0 && cub->hp <= 30)
-		s += (int)(70 + 40 * sin(cub->time * 5));
+		s = (int)(70 + 40 * sin(cub->time * 5));
 	if (cub->state == STATE_DEAD)
-		s = 256;
-	if (s > 256)
 		s = 256;
 	if (s > 0)
 		apply_red(cub, s);
-	if (cub->state == STATE_DEAD || cub->state == STATE_WON)
+	if (cub->state == STATE_DEAD || cub->state == STATE_WON
+		|| cub->state == STATE_PAUSED)
 		dim_screen(cub, 110);
 	else if (cub->fade > 0)
 		dim_screen(cub, (int)(256 * (1 - cub->fade)));

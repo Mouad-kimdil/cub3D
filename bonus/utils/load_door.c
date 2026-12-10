@@ -49,8 +49,8 @@ void	load_enemie(t_cub *cub, int i, int j, int *num)
 	new->sprite.spawn.x = j + 0.5;
 	new->sprite.spawn.y = i + 0.5;
 	new->sprite.pos = new->sprite.spawn;
-	new->sprite.health = ENEMY_HP;
 	new->sprite.num = *num;
+	setup_enemy_kind(cub, &new->sprite);
 	new->sprite.bob = *num;
 	cub->map.map[i][j] = '0';
 	(*num)++;

@@ -74,6 +74,17 @@
 # define ENEMY_DAMAGE 8
 # define ENEMY_COOLDOWN 1.2
 # define DEATH_TIME 0.7
+# define ENEMY_WINDUP 0.35
+# define FLASH_TIME 0.07
+# define MINIMAP_SIGHT 13.0
+
+# define KNIFE_SWING 1
+# define KNIFE_HOLD 2
+# define KNIFE_RECOVER 3
+# define COMBO_TIME 0.45
+# define KNIFE_HOLD_TIME 0.08
+# define KNIFE_RISE_FIRST 14
+# define KNIFE_RISE_LAST 20
 
 # define LB_X0 0.256
 # define LB_X1 0.744
@@ -95,6 +106,7 @@ typedef enum e_game_state
 	STATE_RUNNING,
 	STATE_DEAD,
 	STATE_WON,
+	STATE_PAUSED,
 }	t_game_state;
 
 typedef enum e_enemy_state
@@ -111,6 +123,13 @@ typedef enum e_draw_kind
 	DRAW_PICKUP,
 }	t_draw_kind;
 
+typedef enum e_enemy_kind
+{
+	KIND_NORMAL,
+	KIND_FAST,
+	KIND_TANK,
+}	t_enemy_kind;
+
 typedef enum e_pickup_type
 {
 	PICK_HEALTH,
@@ -125,8 +144,30 @@ typedef enum e_text_id
 	T_AMMO,
 	T_KILLS,
 	T_MSG,
+	T_STATS1,
+	T_STATS2,
 	T_COUNT,
 }	t_text_id;
+
+typedef enum e_sound
+{
+	SND_SHOT,
+	SND_KNIFE,
+	SND_EMPTY,
+	SND_RELOAD,
+	SND_HIT,
+	SND_ENEMY_DIE,
+	SND_WINDUP,
+	SND_ALERT,
+	SND_HURT,
+	SND_DOOR,
+	SND_PICK_HEALTH,
+	SND_PICK_AMMO,
+	SND_SECRET,
+	SND_CLEAR,
+	SND_DEATH,
+	SND_COUNT,
+}	t_sound;
 
 typedef enum e_door_state
 {
@@ -220,13 +261,21 @@ typedef struct s_sprite
 	t_vector		spawn;
 	mlx_texture_t	*text;
 	int				health;
+	int				max_hp;
 	int				num;
 	int				state;
+	int				kind;
 	int				alert;
 	int				moving;
+	int				visible;
+	int				damage;
+	double			speed;
+	double			cooldown;
+	double			scale;
 	double			hit_timer;
 	double			death_timer;
 	double			attack_cd;
+	double			windup;
 	double			bob;
 }	t_sprite;
 
@@ -249,6 +298,7 @@ typedef struct s_bill
 	int				bright;
 	int				shade;
 	int				red;
+	int				white;
 	int				screen_x;
 	int				size;
 	int				width;
@@ -335,6 +385,7 @@ typedef struct s_doors
 	float			height;
 	mlx_texture_t	*door;
 	t_door_state	state;
+	int				found;
 	t_sprite		sprite;
 	struct s_doors	*next;
 }	t_doors;
@@ -473,6 +524,24 @@ typedef struct s_cub
 	float			row_dist[HEIGHT];
 	int				row_shade[HEIGHT];
 	uint8_t			*vignette;
+	uint8_t			*pix_angle;
+	t_vector		hurt_from;
+	int				hurt_dir;
+	double			flash;
+	double			stage_time;
+	int				shots;
+	int				hits;
+	int				secrets;
+	int				secrets_total;
+	int				p_prev;
+	int				m_prev;
+	int				lmb_prev;
+	int				combo;
+	int				combo_queued;
+	double			combo_timer;
+	double			combo_end;
+	void			*audio;
+	double			empty_cd;
 	t_game_state	state;
 	int				sp;
 	int				val;
@@ -502,6 +571,14 @@ void			ft_exit(const char *msg, t_cub *cub, int flag);
 void			ft_error(t_cub *cub, int flag);
 void			err_exit(char *str);
 void			clean_cub(t_cub *cub);
+void			sound_init(t_cub *cub);
+void			sound_free(t_cub *cub);
+void			sound_play(t_cub *cub, t_sound id, float vol);
+void			sound_at(t_cub *cub, t_sound id, t_vector pos, float vol);
+void			sound_enemy(t_cub *cub, t_sprite *s, t_sound id, float vol);
+void			sound_keys(t_cub *cub);
+void			knife_attack(t_cub *cub, int down, int pressed);
+mlx_texture_t	*tick_knife(t_cub *cub);
 void			clean_world(t_cub *cub);
 void			free_line(char **line);
 void			free_arr(void **arr);
@@ -592,7 +669,7 @@ void			render_assets(t_cub *cub);
 void			ceil_texture(t_cub *cub, int ray, int y);
 void			floor_texture(t_cub *cub, int ray, int y);
 int				fog_shade(double distance);
-uint32_t		tint_px(uint32_t px, int shade, int red);
+uint32_t		tint_px(uint32_t px, int shade, int red, int white);
 uint32_t		fog_px(uint32_t px, int shade);
 void			transpose_texture(t_cub *cub, mlx_texture_t *t);
 void			prepare_textures(t_cub *cub);
@@ -639,6 +716,10 @@ void			start_game(t_cub *cub);
 void			update_game(t_cub *cub);
 void			enter_end(t_cub *cub, t_game_state state);
 void			reset_game(t_cub *cub);
+void			setup_enemy_kind(t_cub *cub, t_sprite *s);
+void			pause_game(t_cub *cub);
+void			resume_game(t_cub *cub);
+void			stats_text(t_cub *cub);
 void			end_screen_keys(t_cub *cub);
 int				key_pressed(t_cub *cub, keys_t key, int *prev);
 void			player_input(t_cub *cub);
@@ -659,7 +740,7 @@ void			step_shot_ray(t_cub *cub);
 double			bullet_depth(t_cub *cub);
 void			shoot(t_cub *cub);
 void			damage_enemy(t_cub *cub, t_sprite *s, int dmg);
-void			hurt_player(t_cub *cub, int dmg);
+void			hurt_player(t_cub *cub, int dmg, t_vector from);
 void			update_enemies(t_cub *cub);
 void			spawn_pickup(t_cub *cub, t_sprite *s);
 void			update_pickups(t_cub *cub);

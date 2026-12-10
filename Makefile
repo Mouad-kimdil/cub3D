@@ -43,7 +43,8 @@ SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/parsing/flood_fill.c \
 		$(BONUS)/utils/err_utils.c $(BONUS)/utils/ft_split.c $(BONUS)/utils/ft_splitv2.c \
 		$(BONUS)/utils/ft_strjoin.c $(BONUS)/utils/game.c $(BONUS)/utils/generate_path.c \
 		$(BONUS)/utils/initialize_sprites.c $(BONUS)/utils/key_events.c \
-		$(BONUS)/utils/key_weapon.c $(BONUS)/utils/load_door.c \
+		$(BONUS)/utils/key_weapon.c $(BONUS)/utils/knife_combo.c \
+		$(BONUS)/utils/load_door.c \
 		$(BONUS)/utils/load_page.c $(BONUS)/utils/load_sprites.c \
 		$(BONUS)/utils/load_textures.c $(BONUS)/utils/mem_utils.c \
 		$(BONUS)/utils/memory_utils.c $(BONUS)/utils/minimap_helper.c \
@@ -53,14 +54,19 @@ SRCS_BONUS = $(BONUS)/cub3D_bonus.c $(BONUS)/parsing/flood_fill.c \
 		$(BONUS)/utils/settings.c $(BONUS)/utils/stage.c $(BONUS)/utils/str_utils.c \
 		$(BONUS)/utils/str_utils2.c $(BONUS)/utils/tex_utils.c \
 		$(BONUS)/utils/update_animation.c $(BONUS)/utils/utils.c \
-		$(BONUS)/utils/world_init.c
+		$(BONUS)/utils/world_init.c $(BONUS)/audio/audio.c \
+		$(BONUS)/audio/audio_play.c $(BONUS)/audio/synth_utils.c \
+		$(BONUS)/audio/synth_weapon.c $(BONUS)/audio/synth_enemy.c \
+		$(BONUS)/audio/synth_world.c $(BONUS)/audio/synth_music.c
 
 GNL_SRCS = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
 
 RM = rm -rf
 NPROC = $(shell nproc)
 HEADER = includes/cub3D.h
-BHEADER = includes/cub3D_bonus.h
+BHEADER = includes/cub3D_bonus.h includes/audio_bonus.h
+MA_DIR = libs/miniaudio
+MA_OBJ = $(OBJ_DIR)/$(MA_DIR)/ma_impl.o
 MLX_LIB = MLX42/build/libmlx42.a
 OS = $(shell uname -s)
 
@@ -95,8 +101,8 @@ bonus : $(NAME)_bonus
 $(NAME): $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB)
 	$(CC) $(CFLAGS) $(OBJS_MANDATORY) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
 
-$(NAME)_bonus: $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB)
-	$(CC) $(CFLAGS) $(OBJS_BONUS) $(OBJS_GNL) $(MLX_LIB) $(LINK) -o $@
+$(NAME)_bonus: $(OBJS_BONUS) $(OBJS_GNL) $(MA_OBJ) $(MLX_LIB)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(OBJS_GNL) $(MA_OBJ) $(MLX_LIB) $(LINK) -o $@
 
 $(MLX_LIB):
 	@cmake -S MLX42 -B MLX42/build
@@ -106,9 +112,14 @@ $(OBJ_DIR)/$(MANDATORY)/%.o: $(MANDATORY)/%.c $(HEADER)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/$(BONUS)/%.o: $(BONUS)/%.c $(BHEADER)
+$(OBJ_DIR)/$(BONUS)/%.o: $(BONUS)/%.c $(BHEADER) $(MA_DIR)/ma_config.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+# miniaudio is third-party code: built once, without the strict warnings.
+$(MA_OBJ): $(MA_DIR)/ma_impl.c $(MA_DIR)/miniaudio.h $(MA_DIR)/ma_config.h
+	@mkdir -p $(dir $@)
+	$(CC) -O2 -w -c $< -o $@
 
 $(OBJ_DIR)/get_next_line/%.o: get_next_line/%.c
 	@mkdir -p $(dir $@)

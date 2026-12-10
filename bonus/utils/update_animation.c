@@ -65,6 +65,8 @@ void	update_weapon_anim(t_cub *cub)
 {
 	if (cub->reload.check)
 		cub->weapon_tex = tick_reload(cub);
+	else if (cub->sp == 1 && cub->shot[0].check)
+		cub->weapon_tex = tick_knife(cub);
 	else if (cub->shot[cub->sp - 1].check)
 		cub->weapon_tex = tick_shot(cub);
 	else if (cub->move[cub->val].tr)

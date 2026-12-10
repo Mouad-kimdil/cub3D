@@ -62,8 +62,15 @@ void	damage_enemy(t_cub *cub, t_sprite *s, int dmg)
 	s->hit_timer = 0.15;
 	s->alert = 1;
 	cub->hitmark = 0.18;
+	if (s->windup > 0)
+	{
+		s->windup = 0;
+		s->attack_cd = 0.4;
+	}
+	sound_enemy(cub, s, SND_HIT, 1.0f);
 	if (s->health > 0)
 		return ;
+	sound_enemy(cub, s, SND_ENEMY_DIE, 0.9f);
 	s->state = DYING;
 	s->death_timer = 0;
 	cub->kills++;
@@ -78,18 +85,23 @@ void	shoot(t_cub *cub)
 	if (cub->sp == 1 && range > KNIFE_RANGE)
 		range = KNIFE_RANGE;
 	target = find_target(cub, range);
+	cub->shots++;
 	if (!target)
 		return ;
+	cub->hits++;
 	if (cub->sp == 1)
 		damage_enemy(cub, target, KNIFE_DAMAGE);
 	else
 		damage_enemy(cub, target, PISTOL_DAMAGE);
 }
 
-void	hurt_player(t_cub *cub, int dmg)
+void	hurt_player(t_cub *cub, int dmg, t_vector from)
 {
 	cub->hp -= dmg;
 	cub->hurt = HURT_TIME;
+	cub->hurt_from = from;
+	cub->hurt_dir = 1;
+	sound_play(cub, SND_HURT, 1.0f);
 	if (cub->hp < 0)
 		cub->hp = 0;
 }

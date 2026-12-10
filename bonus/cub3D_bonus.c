@@ -79,6 +79,7 @@ int	main(int ac, char **av)
 	initialize_sprites(&cub);
 	init_window(&cub);
 	init_world(&cub);
+	sound_init(&cub);
 	mlx_loop_hook(cub.mlx, hooks, &cub);
 	mlx_loop(cub.mlx);
 	cleanup(&cub);

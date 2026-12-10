@@ -53,7 +53,8 @@ static void	build_vignette(t_cub *cub)
 	double	v;
 
 	cub->vignette = malloc(WIDTH * HEIGHT);
-	if (!cub->vignette)
+	cub->pix_angle = malloc(WIDTH * HEIGHT);
+	if (!cub->vignette || !cub->pix_angle)
 		ft_exit(MALLOC_FAILURE, cub, 1);
 	i = 0;
 	while (i < WIDTH * HEIGHT)
@@ -66,6 +67,7 @@ static void	build_vignette(t_cub *cub)
 		if (v > 1)
 			v = 1;
 		cub->vignette[i] = (uint8_t)(255 * (0.2 + 0.8 * v * v));
+		cub->pix_angle[i] = (uint8_t)((atan2(dy, dx) + M_PI) / (2 * M_PI) * 255);
 		i++;
 	}
 }

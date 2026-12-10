@@ -29,7 +29,7 @@ uint32_t	fog_px(uint32_t px, int shade)
 	return (rb | g | (px & 0xFF000000));
 }
 
-uint32_t	tint_px(uint32_t px, int shade, int red)
+uint32_t	tint_px(uint32_t px, int shade, int red, int white)
 {
 	uint32_t	r;
 	uint32_t	g;
@@ -43,6 +43,12 @@ uint32_t	tint_px(uint32_t px, int shade, int red)
 		r = r + ((255 - r) * red >> 8);
 		g = g - (g * red >> 9);
 		b = b - (b * red >> 9);
+	}
+	if (white)
+	{
+		r = r + ((255 - r) * white >> 8);
+		g = g + ((255 - g) * white >> 8);
+		b = b + ((255 - b) * white >> 8);
 	}
 	return ((r * shade >> 8) | (g * shade >> 8) << 8
 		| (b * shade >> 8) << 16 | (px & 0xFF000000));

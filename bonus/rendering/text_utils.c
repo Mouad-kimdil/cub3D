@@ -80,5 +80,9 @@ void	init_texts(t_cub *cub)
 	text_cfg(&cub->texts[T_KILLS], WIDTH - 16, 12, 1);
 	cub->texts[T_KILLS].align = 2;
 	text_cfg(&cub->texts[T_MSG], WIDTH / 2, HEIGHT - 120, 2);
+	text_cfg(&cub->texts[T_STATS1], WIDTH / 2, 250, 2);
+	text_cfg(&cub->texts[T_STATS2], WIDTH / 2, 292, 2);
+	cub->texts[T_STATS1].color = 0xD8E6F0FF;
+	cub->texts[T_STATS2].color = 0xD8E6F0FF;
 	cub->texts[T_MSG].color = 0xFFE08AFF;
 }

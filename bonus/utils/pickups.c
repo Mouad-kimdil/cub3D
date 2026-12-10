@@ -40,6 +40,7 @@ static int	apply_pickup(t_cub *cub, t_pickup *p)
 		str_add(buf, "+");
 		num_add(buf, HEAL_AMOUNT);
 		str_add(buf, " HP");
+		sound_play(cub, SND_PICK_HEALTH, 0.9f);
 	}
 	else
 	{
@@ -47,6 +48,7 @@ static int	apply_pickup(t_cub *cub, t_pickup *p)
 		str_add(buf, "+");
 		num_add(buf, AMMO_PICKUP);
 		str_add(buf, " AMMO");
+		sound_play(cub, SND_PICK_AMMO, 0.9f);
 	}
 	show_msg(cub, buf);
 	return (1);

@@ -47,7 +47,7 @@ void	draw_minimap_entities(t_cub *cub)
 	d = cub->doors;
 	while (d)
 	{
-		if (d->type == SPRITE && d->sprite.state != DEAD)
+		if (d->type == SPRITE && d->sprite.state == ALIVE && d->sprite.visible)
 			mini_dot(cub, d->sprite.pos, 2, 0xE53935FF);
 		d = d->next;
 	}

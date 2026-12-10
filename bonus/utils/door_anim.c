@@ -40,6 +40,13 @@ void	hidden_door(t_doors *door, t_cub *cub)
 	{
 		door->door = cub->open_hidden_png;
 		door->state = OPEN;
+		if (!door->found)
+		{
+			door->found = 1;
+			cub->secrets++;
+			show_msg(cub, "SECRET FOUND");
+			sound_play(cub, SND_SECRET, 0.9f);
+		}
 	}
 	else if (door->state == CLOSING)
 	{

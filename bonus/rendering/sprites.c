@@ -62,7 +62,7 @@ static void	bill_column(t_cub *cub, t_bill *b, int x)
 	{
 		px = col[(y - b->top) * (int)b->tex->height / b->size];
 		if (px & 0xFF000000)
-			dst[y * WIDTH] = tint_px(px, b->shade, b->red);
+			dst[y * WIDTH] = tint_px(px, b->shade, b->red, b->white);
 		y++;
 	}
 }
@@ -93,11 +93,16 @@ void	enemy_bill(t_sprite *s, t_bill *b)
 {
 	b->pos = s->pos;
 	b->tex = s->text;
-	b->scale = 0.9;
+	b->scale = s->scale;
 	b->lift = (sin(s->bob) + 1.0) * 0.015;
 	b->sink = 0;
 	b->bright = 256;
 	b->red = 0;
+	b->white = 0;
+	if (s->kind == KIND_TANK)
+		b->red = 45;
+	if (s->windup > 0)
+		b->white = (int)(60 + 170 * (1 - s->windup / ENEMY_WINDUP));
 	if (s->hit_timer > 0)
 		b->red = 140;
 	if (s->state == DYING)
@@ -119,4 +124,5 @@ void	pickup_bill(t_cub *cub, t_pickup *p, t_bill *b)
 	b->sink = 0;
 	b->bright = 256;
 	b->red = 0;
+	b->white = 0;
 }

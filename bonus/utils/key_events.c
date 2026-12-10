@@ -23,6 +23,18 @@ int	key_pressed(t_cub *cub, keys_t key, int *prev)
 	return (pressed);
 }
 
+static void	door_sound(t_cub *cub, t_doors *d)
+{
+	t_vector	pos;
+
+	pos.x = d->pos.x + 0.5;
+	pos.y = d->pos.y + 0.5;
+	if (d->type == HIDDEN)
+		sound_at(cub, SND_DOOR, pos, 0.5f);
+	else
+		sound_at(cub, SND_DOOR, pos, 0.9f);
+}
+
 void	door_keys(t_cub *cub)
 {
 	t_doors	*d;
@@ -31,11 +43,17 @@ void	door_keys(t_cub *cub)
 	if (!d || d->distance < 0 || d->distance >= 3)
 		return ;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && d->state == CLOSE)
+	{
 		d->state = OPENING;
+		door_sound(cub, d);
+	}
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && d->state == OPEN
 		&& ((int)cub->player.pos.x != d->pos.x
 			|| (int)cub->player.pos.y != d->pos.y))
+	{
 		d->state = CLOSING;
+		door_sound(cub, d);
+	}
 }
 
 void	move_keys(t_cub *cub)

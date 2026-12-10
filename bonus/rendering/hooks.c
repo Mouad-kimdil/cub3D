@@ -51,13 +51,24 @@ void	hooks(void *param)
 	cub->time += cub->dt;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 		cleanup(cub);
+	sound_keys(cub);
 	if (cub->state == STATE_LOADING || cub->state == STATE_READY)
 	{
 		intro_frame(cub);
 		return ;
 	}
 	if (cub->state == STATE_RUNNING)
-		update_game(cub);
+	{
+		if (key_pressed(cub, MLX_KEY_P, &cub->p_prev))
+			pause_game(cub);
+		else
+			update_game(cub);
+	}
+	else if (cub->state == STATE_PAUSED)
+	{
+		if (key_pressed(cub, MLX_KEY_P, &cub->p_prev))
+			resume_game(cub);
+	}
 	else
 		end_screen_keys(cub);
 	render_frame(cub);

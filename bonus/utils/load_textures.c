@@ -21,6 +21,7 @@ void	build_doors(t_cub *cub)
 
 	map = cub->map.map;
 	num = 0;
+	cub->secrets_total = 0;
 	i = 0;
 	while (map[i])
 	{
@@ -30,7 +31,10 @@ void	build_doors(t_cub *cub)
 			if (map[i][j] == 'P')
 				load_door(cub, i, j);
 			else if (map[i][j] == 'H')
+			{
 				load_hidden_door(cub, i, j);
+				cub->secrets_total++;
+			}
 			else if (map[i][j] == 'F')
 				load_enemie(cub, i, j, &num);
 		}

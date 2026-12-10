@@ -15,7 +15,9 @@
 static void	reset_enemy(t_sprite *s)
 {
 	s->pos = s->spawn;
-	s->health = ENEMY_HP;
+	s->health = s->max_hp;
+	s->windup = 0;
+	s->visible = 0;
 	s->state = ALIVE;
 	s->alert = 0;
 	s->moving = 0;
@@ -41,6 +43,7 @@ static void	reset_entities(t_cub *cub)
 		}
 		if (d->type == HIDDEN)
 			d->door = cub->close_hidden_png;
+		d->found = 0;
 		d = d->next;
 	}
 	i = 0;
@@ -85,10 +88,21 @@ void	reset_game(t_cub *cub)
 	cub->recoil = 0;
 	cub->msg_timer = 0;
 	cub->fade = 1.0;
+	cub->flash = 0;
+	cub->hurt_dir = 0;
+	cub->stage_time = 0;
+	cub->shots = 0;
+	cub->combo = 0;
+	cub->combo_queued = 0;
+	cub->combo_end = -COMBO_TIME - 1;
+	cub->hits = 0;
+	cub->secrets = 0;
 	reset_entities(cub);
 	reset_weapons(cub);
 	set_text(cub, T_TITLE, "");
 	set_text(cub, T_SUB, "");
 	set_text(cub, T_MSG, "");
+	set_text(cub, T_STATS1, "");
+	set_text(cub, T_STATS2, "");
 	cub->state = STATE_RUNNING;
 }
