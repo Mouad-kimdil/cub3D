@@ -26,7 +26,7 @@ void	initialize_action_sprites(t_cub *cub)
 	cub->reload.current_frame = 0;
 	cub->reload.num_of_frames = 37;
 	cub->reload.check = 0;
-	cub->reload.reload = 12;
+	cub->reload.reload = MAG_SIZE;
 }
 
 void	initialize_weapon_sprites(t_cub *cub)
@@ -44,8 +44,6 @@ void	initialize_weapon_sprites(t_cub *cub)
 	cub->hands[1].path = ft_strdup("assets/textures/pistol/pistol.png");
 	cub->hands[1].tr = 0;
 	cub->sp = 1;
-	cub->tr = 0;
-	cub->animation = 0;
 }
 
 void	initialize_move_sprites(t_cub *cub)
@@ -55,7 +53,7 @@ void	initialize_move_sprites(t_cub *cub)
 	cub->move[0].current_frame = 0;
 	cub->move[0].num_of_frames = 21;
 	cub->move[0].tr = 0;
-	cub->val = -1;
+	cub->val = 0;
 	gen_move_paths(cub, "assets/textures/pistol_move1/pistol_move1_", 17, 1);
 	cub->move[1].current_frame = 0;
 	cub->move[1].num_of_frames = 17;
@@ -79,6 +77,7 @@ void	set_doors_path(t_cub *cub)
 	cub->open_hidden_png = mlx_load_png(cub->hidden_door_path[1]);
 	if (!cub->close_hidden_png || !cub->open_hidden_png)
 		ft_error(cub, 1);
+	load_enemy_textures(cub);
 }
 
 void	initialize_sprites(t_cub *cub)
@@ -87,5 +86,7 @@ void	initialize_sprites(t_cub *cub)
 	initialize_move_sprites(cub);
 	initialize_action_sprites(cub);
 	load_textures(cub);
+	set_doors_path(cub);
 	build_doors(cub);
+	prepare_textures(cub);
 }

@@ -12,109 +12,61 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-t_doors	*find_max(t_doors *doors)
+double	dist_to(t_cub *cub, t_vector p)
 {
-	t_doors	*tmp;
-	t_doors	*max;
-	float	max_dist;
+	return (hypot(p.x - cub->player.pos.x, p.y - cub->player.pos.y));
+}
 
-	tmp = doors;
-	max = NULL;
-	max_dist = -1;
-	while (tmp)
+static void	add_draw(t_cub *cub, int kind, void *ptr, double dist)
+{
+	cub->draw[cub->ndraw].kind = kind;
+	cub->draw[cub->ndraw].ptr = ptr;
+	cub->draw[cub->ndraw].dist = dist;
+	cub->ndraw++;
+}
+
+void	build_draw_list(t_cub *cub)
+{
+	t_doors	*d;
+	int		i;
+
+	cub->ndraw = 0;
+	d = cub->doors;
+	while (d)
 	{
-		if (!tmp->f && tmp->distance >= max_dist)
-		{
-			max_dist = tmp->distance;
-			max = tmp;
-		}
-		tmp = tmp->next;
+		if (d->type == SPRITE && d->sprite.state != DEAD)
+			add_draw(cub, DRAW_ENEMY, d, dist_to(cub, d->sprite.pos));
+		else if (d->type != SPRITE && d->distance >= 0)
+			add_draw(cub, DRAW_DOOR, d, d->distance);
+		d = d->next;
 	}
-	if (max)
-		max->f = 1;
-	return (max);
-}
-
-void	swap_helper(t_doors *temp, t_doors *tmp)
-{
-	temp->distance = tmp->distance;
-	temp->f = tmp->f;
-	temp->door = tmp->door;
-	temp->pos = tmp->pos;
-	temp->prev_pr = tmp->prev_pr;
-	temp->state = tmp->state;
-	temp->ray = tmp->ray;
-	temp->type = tmp->type;
-	temp->height = tmp->height;
-	temp->sprite = tmp->sprite;
-}
-
-void	swap_content(t_doors *tmp, t_doors *max)
-{
-	t_doors	temp;
-
-	swap_helper(&temp, tmp);
-	tmp->distance = max->distance;
-	tmp->f = max->f;
-	tmp->door = max->door;
-	tmp->pos = max->pos;
-	tmp->prev_pr = max->prev_pr;
-	tmp->state = max->state;
-	tmp->ray = max->ray;
-	tmp->type = max->type;
-	tmp->height = max->height;
-	tmp->sprite = max->sprite;
-	max->distance = temp.distance;
-	max->f = temp.f;
-	max->door = temp.door;
-	max->pos = temp.pos;
-	max->prev_pr = temp.prev_pr;
-	max->state = temp.state;
-	max->ray = temp.ray;
-	max->type = temp.type;
-	max->height = temp.height;
-	max->sprite = temp.sprite;
-}
-
-void	sort_doors(t_doors *doors)
-{
-	t_doors	*tmp;
-	t_doors	*max;
-	t_doors	*cur;
-
-	if (!doors || !doors->next)
-		return ;
-	tmp = doors;
-	while (tmp)
+	i = 0;
+	while (i < cub->total_enemies)
 	{
-		max = tmp;
-		cur = tmp->next;
-		while (cur)
-		{
-			if (cur->distance > max->distance)
-			{
-				max = cur;
-			}
-			cur = cur->next;
-		}
-		if (max != tmp)
-			swap_content(tmp, max);
-		tmp = tmp->next;
+		if (cub->pickups[i].active)
+			add_draw(cub, DRAW_PICKUP, &cub->pickups[i],
+				dist_to(cub, cub->pickups[i].pos));
+		i++;
 	}
 }
 
-int	in_fov(t_doors *doors)
+void	sort_draw_list(t_draw *arr, int n)
 {
 	int		i;
-	t_doors	*tmp;
+	int		j;
+	t_draw	key;
 
-	tmp = doors;
-	i = 0;
-	while (tmp)
+	i = 1;
+	while (i < n)
 	{
-		if (tmp->distance >= 0)
-			i++;
-		tmp = tmp->next;
+		key = arr[i];
+		j = i - 1;
+		while (j >= 0 && arr[j].dist < key.dist)
+		{
+			arr[j + 1] = arr[j];
+			j--;
+		}
+		arr[j + 1] = key;
+		i++;
 	}
-	return (i);
 }

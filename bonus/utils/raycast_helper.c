@@ -12,33 +12,6 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-void	calc_sprite(t_cub *cub)
-{
-	t_doors	*tmp;
-
-	tmp = cub->doors;
-	while (tmp)
-	{
-		if (tmp->pos.x == cub->raycast.map_pos.x
-			&& tmp->pos.y == cub->raycast.map_pos.y)
-		{
-			tmp->sprite.x = cub->raycast.map_pos.x + 0.5;
-			tmp->sprite.y = cub->raycast.map_pos.y + 0.5;
-			tmp->sprite.pos.x = cub->raycast.map_pos.x;
-			tmp->sprite.pos.y = cub->raycast.map_pos.y;
-			tmp->distance = sqrt(
-					(cub->player.pos.x - tmp->sprite.pos.x)
-					* (cub->player.pos.x - tmp->sprite.pos.x)
-					+ (cub->player.pos.y - tmp->sprite.pos.y)
-					* (cub->player.pos.y - tmp->sprite.pos.y)
-					);
-			tmp->sprite.distance = tmp->distance;
-			break ;
-		}
-		tmp = tmp->next;
-	}
-}
-
 void	move_dda(t_cub *cub)
 {
 	if (cub->raycast.side_dist.x < cub->raycast.side_dist.y)
@@ -65,8 +38,6 @@ void	dda_perform(t_cub *cub, int ray)
 		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'P'
 		|| cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'H')
 			add_door_ray(cub, ray);
-		if (cub->map.map[cub->raycast.map_pos.y][cub->raycast.map_pos.x] == 'F')
-			calc_sprite(cub);
 	}
 	if (cub->raycast.side == HIT_VER)
 		cub->raycast.perp_wall_dist = (cub->raycast.map_pos.x
@@ -108,27 +79,28 @@ void	pre_wall_tex(t_cub *cub)
 
 void	walls_tex(t_cub *cub, int ray)
 {
+	uint32_t	*dst;
+	uint32_t	*col;
 	int			y;
-	long		tex_y;
-	uint8_t		*pixel;
-	uint32_t	color;
+	int			ty;
+	int			shade;
 
-	y = cub->raycast.draw_start;
-	while (y < cub->raycast.draw_end)
+	if (cub->raycast.tx < 0
+		|| cub->raycast.tx >= cub->raycast.texture->width)
+		cub->raycast.tx = 0;
+	col = (uint32_t *)cub->raycast.texture->pixels
+		+ cub->raycast.tx * cub->raycast.texture->height;
+	dst = (uint32_t *)cub->img->pixels + ray;
+	shade = fog_shade(cub->raycast.perp_wall_dist);
+	y = cub->raycast.draw_start - 1;
+	while (++y < cub->raycast.draw_end)
 	{
-		tex_y = fmodf(cub->raycast.tex_pos, cub->raycast.texture->height);
-		if (tex_y < 0)
-			tex_y += cub->raycast.texture->height;
+		ty = (int)cub->raycast.tex_pos;
+		if (ty >= (int)cub->raycast.texture->height)
+			ty = cub->raycast.texture->height - 1;
+		if (ty < 0)
+			ty = 0;
 		cub->raycast.tex_pos += cub->raycast.offset;
-		if (cub->raycast.tx >= 0 && cub->raycast.tx
-			< (long)cub->raycast.texture->width && tex_y >= 0
-			&& tex_y < (long)cub->raycast.texture->height)
-		{
-			pixel = &cub->raycast.texture->pixels[(tex_y
-					* cub->raycast.texture->width + cub->raycast.tx) * 4];
-			color = get_color_fog(pixel, cub->raycast.perp_wall_dist);
-			mlx_put_pixel(cub->img, ray, y, color);
-		}
-		y++;
+		dst[y * WIDTH] = fog_px(col[ty], shade);
 	}
 }

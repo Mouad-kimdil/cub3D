@@ -12,67 +12,66 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-void	loading_calc(t_cub *cub)
+static void	draw_progress(t_cub *cub, int loaded)
 {
-	cub->game.elem.colors.pixel = &cub->game.tex->pixels[
-		(cub->game.elem.tex_y * cub->game.tex->width
-			+ cub->game.elem.tex_x) * 4];
-	cub->game.elem.colors.red = cub->game.elem.colors.pixel[0];
-	cub->game.elem.colors.green = cub->game.elem.colors.pixel[1];
-	cub->game.elem.colors.blue = cub->game.elem.colors.pixel[2];
-	cub->game.elem.colors.alpha = cub->game.elem.colors.pixel[3];
-	cub->game.elem.color = ((cub->game.elem.colors.red << 24)
-			| (cub->game.elem.colors.green << 16)
-			| (cub->game.elem.colors.blue << 8)
-			| (cub->game.elem.colors.alpha));
+	t_rect	r;
+	int		total;
+
+	total = cub->game.total;
+	if (total <= 0)
+		total = 1;
+	r = rect((int)(LB_X0 * WIDTH) + 3, (int)(LB_Y0 * HEIGHT) + 3, 0,
+			(int)((LB_Y1 - LB_Y0) * HEIGHT) - 6);
+	r.w = (int)(((LB_X1 - LB_X0) * WIDTH - 6) * loaded / total);
+	if (r.w <= 4)
+		return ;
+	draw_rect(cub, r, 0xF5F5F5FF);
+	draw_rect(cub, rect(r.x + r.w - 3, r.y, 3, r.h), 0x3AD6F2FF);
+	draw_rect(cub, rect(r.x, r.y + r.h - 2, r.w, 2), 0xE8344EFF);
 }
 
-void	loading_screen(t_cub *cub)
+static void	intro_text(t_cub *cub, int loaded)
 {
-	int	x;
-	int	y;
+	char	buf[TEXT_LEN];
 
-	x = 0;
-	while (x < WIDTH)
+	buf[0] = '\0';
+	if (cub->state == STATE_LOADING)
 	{
-		cub->game.elem.tex_x = (int)((float)x * cub->game.tex->width / WIDTH);
-		y = 0;
-		while (y < HEIGHT)
-		{
-			cub->game.elem.tex_y = (int)((float)y
-					* cub->game.tex->height / HEIGHT);
-			if (cub->game.elem.tex_y >= 0 && (uint32_t)cub->game.elem.tex_y
-				< cub->game.tex->height && cub->game.elem.tex_x >= 0
-				&& (uint32_t)cub->game.elem.tex_x < cub->game.tex->width)
-			{
-				loading_calc(cub);
-				if (cub->game.elem.colors.alpha > 0)
-					mlx_put_pixel(cub->img, x, y, cub->game.elem.color);
-			}
-			y++;
-		}
-		x++;
+		num_add(buf, loaded * 100 / cub->game.total);
+		str_add(buf, "%");
 	}
+	else if ((int)(cub->time * 2.5) % 2 == 0)
+		str_add(buf, "PRESS ENTER TO START");
+	set_text(cub, T_SUB, buf);
 }
 
-void	load_page(t_cub *cub)
+void	start_game(t_cub *cub)
 {
+	join_loaders(cub);
+	set_text(cub, T_SUB, "");
+	cub->state = STATE_RUNNING;
+	cub->fade = 1.0;
+	cub->mouse_init = 0;
+}
+
+void	intro_frame(t_cub *cub)
+{
+	int	loaded;
+	int	done;
+
 	pthread_mutex_lock(&cub->game.load_mutex);
-	if (cub->game.loading_complete == STATE_LOADING)
-		loading_screen(cub);
-	else
-	{
-		draw_crosshair(cub);
-		if (cub->reload.check == 1)
-			reload_weapon(cub);
-		else if (cub->shot[cub->sp - 1].check == 1)
-			render_shot(cub);
-		else if (cub->move[cub->val].tr == 1)
-			render_move(cub);
-		else if (cub->hands[cub->sp - 1].tr == 0)
-			render_hands(cub);
-		else if (cub->hands[cub->sp - 1].tr == 1)
-			render_weapon(cub);
-	}
+	loaded = cub->game.loaded;
+	done = cub->game.loading_complete;
 	pthread_mutex_unlock(&cub->game.load_mutex);
+	if (done && cub->state == STATE_LOADING)
+		cub->state = STATE_READY;
+	rays_clear(cub->doors);
+	raycast(cub);
+	dim_screen(cub, 80);
+	blit_overlay(cub, cub->game.tex, 0, 0);
+	draw_progress(cub, loaded);
+	intro_text(cub, loaded);
+	if (cub->state == STATE_READY
+		&& key_pressed(cub, MLX_KEY_ENTER, &cub->enter_prev))
+		start_game(cub);
 }

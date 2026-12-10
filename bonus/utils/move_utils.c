@@ -29,65 +29,31 @@ void	rotate(t_cub *cub, double rot_speed)
 		+ cub->player.plan.y * cos(rot_speed);
 }
 
-int	is_valid_move(t_cub *cub, int x, int y)
+static double	sgn(double v)
 {
-	t_doors	*tmp;
-
-	tmp = cub->doors;
-	if (cub->map.map[y][x] == '0')
+	if (v > 0)
 		return (1);
-	if (cub->map.map[y][x] == 'P' || cub->map.map[y][x] == 'H')
-	{
-		while (tmp)
-		{
-			if (tmp->pos.x == x && tmp->pos.y == y && tmp->state != CLOSE
-				&& tmp->state != CLOSING)
-				return (1);
-			tmp = tmp->next;
-		}
-	}
+	if (v < 0)
+		return (-1);
 	return (0);
 }
 
-void	move_player_up_down(t_cub *cub, int dir)
+void	try_move(t_cub *cub, t_vector *pos, t_vector mv)
 {
-	if (dir == -1)
-	{
-		if (is_valid_move(cub, (int)(cub->player.pos.x
-				- (cub->player.dir.x * cub->player.move_speed))
-			, (int)cub->player.pos.y))
-			cub->player.pos.x -= cub->player.dir.x * cub->player.move_speed;
-		if (is_valid_move(cub, (int)(cub->player.pos.x),
-			(int)(cub->player.pos.y - cub->player.dir.y
-			* cub->player.move_speed)))
-			cub->player.pos.y -= cub->player.dir.y * cub->player.move_speed;
-		return ;
-	}
-	if (is_valid_move(cub, (int)(cub->player.pos.x
-			+ (cub->player.dir.x * cub->player.move_speed))
-		, (int)cub->player.pos.y))
-		cub->player.pos.x += cub->player.dir.x * cub->player.move_speed;
-	if (is_valid_move(cub, (int)(cub->player.pos.x),
-		(int)(cub->player.pos.y + cub->player.dir.y * cub->player.move_speed)))
-		cub->player.pos.y += cub->player.dir.y * cub->player.move_speed;
+	if (cell_walkable(cub, (int)(pos->x + mv.x + sgn(mv.x) * WALL_MARGIN),
+		(int)pos->y))
+		pos->x += mv.x;
+	if (cell_walkable(cub, (int)pos->x,
+		(int)(pos->y + mv.y + sgn(mv.y) * WALL_MARGIN)))
+		pos->y += mv.y;
 }
 
-void	move_left_and_right(t_cub *cub, int dir)
+void	player_input(t_cub *cub)
 {
-	if (dir == -1)
-	{
-		if (is_valid_move(cub, (int)(cub->player.pos.x - cub->player.plan.x
-				* cub->player.move_speed), (int)(cub->player.pos.y)))
-			cub->player.pos.x -= cub->player.plan.x * cub->player.move_speed;
-		if (is_valid_move(cub, (int)(cub->player.pos.x), (int)(cub->player.pos.y
-			- cub->player.plan.y * cub->player.move_speed)))
-			cub->player.pos.y -= cub->player.plan.y * cub->player.move_speed;
-		return ;
-	}
-	if (is_valid_move(cub, (int)(cub->player.pos.x + cub->player.plan.x
-			* cub->player.move_speed), (int)(cub->player.pos.y)))
-		cub->player.pos.x += cub->player.plan.x * cub->player.move_speed;
-	if (is_valid_move(cub, (int)(cub->player.pos.x), (int)(cub->player.pos.y
-		+ cub->player.plan.y * cub->player.move_speed)))
-		cub->player.pos.y += cub->player.plan.y * cub->player.move_speed;
+	door_keys(cub);
+	move_keys(cub);
+	rotate_keys(cub);
+	cursor_mode(cub);
+	weapon_keys(cub);
+	handle_mouse(cub);
 }

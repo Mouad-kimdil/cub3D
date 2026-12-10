@@ -83,7 +83,7 @@ void	build_check_map(t_map *map)
 		if (f)
 			break ;
 	}
-	flood_fill_recursive(map, j, i);
+	flood_fill_recursive(map, i, j);
 }
 
 void	parse_map_content(t_cub *cub)

@@ -14,80 +14,63 @@
 
 void	door_info(t_cub *cub, t_doors *target, int ray)
 {
-	t_door_ray	*new;
-	float		pr;
+	t_door_ray	*r;
 
-	pr = calculate_distance(cub);
-	new = lst_new_ray(pr, cub->raycast.side, ray);
-	if (!new)
-		ft_exit(MALLOC_FAILURE, cub, 1);
-	new->ray_dir.x = cub->raycast.ray_dir.x;
-	new->ray_dir.y = cub->raycast.ray_dir.y;
-	target->distance = ((cub->player.pos.x - cub->raycast.map_pos.x)
-			* (cub->player.pos.x - cub->raycast.map_pos.x))
-		+ ((cub->player.pos.y - cub->raycast.map_pos.y)
-			* (cub->player.pos.y - cub->raycast.map_pos.y));
-	target->distance = sqrt(target->distance);
-	target->ray = lst_add_ray(&target->ray, new);
+	if (target->nrays >= WIDTH)
+		return ;
+	r = &target->rays[target->nrays];
+	target->nrays++;
+	r->prep_dist = calculate_distance(cub);
+	r->side = cub->raycast.side;
+	r->ray = ray;
+	r->ray_dir = cub->raycast.ray_dir;
+	target->distance = hypot(cub->player.pos.x - (target->pos.x + 0.5),
+			cub->player.pos.y - (target->pos.y + 0.5));
 }
 
 void	add_door_ray(t_cub *cub, int ray)
 {
-	t_doors		*tmp;
+	t_doors	*door;
 
-	tmp = cub->doors;
-	while (tmp)
-	{
-		if (tmp->pos.x == cub->raycast.map_pos.x
-			&& tmp->pos.y == cub->raycast.map_pos.y)
-		{
-			door_info(cub, tmp, ray);
-			break ;
-		}
-		tmp = tmp->next;
-	}
+	door = find_door(cub->doors, cub->raycast.map_pos.x,
+			cub->raycast.map_pos.y);
+	if (door)
+		door_info(cub, door, ray);
 }
 
-void	render_door(t_cub *cub, t_doors *door)
+static void	render_item(t_cub *cub, t_draw *item)
 {
-	t_door_ray	*t;
+	t_bill	b;
 
-	t = door->ray;
-	while (t)
+	if (item->kind == DRAW_DOOR)
 	{
-		if (door->type == SLIDE_UP)
-			door_text(cub, t, door);
-		else if (door->type == HIDDEN)
-			door_t(cub, t, door);
-		t = t->next;
+		render_door(cub, (t_doors *)item->ptr);
+		return ;
 	}
+	if (item->kind == DRAW_ENEMY)
+		enemy_bill(&((t_doors *)item->ptr)->sprite, &b);
+	else
+		pickup_bill(cub, (t_pickup *)item->ptr, &b);
+	render_bill(cub, &b);
 }
 
 void	render_assets(t_cub *cub)
 {
-	t_doors		*current;
+	int	i;
 
-	if (in_fov(cub->doors))
+	build_draw_list(cub);
+	sort_draw_list(cub->draw, cub->ndraw);
+	i = 0;
+	while (i < cub->ndraw)
 	{
-		sort_doors(cub->doors);
-		current = cub->doors;
-		while (current)
-		{
-			if (current->distance > 0)
-			{
-				if (current->type == SPRITE)
-					render_sprites(cub, &current->sprite);
-				else
-					render_door(cub, current);
-			}
-			current = current->next;
-		}
+		render_item(cub, &cub->draw[i]);
+		i++;
 	}
 }
 
 void	raycast(t_cub *cub)
 {
-	int			ray;
+	int	ray;
 
 	ray = 0;
 	while (ray < WIDTH)

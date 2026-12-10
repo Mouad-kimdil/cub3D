@@ -12,59 +12,70 @@
 
 #include "../../includes/cub3D_bonus.h"
 
+int	key_pressed(t_cub *cub, keys_t key, int *prev)
+{
+	int	down;
+	int	pressed;
+
+	down = mlx_is_key_down(cub->mlx, key);
+	pressed = (down && !*prev);
+	*prev = down;
+	return (pressed);
+}
+
 void	door_keys(t_cub *cub)
 {
-	t_doors	*last;
+	t_doors	*d;
 
-	last = target_door(cub->doors);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && last && last->state == CLOSE)
-	{
-		if (last->distance >= 0 && last->distance < 3)
-			last->state = OPENING;
-	}
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && last && last->state == OPEN)
-	{
-		if (last->distance >= 0 && last->distance < 3)
-			last->state = CLOSING;
-	}
-	update_door(cub);
+	d = target_door(cub->doors);
+	if (!d || d->distance < 0 || d->distance >= 3)
+		return ;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_O) && d->state == CLOSE)
+		d->state = OPENING;
+	if (mlx_is_key_down(cub->mlx, MLX_KEY_C) && d->state == OPEN
+		&& ((int)cub->player.pos.x != d->pos.x
+			|| (int)cub->player.pos.y != d->pos.y))
+		d->state = CLOSING;
 }
 
 void	move_keys(t_cub *cub)
 {
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_W))
-		move_player_up_down(cub, 1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_S))
-		move_player_up_down(cub, -1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_A))
-		move_left_and_right(cub, -1);
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_D))
-		move_left_and_right(cub, 1);
+	t_vector	mv;
+	double		len;
+	int			f;
+	int			s;
+
+	f = mlx_is_key_down(cub->mlx, MLX_KEY_W)
+		- mlx_is_key_down(cub->mlx, MLX_KEY_S);
+	s = mlx_is_key_down(cub->mlx, MLX_KEY_D)
+		- mlx_is_key_down(cub->mlx, MLX_KEY_A);
+	mv.x = cub->player.dir.x * f + cub->player.plan.x * s;
+	mv.y = cub->player.dir.y * f + cub->player.plan.y * s;
+	len = hypot(mv.x, mv.y);
+	cub->moving = (len > 0.01);
+	if (!cub->moving)
+		return ;
+	mv.x = mv.x / len * MOVE_SPEED * cub->dt;
+	mv.y = mv.y / len * MOVE_SPEED * cub->dt;
+	try_move(cub, &cub->player.pos, mv);
 }
 
 void	rotate_keys(t_cub *cub)
 {
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_RIGHT))
-		rotate(cub, cub->player.rot_speed);
+		rotate(cub, ROT_SPEED * cub->dt);
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_LEFT))
-		rotate(cub, -cub->player.rot_speed);
+		rotate(cub, -ROT_SPEED * cub->dt);
 }
 
 void	cursor_mode(t_cub *cub)
 {
-	if (mlx_is_key_down(cub->mlx, MLX_KEY_TAB))
-	{
-		if (cub->check == 0)
-		{
-			mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_DISABLED);
-			cub->player.rot_speed = 0.05;
-			cub->check = 1;
-		}
-		else if (cub->check == 1)
-		{
-			mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_NORMAL);
-			cub->player.rot_speed = 0.1;
-			cub->check = 0;
-		}
-	}
+	if (!key_pressed(cub, MLX_KEY_TAB, &cub->tab_prev))
+		return ;
+	cub->check = !cub->check;
+	if (cub->check)
+		mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_DISABLED);
+	else
+		mlx_set_cursor_mode(cub->mlx, MLX_MOUSE_NORMAL);
+	cub->mouse_init = 0;
 }

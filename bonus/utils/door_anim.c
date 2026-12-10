@@ -12,20 +12,20 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-void	slide_door(t_doors *door, float speed)
+void	slide_door(t_doors *door, double step)
 {
 	if (door->state == OPENING)
 	{
-		door->height -= 0.05 * speed;
-		if (door->height <= 0.00)
+		door->height -= step;
+		if (door->height <= DOOR_OPEN_HEIGHT)
 		{
-			door->height = 0.00;
+			door->height = DOOR_OPEN_HEIGHT;
 			door->state = OPEN;
 		}
 	}
 	else if (door->state == CLOSING)
 	{
-		door->height += 0.05 * speed;
+		door->height += step;
 		if (door->height >= 1.0)
 		{
 			door->height = 1.0;
@@ -50,11 +50,8 @@ void	hidden_door(t_doors *door, t_cub *cub)
 
 void	door_animation(t_doors *door, t_cub *cub)
 {
-	float	speed;
-
-	speed = 1.0;
 	if (door->type == SLIDE_UP)
-		slide_door(door, speed);
+		slide_door(door, DOOR_SPEED * cub->dt);
 	else
 		hidden_door(door, cub);
 }
@@ -75,25 +72,15 @@ void	update_door(t_cub *cub)
 
 t_doors	*target_door(t_doors *doors)
 {
-	t_doors	*tmp;
 	t_doors	*min;
 
-	min = doors;
-	if (!doors)
-		return (NULL);
-	if (!min->next)
-		return (min);
-	tmp = min->next;
-	while (tmp)
+	min = NULL;
+	while (doors)
 	{
-		if (tmp->type == SPRITE || tmp->distance == -1)
-		{
-			tmp = tmp->next;
-			continue ;
-		}
-		if (tmp->distance < min->distance)
-			min = tmp;
-		tmp = tmp->next;
+		if (doors->type != SPRITE && doors->distance >= 0
+			&& (!min || doors->distance < min->distance))
+			min = doors;
+		doors = doors->next;
 	}
 	return (min);
 }

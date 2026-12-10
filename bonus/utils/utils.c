@@ -12,56 +12,73 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-int	get_rgb(t_color *color)
+int	fog_shade(double distance)
 {
-	return (color->r << 24 | color->g << 16 | color->b << 8 | 0xFF);
+	if (distance <= 1.0)
+		return (256);
+	return ((int)(256.0 / distance));
 }
 
-int	get_random_value(void)
+uint32_t	fog_px(uint32_t px, int shade)
 {
-	return ((rand() % 12) + 1);
+	uint32_t	rb;
+	uint32_t	g;
+
+	rb = ((px & 0x00FF00FF) * (uint32_t)shade >> 8) & 0x00FF00FF;
+	g = ((px & 0x0000FF00) * (uint32_t)shade >> 8) & 0x0000FF00;
+	return (rb | g | (px & 0xFF000000));
 }
 
-uint32_t	get_color_fog(uint8_t *pixel, float distance)
+uint32_t	tint_px(uint32_t px, int shade, int red)
 {
-	unsigned char	red;
-	unsigned char	green;
-	unsigned char	blue;
-	unsigned char	alpha;
-	uint32_t		color;
+	uint32_t	r;
+	uint32_t	g;
+	uint32_t	b;
 
-	if (distance < 1.0)
-		distance = 1.0;
-	if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0 && pixel[3] == 255)
+	r = px & 0xFF;
+	g = (px >> 8) & 0xFF;
+	b = (px >> 16) & 0xFF;
+	if (red)
 	{
-		red = pixel[0];
-		green = pixel[1];
-		blue = pixel[2];
-		alpha = pixel[3];
+		r = r + ((255 - r) * red >> 8);
+		g = g - (g * red >> 9);
+		b = b - (b * red >> 9);
 	}
-	else
-	{
-		red = pixel[0] / distance;
-		green = pixel[1] / distance;
-		blue = pixel[2] / distance;
-		alpha = pixel[3];
-	}
-	color = (red << 24) | (green << 16) | (blue << 8) | alpha;
-	return (color);
+	return ((r * shade >> 8) | (g * shade >> 8) << 8
+		| (b * shade >> 8) << 16 | (px & 0xFF000000));
 }
 
 void	pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
 {
+	double	bottom;
+
+	if (ray->prep_dist <= 0.1)
+		ray->prep_dist = 0.1;
 	tex->line_height = (int)(HEIGHT / ray->prep_dist);
-	tex->draw_start = HEIGHT / 2 - tex->line_height / 2;
+	tex->top = HEIGHT / 2.0 - tex->line_height / 2.0;
+	bottom = tex->top + tex->line_height * door->height;
+	tex->draw_start = (int)tex->top;
 	if (tex->draw_start < 0)
 		tex->draw_start = 0;
-	tex->draw_end = tex->draw_start + (tex->line_height * door->height);
-	if (tex->draw_end >= HEIGHT)
-		tex->draw_end = HEIGHT - 1;
+	tex->draw_end = (int)bottom;
+	if (tex->draw_end > HEIGHT)
+		tex->draw_end = HEIGHT;
 	if (ray->side == 0)
 		tex->wx = cub->player.pos.y + (ray->prep_dist * ray->ray_dir.y);
 	else
 		tex->wx = cub->player.pos.x + (ray->prep_dist * ray->ray_dir.x);
 	tex->wx -= floor(tex->wx);
+}
+
+void	door_tex_coords(t_tex_door *tex, t_door_ray *ray, t_doors *door)
+{
+	tex->t = door->door;
+	tex->tx = (tex->wx * tex->t->width);
+	if (ray->side == 0 && ray->ray_dir.x > 0)
+		tex->tx = tex->t->width - tex->tx - 1;
+	if (ray->side == 1 && ray->ray_dir.y < 0)
+		tex->tx = tex->t->width - tex->tx - 1;
+	tex->step = 1.0 * tex->t->height / tex->line_height;
+	tex->tex_pos = (tex->draw_start - tex->top) * tex->step
+		+ (1.0 - door->height) * tex->t->height;
 }

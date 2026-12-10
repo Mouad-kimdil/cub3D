@@ -34,8 +34,6 @@ void	clean_doors(t_cub *cub)
 	{
 		if (tmp->door && tmp->type == SLIDE_UP)
 			mlx_delete_texture(tmp->door);
-		if (tmp->door && tmp->type == SPRITE)
-			mlx_delete_texture(tmp->sprite.text);
 		tmp = tmp->next;
 	}
 }
@@ -52,8 +50,34 @@ void	clean_path(t_cub *cub)
 	}
 }
 
+void	clean_world(t_cub *cub)
+{
+	int	i;
+
+	join_loaders(cub);
+	i = 0;
+	while (i < ENEMY_TEXTURES)
+	{
+		if (cub->enemy_tex[i])
+			mlx_delete_texture(cub->enemy_tex[i]);
+		i++;
+	}
+	i = 0;
+	while (i < 2)
+	{
+		if (cub->pickup_tex[i])
+			mlx_delete_texture(cub->pickup_tex[i]);
+		i++;
+	}
+	free(cub->row_len);
+	free(cub->draw);
+	free(cub->pickups);
+	free(cub->vignette);
+}
+
 void	clean_cub(t_cub *cub)
 {
+	clean_world(cub);
 	if (cub->map.fd >= 0)
 		close(cub->map.fd);
 	string_free(cub->map.map);

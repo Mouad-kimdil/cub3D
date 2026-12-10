@@ -42,6 +42,43 @@
 # define HIT_VER 0
 
 # define FRAME_DURATION 0.05
+# define ANIM_FRAME 0.03
+# define DOOR_OPEN_HEIGHT 0.03
+# define DOOR_SPEED 2.0
+# define NUM_LOADERS 4
+# define ENEMY_TEXTURES 13
+# define ENEMY_TEX_H 512
+# define TEXT_LEN 48
+# define STAGE_COUNT 5
+
+# define MOVE_SPEED 3.5
+# define ROT_SPEED 2.5
+# define MOUSE_SENS 0.003
+# define WALL_MARGIN 0.2
+
+# define MAX_HP 100
+# define MAG_SIZE 12
+# define START_AMMO 36
+# define HEAL_AMOUNT 25
+# define AMMO_PICKUP 12
+# define KNIFE_RANGE 1.6
+# define KNIFE_DAMAGE 2
+# define PISTOL_DAMAGE 1
+# define HURT_TIME 0.35
+# define MSG_TIME 1.5
+
+# define ENEMY_HP 5
+# define ENEMY_SPEED 1.4
+# define ENEMY_SIGHT 9.0
+# define ENEMY_REACH 1.0
+# define ENEMY_DAMAGE 8
+# define ENEMY_COOLDOWN 1.2
+# define DEATH_TIME 0.7
+
+# define LB_X0 0.256
+# define LB_X1 0.744
+# define LB_Y0 0.545
+# define LB_Y1 0.638
 
 # define GREEN 0x00FF00B6
 # define BLACK 0x000000FF
@@ -50,17 +87,61 @@
 # define BLUE 0x6495EDFF
 # define GRAY 0x999999FF
 
+
 typedef enum e_game_state
 {
 	STATE_LOADING,
+	STATE_READY,
 	STATE_RUNNING,
+	STATE_DEAD,
+	STATE_WON,
 }	t_game_state;
 
-typedef enum e_mouse_state
+typedef enum e_enemy_state
 {
-	IN,
-	OUT,
-}	t_mouse_state;
+	ALIVE,
+	DYING,
+	DEAD,
+}	t_enemy_state;
+
+typedef enum e_draw_kind
+{
+	DRAW_DOOR,
+	DRAW_ENEMY,
+	DRAW_PICKUP,
+}	t_draw_kind;
+
+typedef enum e_pickup_type
+{
+	PICK_HEALTH,
+	PICK_AMMO,
+}	t_pickup_type;
+
+typedef enum e_text_id
+{
+	T_TITLE,
+	T_SUB,
+	T_HP,
+	T_AMMO,
+	T_KILLS,
+	T_MSG,
+	T_COUNT,
+}	t_text_id;
+
+typedef enum e_door_state
+{
+	OPEN,
+	CLOSE,
+	OPENING,
+	CLOSING,
+}	t_door_state;
+
+typedef enum e_door_type
+{
+	SLIDE_UP,
+	HIDDEN,
+	SPRITE,
+}	t_door_type;
 
 typedef struct s_color
 {
@@ -81,14 +162,13 @@ typedef struct s_vect_int
 	int	y;
 }	t_vect_int;
 
-typedef struct s_colors
+typedef struct s_rect
 {
-	uint8_t	*pixel;
-	uint8_t	red;
-	uint8_t	green;
-	uint8_t	blue;
-	uint8_t	alpha;
-}	t_colors;
+	int	x;
+	int	y;
+	int	w;
+	int	h;
+}	t_rect;
 
 typedef struct s_raycast
 {
@@ -104,7 +184,6 @@ typedef struct s_raycast
 	int				line_height;
 	int				draw_start;
 	int				draw_end;
-	uint32_t		color;
 	mlx_texture_t	*texture;
 	double			wall_x;
 	long			tx;
@@ -137,17 +216,64 @@ typedef struct s_ray
 
 typedef struct s_sprite
 {
-	char			*path;
-	double			x;
-	double			y;
-	t_vect_int		pos;
-	double			distance;
+	t_vector		pos;
+	t_vector		spawn;
 	mlx_texture_t	*text;
 	int				health;
-	int				check;
-	int				hit;
 	int				num;
+	int				state;
+	int				alert;
+	int				moving;
+	double			hit_timer;
+	double			death_timer;
+	double			attack_cd;
+	double			bob;
 }	t_sprite;
+
+typedef struct s_pickup
+{
+	t_vector	pos;
+	int			type;
+	int			active;
+	double		bob;
+}	t_pickup;
+
+typedef struct s_bill
+{
+	t_vector		pos;
+	mlx_texture_t	*tex;
+	double			scale;
+	double			lift;
+	double			sink;
+	double			depth;
+	int				bright;
+	int				shade;
+	int				red;
+	int				screen_x;
+	int				size;
+	int				width;
+	int				left;
+	int				top;
+	int				floor_y;
+}	t_bill;
+
+typedef struct s_draw
+{
+	int		kind;
+	void	*ptr;
+	double	dist;
+}	t_draw;
+
+typedef struct s_text
+{
+	mlx_image_t	*img;
+	char		buf[TEXT_LEN];
+	int			x;
+	int			y;
+	int			scale;
+	int			align;
+	uint32_t	color;
+}	t_text;
 
 typedef struct s_map
 {
@@ -191,40 +317,22 @@ typedef struct s_player
 	float		rot_speed;
 }	t_player;
 
-typedef enum e_door_state
-{
-	OPEN,
-	CLOSE,
-	OPENING,
-	CLOSING,
-}	t_door_state;
-
-typedef enum e_door_type
-{
-	SLIDE_UP,
-	HIDDEN,
-	SPRITE,
-}	t_door_type;
-
 typedef struct s_door_ray
 {
-	float				prep_dist;
-	int					side;
-	t_vector			ray_dir;
-	int					ray;
-	struct s_door_ray	*next;
+	float		prep_dist;
+	int			side;
+	t_vector	ray_dir;
+	int			ray;
 }	t_door_ray;
 
 typedef struct s_doors
 {
 	t_vect_int		pos;
-	t_door_ray		*ray;
+	t_door_ray		*rays;
+	int				nrays;
 	t_door_type		type;
 	float			distance;
-	int				f;
 	float			height;
-	int				s;
-	float			prev_pr;
 	mlx_texture_t	*door;
 	t_door_state	state;
 	t_sprite		sprite;
@@ -233,101 +341,80 @@ typedef struct s_doors
 
 typedef struct s_minimap
 {
-	float			radius;
-	mlx_image_t		*img;
-	int				tile_size;
-	int				radar_radius;
-	t_vector		center;
-	t_vector		offset;
+	float		radius;
+	mlx_image_t	*img;
+	int			tile_size;
+	int			radar_radius;
+	t_vector	center;
+	t_vector	offset;
 }	t_minimap;
-
-typedef struct s_texture_elem
-{
-	int			tex_x;
-	int			d;
-	int			tex_y;
-	uint32_t	color;
-	t_colors	colors;
-}	t_texture_elem;
 
 typedef struct s_reload
 {
-	char				*path[79];
-	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[79];
-	int					current_frame;
-	int					num_of_frames;
-	int					check;
-	int					reload;
-	t_texture_elem		elem;
+	char			*path[79];
+	mlx_texture_t	*frames[79];
+	int				current_frame;
+	int				num_of_frames;
+	double			timer;
+	int				check;
+	int				reload;
 }	t_reload;
 
 typedef struct s_weapon
 {
-	char				*path[79];
-	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[79];
-	int					current_frame;
-	double				frame_timer;
-	int					num_of_frames;
-	t_texture_elem		elem;
+	char			*path[79];
+	mlx_texture_t	*frames[79];
+	int				current_frame;
+	double			frame_timer;
+	int				num_of_frames;
 }	t_weapon;
 
 typedef struct s_shot
 {
-	int					check;
-	char				*path[37];
-	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[37];
-	int					current_frame;
-	int					num_of_frames;
-	t_texture_elem		elem;
+	int				check;
+	int				impact;
+	char			*path[37];
+	mlx_texture_t	*frames[37];
+	int				current_frame;
+	int				num_of_frames;
+	double			timer;
 }	t_shot;
 
 typedef struct s_hands
 {
-	int					tr;
-	char				*path;
-	mlx_texture_t		*tex;
-	t_texture_elem		elem;
+	int				tr;
+	char			*path;
+	mlx_texture_t	*tex;
 }	t_hands;
 
 typedef struct s_move
 {
-	int					tr;
-	char				*path[21];
-	mlx_texture_t		*tex;
-	mlx_texture_t		*frames[21];
-	int					current_frame;
-	int					num_of_frames;
-	t_texture_elem		elem;
+	int				tr;
+	char			*path[21];
+	mlx_texture_t	*frames[21];
+	int				current_frame;
+	int				num_of_frames;
+	double			timer;
 }	t_move;
 
-typedef struct s_vars
+typedef struct s_loader
 {
-	double				sprite_x;
-	double				sprite_y;
-	double				inv_matrix;
-	double				transform_x;
-	double				transform_y;
-	int					sprite_screen_x;
-	int					sprite_height;
-	int					draw_start_y;
-	int					draw_end_y;
-	int					sprite_width;
-	int					draw_start_x;
-	int					draw_end_x;
-	t_texture_elem		elem;
-}	t_vars;
+	struct s_cub	*cub;
+	int				id;
+}	t_loader;
 
 typedef struct s_game
 {
-	pthread_t			thread;
-	char				*path;
-	mlx_texture_t		*tex;
-	pthread_mutex_t		load_mutex;
-	int					loading_complete;
-	t_texture_elem		elem;
+	pthread_t		threads[NUM_LOADERS];
+	t_loader		loaders[NUM_LOADERS];
+	int				started;
+	int				loaded;
+	int				done;
+	int				total;
+	char			*path;
+	mlx_texture_t	*tex;
+	pthread_mutex_t	load_mutex;
+	int				loading_complete;
 }	t_game;
 
 typedef struct s_tex_door
@@ -336,6 +423,7 @@ typedef struct s_tex_door
 	int				line_height;
 	int				draw_start;
 	int				draw_end;
+	double			top;
 	double			wx;
 	mlx_texture_t	*t;
 	double			step;
@@ -352,6 +440,8 @@ typedef struct s_cub
 	t_textures		textures;
 	t_minimap		minimap;
 	t_map			map;
+	char			*map_path;
+	int				stage;
 	t_doors			*doors;
 	int32_t			wd;
 	int32_t			ht;
@@ -360,10 +450,13 @@ typedef struct s_cub
 	char			*hidden_door_path[3];
 	mlx_texture_t	*open_hidden_png;
 	mlx_texture_t	*close_hidden_png;
+	mlx_texture_t	*enemy_tex[ENEMY_TEXTURES];
+	mlx_texture_t	*pickup_tex[2];
+	mlx_texture_t	*weapon_tex;
 	t_player		player;
+	t_player		spawn;
 	t_raycast		raycast;
 	t_dir			direction;
-	t_vars			vars;
 	t_hands			hands[2];
 	t_weapon		weapon[2];
 	t_move			move[2];
@@ -371,21 +464,47 @@ typedef struct s_cub
 	t_reload		reload;
 	t_game			game;
 	t_ray			ray;
+	t_text			texts[T_COUNT];
+	t_draw			*draw;
+	int				ndraw;
+	t_pickup		*pickups;
+	int				*row_len;
+	int				rows;
+	float			row_dist[HEIGHT];
+	int				row_shade[HEIGHT];
+	uint8_t			*vignette;
+	t_game_state	state;
 	int				sp;
 	int				val;
 	int				check;
-	int				tr;
-	int				num;
-	int				animation;
+	int				hp;
+	int				ammo;
+	int				kills;
+	int				total_enemies;
+	int				moving;
+	int				tab_prev;
+	int				enter_prev;
+	int				mouse_x;
+	int				mouse_init;
+	double			dt;
+	double			time;
+	double			hurt;
+	double			hitmark;
+	double			recoil;
+	double			walk;
+	double			sway;
+	double			fade;
+	double			msg_timer;
+	double			end_timer;
 }	t_cub;
 
 void			ft_exit(const char *msg, t_cub *cub, int flag);
 void			ft_error(t_cub *cub, int flag);
 void			err_exit(char *str);
 void			clean_cub(t_cub *cub);
+void			clean_world(t_cub *cub);
 void			free_line(char **line);
 void			free_arr(void **arr);
-void			free_line(char **line);
 void			ft_free(void **ptr);
 void			string_free(char **str);
 void			exit_invalid_config(t_cub *cub);
@@ -400,7 +519,6 @@ void			clean_doors(t_cub *cub);
 void			clean_path(t_cub *cub);
 void			clean_texture(t_cub *cub);
 void			clean_directions(t_cub *cub);
-
 int				ft_strlen(char *str);
 int				ft_strcmp(const char *s1, const char *s2);
 void			ft_putstr_fd(const char *str, int fd);
@@ -414,7 +532,12 @@ char			*ft_strrchr(char *s, int c);
 char			**add_arr(char **arr, char *str);
 int				str_include(char *str, char c);
 void			*ft_memset(void *str, int c, size_t n);
-
+char			*ft_itoa(int nb);
+int				ft_len(long nb);
+char			*ft_strjoin_v2(char *s1, char *s2);
+void			str_copy(char *dst, char *src, int size);
+void			str_add(char *dst, char *src);
+void			num_add(char *dst, int n);
 void			generate_sprite_paths(t_cub *cub, char *path, int count);
 void			generate_shot_paths(t_cub *cub, char *path, int count, int j);
 void			generate_reload_paths(t_cub *cub, char *path, int count);
@@ -425,57 +548,129 @@ void			initialize_action_sprites(t_cub *cub);
 void			initialize_move_sprites(t_cub *cub);
 void			initialize_sprites(t_cub *cub);
 void			set_doors_path(t_cub *cub);
-
 void			load_textures(t_cub *cub);
 void			load_background(t_cub *cub);
 void			load_essential(t_cub *cub);
+void			join_loaders(t_cub *cub);
+void			*loader_routine(void *arg);
+int				total_frames(t_cub *cub);
+void			build_doors(t_cub *cub);
 void			load_door(t_cub *cub, int i, int j);
 void			load_hidden_door(t_cub *cub, int i, int j);
 void			load_enemie(t_cub *cub, int i, int j, int *num);
-void			load_weapon(t_cub *cub, int i);
-void			load_move(t_cub *cub, int i);
-void			load_reload(t_cub *cub);
-void			load_shot(t_cub *cub);
-
-void			update_reload(t_cub *cub, int *x);
-void			update_shot(t_cub *cub, int *x);
-void			update_move(t_cub *cub, int *x);
-void			update_weapon(t_cub *cub, int *x);
-
-void			*routine(void *arg);
-void			build_doors(t_cub *cub);
-
-int				get_random_value(void);
-int				get_rgb(t_color *color);
-
+int				resize_texture(mlx_texture_t *t, uint32_t w, uint32_t h);
+mlx_texture_t	*load_overlay(char *path);
+void			load_enemy_textures(t_cub *cub);
+void			clear_loading_bar(mlx_texture_t *t);
+void			make_pickup_textures(t_cub *cub);
 double			*set_val(double x1, double x2, double x3, double x4);
 void			find_player(t_cub *cub);
 void			set_player_dir(t_cub *cub, char dir, int x, int y);
 void			set_direction(t_cub *cub);
-
-void			put_weapon_pixel(t_cub *cub, int x, int y);
-void			put_hands_pixel(t_cub *cub, int x, int y);
-void			put_shot_pixel(t_cub *cub, int x, int y);
-void			put_reload_pixel(t_cub *cub, int x, int y);
-void			put_move_pixel(t_cub *cub, int x, int y);
-void			draw_crosshair(t_cub *cub);
-
-void			compute_sprite_transform(t_cub *cub, t_sprite *sprite);
-void			clamp_sprite_dimensions(t_cub *cub, t_sprite *sprite,
-					int *stripe);
-void			put_sprite_pixel(t_cub *cub, t_sprite *sprite,
-					int stripe, int y);
-
-void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
-int				is_valid_pixel(t_cub *cub, t_sprite *sprite);
-void			calculate_sprite_tex_y(t_cub *cub, t_sprite *sprite, int y);
-
-float			calculate_distance(t_cub *cub);
+void			init_minimap(t_cub *cub);
+void			init_window(t_cub *cub);
+void			init_world(t_cub *cub);
+void			init_stage_world(t_cub *cub);
+void			load_stage_textures(t_cub *cub);
+char			*stage_name(int i);
+int				find_stage(char *path);
+char			*stage_path(t_cub *cub, int idx);
+void			unload_stage(t_cub *cub);
+void			go_to_stage(t_cub *cub, int idx);
+mlx_texture_t	*chose_texture(t_cub *cub);
+void			raycast_calc(t_cub *cub, int ray);
+void			dda_prep(t_cub *cub);
+void			move_dda(t_cub *cub);
+void			dda_perform(t_cub *cub, int ray);
 void			pre_wall_tex(t_cub *cub);
 void			walls_tex(t_cub *cub, int ray);
+float			calculate_distance(t_cub *cub);
+void			raycast(t_cub *cub);
+void			door_info(t_cub *cub, t_doors *target, int ray);
 void			add_door_ray(t_cub *cub, int ray);
-void			move_dda(t_cub *cub);
-void			calc_sprite(t_cub *cub);
+void			render_assets(t_cub *cub);
+void			ceil_texture(t_cub *cub, int ray, int y);
+void			floor_texture(t_cub *cub, int ray, int y);
+int				fog_shade(double distance);
+uint32_t		tint_px(uint32_t px, int shade, int red);
+uint32_t		fog_px(uint32_t px, int shade);
+void			transpose_texture(t_cub *cub, mlx_texture_t *t);
+void			prepare_textures(t_cub *cub);
+void			pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex,
+					t_doors *door);
+void			door_tex_coords(t_tex_door *tex, t_door_ray *ray,
+					t_doors *door);
+void			tex_helper(t_cub *cub, t_door_ray *ray, t_doors *door,
+					t_tex_door *tex);
+void			door_text(t_cub *cub, t_door_ray *ray, t_doors *door);
+void			door_t(t_cub *cub, t_door_ray *ray, t_doors *door);
+void			render_door(t_cub *cub, t_doors *door);
+int				bill_project(t_cub *cub, t_bill *b);
+void			render_bill(t_cub *cub, t_bill *b);
+void			enemy_bill(t_sprite *s, t_bill *b);
+void			pickup_bill(t_cub *cub, t_pickup *p, t_bill *b);
+void			build_draw_list(t_cub *cub);
+void			sort_draw_list(t_draw *arr, int n);
+double			dist_to(t_cub *cub, t_vector p);
+void			blit_overlay(t_cub *cub, mlx_texture_t *tex, int ox, int oy);
+void			dim_screen(t_cub *cub, int factor);
+void			apply_effects(t_cub *cub);
+t_rect			rect(int x, int y, int w, int h);
+void			draw_rect(t_cub *cub, t_rect r, uint32_t color);
+void			draw_hud(t_cub *cub);
+void			draw_crosshair(t_cub *cub);
+void			render_weapon(t_cub *cub);
+int				anim_tick(int *frame, double *timer, int count, double dt);
+void			update_weapon_anim(t_cub *cub);
+void			init_texts(t_cub *cub);
+void			set_text(t_cub *cub, int id, char *str);
+void			show_msg(t_cub *cub, char *str);
+void			draw_minimap(t_cub *cub);
+void			draw_minimap_entities(t_cub *cub);
+void			draw_tile_helper(t_cub *cub, t_vect_int pixel, uint32_t color);
+void			tile_helper(t_cub *cub, int x, int y);
+void			draw_circle_border(t_cub *cub, uint32_t color);
+void			draw_tile(t_cub *cub, float x, float y, uint32_t color);
+void			hooks(void *param);
+void			handle_mouse(t_cub *cub);
+void			render_frame(t_cub *cub);
+void			intro_frame(t_cub *cub);
+void			start_game(t_cub *cub);
+void			update_game(t_cub *cub);
+void			enter_end(t_cub *cub, t_game_state state);
+void			reset_game(t_cub *cub);
+void			end_screen_keys(t_cub *cub);
+int				key_pressed(t_cub *cub, keys_t key, int *prev);
+void			player_input(t_cub *cub);
+void			door_keys(t_cub *cub);
+void			move_keys(t_cub *cub);
+void			rotate_keys(t_cub *cub);
+void			cursor_mode(t_cub *cub);
+void			weapon_keys(t_cub *cub);
+void			rotate(t_cub *cub, double rot_speed);
+void			try_move(t_cub *cub, t_vector *pos, t_vector mv);
+t_doors			*find_door(t_doors *doors, int x, int y);
+char			map_cell(t_cub *cub, int x, int y);
+int				cell_walkable(t_cub *cub, int x, int y);
+int				bullet_blocked(t_cub *cub, int x, int y);
+void			cast_ray_pre(t_cub *cub);
+void			cast_ray_calc(t_cub *cub);
+void			step_shot_ray(t_cub *cub);
+double			bullet_depth(t_cub *cub);
+void			shoot(t_cub *cub);
+void			damage_enemy(t_cub *cub, t_sprite *s, int dmg);
+void			hurt_player(t_cub *cub, int dmg);
+void			update_enemies(t_cub *cub);
+void			spawn_pickup(t_cub *cub, t_sprite *s);
+void			update_pickups(t_cub *cub);
+size_t			lst_size(t_doors *door);
+t_doors			*lst_new_door(int x, int y, t_door_type type);
+t_doors			*lst_add_door(t_doors **door, t_doors *new);
+void			doors_clear(t_doors *doors);
+void			rays_clear(t_doors *doors);
+void			door_animation(t_doors *door, t_cub *cub);
+t_doors			*target_door(t_doors *doors);
+void			update_door(t_cub *cub);
 
 int				check_extension(char *file, char *end);
 void			basic_parse(t_cub *cub, int ac, char **av);
@@ -515,79 +710,5 @@ int				player_check(char **map, int i, int j);
 int				is_valid_helper(t_map *map);
 void			build_check_map(t_map *map);
 char			**dup_map(t_map *map);
-
-void			raycast_calc(t_cub *cub, int ray);
-void			dda_perform(t_cub *cub, int ray);
-void			raycast(t_cub *cub);
-void			cast_ray(t_cub *cub);
-int				get_num(t_doors *door);
-void			reduce_health(t_cub *cub, int num);
-
-void			rotate(t_cub *cub, double rot_speed);
-void			handle_mouse(t_cub *cub);
-void			move_player_up_down(t_cub *cub, int dir);
-void			move_left_and_right(t_cub *cub, int dir);
-void			hooks(void *param);
-
-mlx_texture_t	*chose_texture(t_cub *cub);
-void			ceil_floor_text(t_cub *cub, int ray, int f);
-void			ceil_texture(t_cub *cub, int ray, int y);
-void			floor_texture(t_cub *cub, int ray, int y);
-void			door_keys(t_cub *cub);
-void			move_keys(t_cub *cub);
-void			rotate_keys(t_cub *cub);
-void			load_page(t_cub *cub);
-void			loading_screen(t_cub *cub);
-void			weapon_keys(t_cub *cub);
-void			cursor_mode(t_cub *cub);
-
-size_t			lst_size(t_doors *door);
-t_doors			*lst_new_door(t_door_ray *ray, int x, int y, t_door_type type);
-t_doors			*lst_add_door(t_doors **door, t_doors *new);
-void			doors_clear(t_doors *doors);
-t_door_ray		*lst_new_ray(float pre, int side, int ray);
-t_door_ray		*lst_add_ray(t_door_ray **rays, t_door_ray *ray);
-void			rays_clear(t_doors *doors);
-t_doors			*get_last_door(t_doors *doors);
-uint32_t		get_color_fog(uint8_t *pixel, float distance);
-
-void			dda_prep(t_cub *cub);
-void			render_sprites(t_cub *cub, t_sprite *sprite);
-void			render_move(t_cub *cub);
-void			render_hands(t_cub *cub);
-void			render_weapon(t_cub *cub);
-char			*ft_itoa(int nb);
-int				ft_len(long nb);
-char			*ft_strjoin_v2(char *s1, char *s2);
-
-void			reduce_health(t_cub *cub, int num);
-int				get_num(t_doors *door);
-void			cast_ray(t_cub *cub);
-
-void			clean_text(t_cub *cub);
-void			render_shot(t_cub *cub);
-void			cast_ray(t_cub *cub);
-void			reload_weapon(t_cub *cub);
-
-void			draw_minimap(t_cub *cub);
-void			door_animation(t_doors *door, t_cub *cub);
-t_doors			*target_door(t_doors *doors);
-void			update_door(t_cub *cub);
-void			draw_tile_helper(t_cub *cub, t_vect_int pixel,
-					uint32_t color);
-void			tile_helper(t_cub *cub, int x, int y);
-void			draw_circle_border(t_cub *cub, uint32_t color);
-void			draw_tile(t_cub *cub, float x, float y, uint32_t color);
-t_doors			*find_max(t_doors *doors);
-void			swap_helper(t_doors *temp, t_doors *tmp);
-void			sort_doors(t_doors *doors);
-int				in_fov(t_doors *doors);
-void			door_text(t_cub *cub, t_door_ray *ray, t_doors *door);
-void			door_t(t_cub *cub, t_door_ray *ray, t_doors *door);
-void			cast_ray_pre(t_cub *cub);
-void			cast_ray_calc(t_cub *cub);
-bool			is_not_sprite(char c);
-void			pre_calc(t_cub *cub, t_door_ray *ray,
-					t_tex_door *tex, t_doors *door);
 
 #endif

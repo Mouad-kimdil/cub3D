@@ -33,37 +33,22 @@ t_doors	*lst_add_door(t_doors **door, t_doors *new)
 void	doors_clear(t_doors *doors)
 {
 	t_doors	*tmp;
-	t_doors	*curr;
 
-	curr = doors;
-	while (curr)
+	while (doors)
 	{
-		tmp = curr;
-		curr = curr->next;
-		ft_free((void **)&tmp);
+		tmp = doors;
+		doors = doors->next;
+		free(tmp->rays);
+		free(tmp);
 	}
 }
 
 void	rays_clear(t_doors *doors)
 {
-	t_doors		*tmp;
-	t_door_ray	*t;
-	t_door_ray	*c;
-
-	tmp = doors;
-	while (tmp)
+	while (doors)
 	{
-		t = tmp->ray;
-		while (t)
-		{
-			c = t;
-			t = t->next;
-			ft_free((void **)&c);
-		}
-		tmp->ray = NULL;
-		tmp->distance = -1;
-		tmp->sprite.distance = -1;
-		tmp->f = 0;
-		tmp = tmp->next;
+		doors->nrays = 0;
+		doors->distance = -1;
+		doors = doors->next;
 	}
 }

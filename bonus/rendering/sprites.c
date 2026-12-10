@@ -12,147 +12,111 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-void	render_weapon(t_cub *cub)
+int	bill_project(t_cub *cub, t_bill *b)
 {
-	int	x;
-	int	y;
+	t_vector	rel;
+	double		inv;
+	double		tx;
+	double		unit;
 
-	update_weapon(cub, &x);
-	while (++x < WIDTH)
+	rel.x = b->pos.x - cub->player.pos.x;
+	rel.y = b->pos.y - cub->player.pos.y;
+	inv = 1.0 / (cub->player.plan.x * cub->player.dir.y
+			- cub->player.dir.x * cub->player.plan.y);
+	tx = inv * (cub->player.dir.y * rel.x - cub->player.dir.x * rel.y);
+	b->depth = inv * (-cub->player.plan.y * rel.x
+			+ cub->player.plan.x * rel.y);
+	if (b->depth < 0.15)
+		return (0);
+	b->screen_x = (int)(WIDTH / 2.0 * (1 + tx / b->depth));
+	unit = HEIGHT / b->depth;
+	b->size = (int)(unit * b->scale);
+	b->width = (int)(b->size * (double)b->tex->width / b->tex->height);
+	b->floor_y = (int)(HEIGHT / 2.0 + unit / 2.0);
+	b->top = b->floor_y - b->size + (int)(b->sink * b->size)
+		- (int)(b->lift * unit);
+	b->left = b->screen_x - b->width / 2;
+	return (b->size > 1 && b->width > 1);
+}
+
+static void	bill_column(t_cub *cub, t_bill *b, int x)
+{
+	uint32_t	*col;
+	uint32_t	*dst;
+	uint32_t	px;
+	int			y;
+	int			end;
+
+	col = (uint32_t *)b->tex->pixels + (size_t)((x - b->left)
+			* (int)b->tex->width / b->width) * b->tex->height;
+	dst = (uint32_t *)cub->img->pixels + x;
+	y = b->top;
+	if (y < 0)
+		y = 0;
+	end = b->top + b->size;
+	if (end > b->floor_y)
+		end = b->floor_y;
+	if (end > HEIGHT)
+		end = HEIGHT;
+	while (y < end)
 	{
-		cub->weapon[cub->sp - 1].elem.tex_x = (int)((float)x * cub->weapon[
-				cub->sp - 1].tex->width / WIDTH);
-		if (x > 0 && x < WIDTH)
-		{
-			y = -1;
-			while (++y < HEIGHT)
-			{
-				cub->weapon[cub->sp - 1].elem.tex_y = (int)((float)y
-						* cub->weapon[cub->sp - 1].tex->height / HEIGHT);
-				if (cub->weapon[cub->sp - 1].elem.tex_y >= 0
-					&& (uint32_t)cub->weapon[cub->sp - 1].elem.tex_y
-					< cub->weapon[cub->sp - 1].tex->height
-					&& cub->weapon[cub->sp - 1].elem.tex_x >= 0
-					&& (uint32_t)cub->weapon[cub->sp - 1].elem.tex_x
-					< cub->weapon[cub->sp - 1].tex->width)
-					put_weapon_pixel(cub, x, y);
-			}
-		}
+		px = col[(y - b->top) * (int)b->tex->height / b->size];
+		if (px & 0xFF000000)
+			dst[y * WIDTH] = tint_px(px, b->shade, b->red);
+		y++;
 	}
 }
 
-void	render_hands(t_cub *cub)
+void	render_bill(t_cub *cub, t_bill *b)
 {
 	int	x;
-	int	y;
+	int	end;
 
-	x = -1;
-	while (++x < WIDTH)
+	if (!bill_project(cub, b))
+		return ;
+	b->shade = fog_shade(b->depth) * b->bright >> 8;
+	x = b->left;
+	if (x < 0)
+		x = 0;
+	end = b->left + b->width;
+	if (end > WIDTH)
+		end = WIDTH;
+	while (x < end)
 	{
-		cub->hands[cub->sp - 1].elem.tex_x = (int)((float)x
-				* cub->hands[cub->sp - 1].tex->width / WIDTH);
-		if (x > 0 && x < WIDTH)
-		{
-			y = -1;
-			while (++y < HEIGHT)
-			{
-				cub->hands[cub->sp - 1].elem.tex_y = (int)((float)y
-						* cub->hands[cub->sp - 1].tex->height / HEIGHT);
-				if (cub->hands[cub->sp - 1].elem.tex_y >= 0
-					&& (uint32_t)cub->hands[cub->sp - 1].elem.tex_y
-					< cub->hands[cub->sp - 1].tex->height
-					&& cub->hands[cub->sp - 1].elem.tex_x >= 0
-					&& (uint32_t)cub->hands[cub->sp - 1].elem.tex_x
-					< cub->hands[cub->sp - 1].tex->width)
-					put_hands_pixel(cub, x, y);
-			}
-		}
+		if (b->depth < cub->raycast.zbuffer[x])
+			bill_column(cub, b, x);
+		x++;
 	}
 }
 
-void	render_shot(t_cub *cub)
+void	enemy_bill(t_sprite *s, t_bill *b)
 {
-	int	x;
-	int	y;
-
-	update_shot(cub, &x);
-	while (++x < WIDTH)
+	b->pos = s->pos;
+	b->tex = s->text;
+	b->scale = 0.9;
+	b->lift = (sin(s->bob) + 1.0) * 0.015;
+	b->sink = 0;
+	b->bright = 256;
+	b->red = 0;
+	if (s->hit_timer > 0)
+		b->red = 140;
+	if (s->state == DYING)
 	{
-		cub->shot[cub->sp - 1].elem.tex_x = (int)((float)x * cub->shot[
-				cub->sp - 1].tex->width / WIDTH);
-		if (x > 0 && x < WIDTH)
-		{
-			y = -1;
-			while (++y < HEIGHT)
-			{
-				cub->shot[cub->sp - 1].elem.tex_y = (int)((float)y
-						* cub->shot[cub->sp - 1].tex->height / HEIGHT);
-				if (cub->shot[cub->sp - 1].elem.tex_y >= 0
-					&& (uint32_t)cub->shot[cub->sp - 1].elem.tex_y
-					< cub->shot[cub->sp - 1].tex->height
-					&& cub->shot[cub->sp - 1].elem.tex_x >= 0
-					&& (uint32_t)cub->shot[cub->sp - 1].elem.tex_x
-					< cub->shot[cub->sp - 1].tex->width)
-					put_shot_pixel(cub, x, y);
-			}
-		}
+		b->sink = s->death_timer / DEATH_TIME;
+		if (b->sink > 1)
+			b->sink = 1;
+		b->bright = (int)(256 * (1 - 0.6 * b->sink));
+		b->red = 90;
 	}
 }
 
-void	reload_weapon(t_cub *cub)
+void	pickup_bill(t_cub *cub, t_pickup *p, t_bill *b)
 {
-	int	x;
-	int	y;
-
-	update_reload(cub, &x);
-	while (++x < WIDTH)
-	{
-		cub->reload.elem.tex_x = (int)((float)x
-				* cub->reload.tex->width / WIDTH);
-		if (x > 0 && x < WIDTH)
-		{
-			y = -1;
-			while (++y < HEIGHT)
-			{
-				cub->reload.elem.tex_y = (int)((float)y
-						* cub->reload.tex->height / HEIGHT);
-				if (cub->reload.elem.tex_y >= 0
-					&& (uint32_t)cub->reload.elem.tex_y
-					< cub->reload.tex->height
-					&& cub->reload.elem.tex_x >= 0
-					&& (uint32_t)cub->reload.elem.tex_x
-					< cub->reload.tex->width)
-					put_reload_pixel(cub, x, y);
-			}
-		}
-	}
-}
-
-void	render_move(t_cub *cub)
-{
-	int	x;
-	int	y;
-
-	update_move(cub, &x);
-	while (++x < WIDTH)
-	{
-		cub->move[cub->val].elem.tex_x = (int)((float)x
-				* cub->move[cub->val].tex->width / WIDTH);
-		if (x > 0 && x < WIDTH)
-		{
-			y = -1;
-			while (++y < HEIGHT)
-			{
-				cub->move[cub->val].elem.tex_y = (int)((float)y
-						* cub->move[cub->val].tex->height / HEIGHT);
-				if (cub->move[cub->val].elem.tex_y >= 0
-					&& (uint32_t)cub->move[cub->val].elem.tex_y
-					< cub->move[cub->val].tex->height
-					&& cub->move[cub->val].elem.tex_x >= 0
-					&& (uint32_t)cub->move[cub->val].elem.tex_x
-					< cub->move[cub->val].tex->width)
-					put_move_pixel(cub, x, y);
-			}
-		}
-	}
+	b->pos = p->pos;
+	b->tex = cub->pickup_tex[p->type];
+	b->scale = 0.3;
+	b->lift = 0.06 + sin(p->bob) * 0.04;
+	b->sink = 0;
+	b->bright = 256;
+	b->red = 0;
 }

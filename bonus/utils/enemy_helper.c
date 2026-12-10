@@ -54,9 +54,18 @@ void	cast_ray_calc(t_cub *cub)
 	}
 }
 
-bool	is_not_sprite(char c)
+void	step_shot_ray(t_cub *cub)
 {
-	if (c == 'P' || c == '1' || c == 'H')
-		return (1);
-	return (0);
+	if (cub->ray.side_dist.x < cub->ray.side_dist.y)
+	{
+		cub->ray.side_dist.x += cub->ray.delta_dist.x;
+		cub->ray.map_pos.x += cub->ray.step.x;
+		cub->ray.side = HIT_VER;
+	}
+	else
+	{
+		cub->ray.side_dist.y += cub->ray.delta_dist.y;
+		cub->ray.map_pos.y += cub->ray.step.y;
+		cub->ray.side = HIT_HOR;
+	}
 }

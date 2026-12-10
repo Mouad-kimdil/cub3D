@@ -46,31 +46,41 @@ void	init_minimap(t_cub *cub)
 	cub->minimap.center.y = cub->minimap.img->height / 2.0;
 }
 
+void	init_window(t_cub *cub)
+{
+	cub->mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
+	if (!cub->mlx)
+		ft_error(cub, 1);
+	mlx_get_monitor_size(0, &cub->wd, &cub->ht);
+	if (WIDTH > cub->wd || HEIGHT > cub->ht)
+		ft_exit("Error: size of the window is too large", cub, 1);
+	cub->map.height = arr_len(cub->map.dup);
+	init_minimap(cub);
+	cub->img = mlx_new_image(cub->mlx, WIDTH, HEIGHT);
+	if (!cub->img)
+		ft_error(cub, 1);
+	if (mlx_image_to_window(cub->mlx, cub->img, 0, 0) < 0
+		|| mlx_image_to_window(cub->mlx, cub->minimap.img, 5, 5) < 0)
+		ft_error(cub, 1);
+}
+
 int	main(int ac, char **av)
 {
 	t_cub	cub;
 
 	srand(time(NULL));
 	basic_parse(&cub, ac, av);
+	cub.map_path = av[1];
+	cub.stage = find_stage(av[1]);
 	read_map(&cub);
 	parse_map_content(&cub);
 	set_direction(&cub);
 	find_player(&cub);
 	initialize_sprites(&cub);
-	cub.mlx = mlx_init(WIDTH, HEIGHT, "cub3D", false);
-	if (!cub.mlx)
-		ft_error(&cub, 1);
-	mlx_get_monitor_size(0, &cub.wd, &cub.ht);
-	if (WIDTH > cub.wd || HEIGHT > cub.ht)
-		ft_exit("Error: size of the window is too large", &cub, 1);
-	cub.map.height = arr_len(cub.map.dup);
-	init_minimap(&cub);
-	cub.img = mlx_new_image(cub.mlx, WIDTH, HEIGHT);
-	if (!cub.img)
-		ft_error(&cub, 1);
-	mlx_image_to_window(cub.mlx, cub.img, 0, 0);
-	mlx_image_to_window(cub.mlx, cub.minimap.img, 5, 5);
+	init_window(&cub);
+	init_world(&cub);
 	mlx_loop_hook(cub.mlx, hooks, &cub);
 	mlx_loop(cub.mlx);
 	cleanup(&cub);
+	return (0);
 }

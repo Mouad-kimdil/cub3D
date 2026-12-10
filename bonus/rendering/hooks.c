@@ -12,53 +12,53 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-bool	check_mouse(int check, int mouse_x, int mouse_y)
-{
-	return ((mouse_x < 0 || mouse_x > WIDTH
-			|| mouse_y < 0 || mouse_y > HEIGHT) && check == 0);
-}
-
 void	handle_mouse(t_cub *cub)
 {
-	static int	old_mouse_x;
-	int			mouse_x;
-	int			mouse_y;
-	int			delta_x;
+	int	mouse_x;
+	int	mouse_y;
 
 	mlx_get_mouse_pos(cub->mlx, &mouse_x, &mouse_y);
-	if (!check_mouse(cub->check, mouse_x, mouse_y))
+	if (!cub->mouse_init)
 	{
-		delta_x = mouse_x - old_mouse_x;
-		if (delta_x > 0)
-			rotate(cub, cub->player.rot_speed + 0.1);
-		else if (delta_x < 0)
-			rotate(cub, -cub->player.rot_speed - 0.1);
-		old_mouse_x = mouse_x;
+		cub->mouse_x = mouse_x;
+		cub->mouse_init = 1;
 	}
+	if (cub->check == 1 || (mouse_x >= 0 && mouse_x <= WIDTH
+			&& mouse_y >= 0 && mouse_y <= HEIGHT))
+		rotate(cub, (mouse_x - cub->mouse_x) * MOUSE_SENS);
+	cub->mouse_x = mouse_x;
 }
 
-// Input -> Side-Effect == Transformation -> Output
+void	render_frame(t_cub *cub)
+{
+	rays_clear(cub->doors);
+	raycast(cub);
+	render_weapon(cub);
+	draw_crosshair(cub);
+	apply_effects(cub);
+	draw_hud(cub);
+	draw_minimap(cub);
+}
 
 void	hooks(void *param)
 {
 	t_cub	*cub;
 
 	cub = (t_cub *)param;
-	raycast(cub);
-	draw_minimap(cub);
-	load_page(cub);
-	door_keys(cub);
+	cub->dt = cub->mlx->delta_time;
+	if (cub->dt > 0.05)
+		cub->dt = 0.05;
+	cub->time += cub->dt;
 	if (mlx_is_key_down(cub->mlx, MLX_KEY_ESCAPE))
 		cleanup(cub);
-	pthread_mutex_lock(&cub->game.load_mutex);
-	if (cub->game.loading_complete == STATE_RUNNING)
+	if (cub->state == STATE_LOADING || cub->state == STATE_READY)
 	{
-		move_keys(cub);
-		rotate_keys(cub);
-		cursor_mode(cub);
-		weapon_keys(cub);
-		handle_mouse(cub);
+		intro_frame(cub);
+		return ;
 	}
-	pthread_mutex_unlock(&cub->game.load_mutex);
-	rays_clear(cub->doors);
+	if (cub->state == STATE_RUNNING)
+		update_game(cub);
+	else
+		end_screen_keys(cub);
+	render_frame(cub);
 }

@@ -23,9 +23,9 @@ void	set_info_helper(char *value, t_cub *cub, char *key)
 	else if (!ft_strncmp(key, "EA", 2))
 		cub->textures.east.path = value;
 	else if (!ft_strncmp(key, "F", 2))
-		cub->textures.ceil.path = value;
-	else if (!ft_strncmp(key, "C", 2))
 		cub->textures.floor.path = value;
+	else if (!ft_strncmp(key, "C", 2))
+		cub->textures.ceil.path = value;
 }
 
 int	set_info(char **key, char *line, t_cub *cub)

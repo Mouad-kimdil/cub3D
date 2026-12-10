@@ -394,7 +394,7 @@ void draw_circle_border(t_cub *cub, uint32_t color)
     ```
   - for bonus part
     ```
-    ./cub3D_bonus assets/bonus_map/map.cub
+    ./cub3D_bonus assets/bonus_map/first_level.cub
     ```
 
 ### Controls

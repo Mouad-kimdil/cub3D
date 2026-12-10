@@ -12,67 +12,65 @@
 
 #include "../../includes/cub3D_bonus.h"
 
-void	update_weapon(t_cub *cub, int *x)
+static mlx_texture_t	*tick_shot(t_cub *cub)
 {
-	static double	last_time = 0;
-	double			current_time;
-	double			delta_time;
+	t_shot	*s;
+	int		done;
 
-	current_time = mlx_get_time();
-	delta_time = current_time - last_time;
-	last_time = current_time;
-	cub->weapon[cub->sp - 1].frame_timer += delta_time;
-	if (cub->weapon[cub->sp - 1].frame_timer >= FRAME_DURATION)
+	s = &cub->shot[cub->sp - 1];
+	done = anim_tick(&s->current_frame, &s->timer, s->num_of_frames,
+			cub->dt);
+	if (!s->impact && s->current_frame >= s->num_of_frames / 2)
 	{
-		cub->weapon[cub->sp - 1].frame_timer = 0;
-		cub->weapon[cub->sp - 1].current_frame = (cub->weapon[
-				cub->sp - 1].current_frame + 1)
-			% cub->weapon[cub->sp - 1].num_of_frames;
-		cub->weapon[cub->sp - 1].tex = cub->weapon[cub->sp - 1].frames[
-			cub->weapon[cub->sp - 1].current_frame];
-		if ((cub->weapon[cub->sp - 1].num_of_frames - 1) == cub->weapon[
-				cub->sp - 1].current_frame)
-			cub->hands[cub->sp - 1].tr = 0;
+		s->impact = 1;
+		shoot(cub);
 	}
-	(*x) = -1;
+	if (done)
+		s->check = 0;
+	return (s->frames[s->current_frame]);
 }
 
-void	update_shot(t_cub *cub, int *x)
+static mlx_texture_t	*tick_reload(t_cub *cub)
 {
-	cub->shot[cub->sp - 1].current_frame = (cub->shot[
-			cub->sp - 1].current_frame + 1)
-		% cub->shot[cub->sp - 1].num_of_frames;
-	cub->shot[cub->sp - 1].tex = cub->shot[cub->sp - 1].frames[
-		cub->shot[cub->sp - 1].current_frame];
-	if ((cub->shot[cub->sp - 1].num_of_frames - 1) == cub->shot[
-			cub->sp - 1].current_frame)
-	{
-		if (cub->sp == 2)
-			cub->reload.reload--;
-		cub->shot[cub->sp - 1].check = 0;
-		cub->animation = 1;
-	}
-	(*x) = -1;
+	t_reload	*r;
+
+	r = &cub->reload;
+	if (anim_tick(&r->current_frame, &r->timer, r->num_of_frames, cub->dt))
+		r->check = 0;
+	return (r->frames[r->current_frame]);
 }
 
-void	update_reload(t_cub *cub, int *x)
+static mlx_texture_t	*tick_move(t_cub *cub)
 {
-	cub->reload.current_frame = (cub->reload.current_frame + 1)
-		% cub->reload.num_of_frames;
-	cub->reload.tex = cub->reload.frames[cub->reload.current_frame];
-	if ((cub->reload.num_of_frames - 1) == cub->reload.current_frame)
-		cub->reload.check = 0;
-	(*x) = -1;
+	t_move	*m;
+
+	m = &cub->move[cub->val];
+	if (anim_tick(&m->current_frame, &m->timer, m->num_of_frames, cub->dt))
+		m->tr = 0;
+	return (m->frames[m->current_frame]);
 }
 
-void	update_move(t_cub *cub, int *x)
+static mlx_texture_t	*tick_idle(t_cub *cub)
 {
-	cub->move[cub->val].current_frame = (cub->move[cub->val].current_frame + 1)
-		% cub->move[cub->val].num_of_frames;
-	cub->move[cub->val].tex = cub->move[cub->val].frames[
-		cub->move[cub->val].current_frame];
-	if ((cub->move[cub->val].num_of_frames - 1) == cub->move[
-			cub->val].current_frame)
-		cub->move[cub->val].tr = 0;
-	*x = -1;
+	t_weapon	*w;
+
+	w = &cub->weapon[cub->sp - 1];
+	if (anim_tick(&w->current_frame, &w->frame_timer, w->num_of_frames,
+			cub->dt * ANIM_FRAME / FRAME_DURATION))
+		cub->hands[cub->sp - 1].tr = 0;
+	return (w->frames[w->current_frame]);
+}
+
+void	update_weapon_anim(t_cub *cub)
+{
+	if (cub->reload.check)
+		cub->weapon_tex = tick_reload(cub);
+	else if (cub->shot[cub->sp - 1].check)
+		cub->weapon_tex = tick_shot(cub);
+	else if (cub->move[cub->val].tr)
+		cub->weapon_tex = tick_move(cub);
+	else if (cub->hands[cub->sp - 1].tr == 0)
+		cub->weapon_tex = cub->hands[cub->sp - 1].tex;
+	else
+		cub->weapon_tex = tick_idle(cub);
 }

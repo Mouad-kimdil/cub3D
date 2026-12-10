@@ -94,6 +94,7 @@ void	draw_minimap(t_cub *cub)
 	cub->minimap.offset.y = cub->minimap.center.y
 		/ cub->minimap.tile_size - pos.y;
 	draw_tiles(cub, pos);
+	draw_minimap_entities(cub);
 	draw_filled_circle(&cub->minimap, 3, 0x800080FF);
 	mlx_put_pixel(cub->minimap.img, cub->minimap.center.x
 		+ cub->player.dir.x * 8,

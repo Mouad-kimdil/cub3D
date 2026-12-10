@@ -2,3 +2,9 @@ TODO
 *.o
 *.out
 obj
+obj_debug
+.DS_Store
+cub3D
+cub3D_bonus
+cub3D_debug
+cub3D_debug_bonus
