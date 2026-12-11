@@ -34,12 +34,21 @@ void	tile_helper(t_cub *cub, int x, int y)
 {
 	uint32_t	color;
 
+	t_doors		*secret;
+
 	color = 0x000000;
-	if (cub->map.map[y][x] == '1')
+	if (cub->map.map[y][x] == 'H')
+	{
+		secret = find_door(cub->doors, x, y);
+		color = BLUE;
+		if (secret && secret->found)
+			color = BROWN;
+	}
+	else if (cub->map.map[y][x] == '1')
 		color = BLUE;
 	else if (cub->map.map[y][x] == '0')
 		color = WHITE;
-	else if (cub->map.map[y][x] == 'P' || cub->map.map[y][x] == 'H')
+	else if (cub->map.map[y][x] == 'P')
 		color = BROWN;
 	else if (cub->map.map[y][x] == 'F')
 		color = GREEN;

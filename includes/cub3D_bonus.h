@@ -77,6 +77,7 @@
 # define ENEMY_WINDUP 0.35
 # define FLASH_TIME 0.07
 # define MINIMAP_SIGHT 13.0
+# define SECRET_SHADE 218
 
 # define KNIFE_SWING 1
 # define KNIFE_HOLD 2
@@ -676,7 +677,7 @@ void			prepare_textures(t_cub *cub);
 void			pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex,
 					t_doors *door);
 void			door_tex_coords(t_tex_door *tex, t_door_ray *ray,
-					t_doors *door);
+				t_doors *door, mlx_texture_t *t);
 void			tex_helper(t_cub *cub, t_door_ray *ray, t_doors *door,
 					t_tex_door *tex);
 void			door_text(t_cub *cub, t_door_ray *ray, t_doors *door);

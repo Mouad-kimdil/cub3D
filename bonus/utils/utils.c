@@ -76,9 +76,10 @@ void	pre_calc(t_cub *cub, t_door_ray *ray, t_tex_door *tex, t_doors *door)
 	tex->wx -= floor(tex->wx);
 }
 
-void	door_tex_coords(t_tex_door *tex, t_door_ray *ray, t_doors *door)
+void	door_tex_coords(t_tex_door *tex, t_door_ray *ray, t_doors *door,
+		mlx_texture_t *t)
 {
-	tex->t = door->door;
+	tex->t = t;
 	tex->tx = (tex->wx * tex->t->width);
 	if (ray->side == 0 && ray->ray_dir.x > 0)
 		tex->tx = tex->t->width - tex->tx - 1;
